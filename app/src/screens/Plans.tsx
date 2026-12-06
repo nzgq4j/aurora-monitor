@@ -6,6 +6,7 @@ import { useStore } from '../store';
 import { useAuth } from '../lib/auth';
 import { useI18n } from '../i18n/I18n';
 import { headLead } from '../i18n/core';
+import { PlayCancel } from '../components/PlayCancel';
 
 /** Annual saving on the paid plan versus paying monthly, e.g. 17%. */
 
@@ -120,6 +121,7 @@ export function Plans({ embedded = false }: { embedded?: boolean }) {
 
         <button type="button" className="btn plans-cta" onClick={() => choose(sel)} disabled={current(sel)}>{cta}</button>
         <p className="plans-foot">{foot}</p>
+        <PlayCancel />
       </div>
     </Wrapper>
   );
