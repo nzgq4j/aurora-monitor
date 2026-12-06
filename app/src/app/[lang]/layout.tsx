@@ -27,6 +27,7 @@ import APPLE_SPLASH from '../../lib/apple-splash.json';
 import { getI18n, getMessages, routeLocale } from '../../i18n/server';
 
 // One prerendered copy of every page per language; the proxy picks which one a visitor gets.
+import { Paywall } from '../../components/Paywall';
 export const generateStaticParams = () => LOCALES.map(lang => ({ lang }));
 export const dynamicParams = false;
 
@@ -90,6 +91,7 @@ export default async function RootLayout({ children, params }: Props & { childre
                 <div className="app">
                   <Header kpLabel={kpLabel} />
                   <Toast />
+                  <Paywall />
                   {children}
                   <Footer />
                   <TabBar />

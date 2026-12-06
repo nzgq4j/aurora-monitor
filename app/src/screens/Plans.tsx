@@ -10,7 +10,7 @@ import { headLead } from '../i18n/core';
 /** Annual saving on the paid plan versus paying monthly, e.g. 17%. */
 
 /** Icons for the comparison rows (24 px, stroked). */
-const ROW_ICON: Record<(typeof COMPARE)[number], string> = {
+export const ROW_ICON: Record<(typeof COMPARE)[number], string> = {
   locations: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
   channels: 'M6 16v-5a6 6 0 1 1 12 0v5l2 2H4l2-2Zm4 4h4',
   speed: 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
