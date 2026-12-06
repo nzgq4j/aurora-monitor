@@ -36,18 +36,18 @@ const Check = ({ on }: { on: boolean }) => (
  * (no page wrapper or hero heading).
  */
 export function Plans({ embedded = false }: { embedded?: boolean }) {
-  const { s, planIndex, choose } = useStore();
+  const { signedIn, planIndex, choose } = useStore();
   const { profile } = useAuth();
   const { t, money } = useI18n();
   // Signed in on a paid plan: that plan; otherwise the paid plan is offered first.
-  const [sel, setSel] = useState(() => (s.signedIn && planIndex > 0 ? planIndex : TIERS.length - 1));
+  const [sel, setSel] = useState(() => (signedIn && planIndex > 0 ? planIndex : TIERS.length - 1));
   const order = TIERS.map((_, i) => i).reverse();
-  const current = (i: number) => s.signedIn && i === planIndex;
-  const trial = !profile?.trialEndsAt && !(s.signedIn && planIndex > 0);
+  const current = (i: number) => signedIn && i === planIndex;
+  const trial = !profile?.trialEndsAt && !(signedIn && planIndex > 0);
 
   const tier = TIERS[sel], name = t(`tier.${tier.id}`);
   const cta = current(sel) ? t('plans.current')
-    : sel === 0 ? (s.signedIn && planIndex > 0 ? t('plans.downgrade') : t('plans.startFree'))
+    : sel === 0 ? (signedIn && planIndex > 0 ? t('plans.downgrade') : t('plans.startFree'))
     : trial ? t('plans.ctaTrial', { days: TRIAL_DAYS }) : t('plans.choose', { plan: name });
   const foot = sel === 0 ? t('plans.footFree') : trial ? t('plans.footTrial') : t('plans.footCancel');
 
