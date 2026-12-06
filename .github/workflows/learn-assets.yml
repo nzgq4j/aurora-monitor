@@ -1,0 +1,44 @@
+# Temporary: builds the Learn series' data files and app captures where the network is open, and commits
+# them to this branch. Not merged to main.
+name: Learn assets
+on:
+  push:
+    branches: [learn-assets]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: "!contains(github.event.head_commit.message, '[assets]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tools
+        run: |
+          mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i playwright@1 sharp >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          pip install requests numpy pillow >/dev/null
+      - name: Data
+        if: hashFiles('app/scripts/learn-data.py') != ''
+        run: python scripts/learn-data.py
+        continue-on-error: true
+      - name: Captures
+        if: hashFiles('app/scripts/learn-captures.mjs') != ''
+        env: { PW_ROOT: /tmp/tools/node_modules, NODE_PATH: /tmp/tools/node_modules, RAW_DIR: /tmp/raw }
+        run: |
+          ln -s /tmp/tools/node_modules node_modules 2>/dev/null || true
+          node scripts/learn-captures.mjs
+        continue-on-error: true
+      - name: Commit
+        run: |
+          rm -f node_modules
+          git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A content/learn/data public/learn/viz 2>/dev/null || true
+          git commit -m "Learn assets [assets]" && git push || echo "nothing to commit"
