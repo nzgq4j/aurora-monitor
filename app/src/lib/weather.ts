@@ -9,6 +9,13 @@ export interface CloudHour { t: number; total: number; low: number; mid: number;
 
 export interface WeatherHour { t: number; temp: number; precipProb: number | null; precip: number; visibility: number | null; wind: number }
 
+/** Everything for one of the next 24 hours (for the detail sheets). */
+export interface Hour24 {
+  t: number; temp: number; feels: number; dew: number; humidity: number;
+  precipProb: number | null; precip: number; snow: number; visibility: number | null;
+  wind: number; gust: number; dir: number;
+}
+
 export interface ViewingWeather {
   /** °C */
   temp: number;
@@ -34,11 +41,13 @@ export interface ViewingWeather {
   next12h: WeatherHour[];
   /** Cloud for each of the next 24 hours. */
   cloudHours: CloudHour[];
+  /** Temperature, feels-like, dew point, humidity, precipitation, visibility and wind for each of the next 24 hours. */
+  hours: Hour24[];
   timeZone: string | null;
 }
 
 const CURRENT = 'temperature_2m,apparent_temperature,dew_point_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,visibility,weather_code,precipitation,snowfall';
-const HOURLY = 'temperature_2m,precipitation_probability,precipitation,snowfall,visibility,wind_speed_10m,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high';
+const HOURLY = 'temperature_2m,apparent_temperature,dew_point_2m,relative_humidity_2m,precipitation_probability,precipitation,snowfall,visibility,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high';
 
 export async function viewingWeather(lat: number, lon: number): Promise<ViewingWeather | null> {
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=${CURRENT}&hourly=${HOURLY}&forecast_hours=24&timezone=auto&wind_speed_unit=kmh`;
@@ -56,6 +65,13 @@ export async function viewingWeather(lat: number, lon: number): Promise<ViewingW
       const [total, low, mid, high] = [h.cloud_cover?.[i], h.cloud_cover_low?.[i], h.cloud_cover_mid?.[i], h.cloud_cover_high?.[i]].map(v => num(v) ?? 0);
       return { t, total, low, mid, high, aurora: auroraCloud(total, { low, mid, high }) };
     }).filter(x => Number.isFinite(x.t));
+    const at = (k: string, i: number) => num((h as Record<string, unknown[]>)[k]?.[i]);
+    const hours: Hour24[] = times.map((t, i) => ({
+      t, temp: at('temperature_2m', i) ?? c.temperature_2m, feels: at('apparent_temperature', i) ?? at('temperature_2m', i) ?? c.temperature_2m,
+      dew: at('dew_point_2m', i) ?? c.temperature_2m - 5, humidity: at('relative_humidity_2m', i) ?? 0,
+      precipProb: at('precipitation_probability', i), precip: at('precipitation', i) ?? 0, snow: at('snowfall', i) ?? 0,
+      visibility: at('visibility', i), wind: at('wind_speed_10m', i) ?? 0, gust: at('wind_gusts_10m', i) ?? at('wind_speed_10m', i) ?? 0, dir: at('wind_direction_10m', i) ?? 0,
+    })).filter(x => Number.isFinite(x.t));
     const next12h: WeatherHour[] = ((h.time ?? []) as string[]).slice(0, 12).map((t, i) => ({
       t: Date.parse(t + 'Z') - offset,
       temp: num(h.temperature_2m?.[i]) ?? c.temperature_2m,
@@ -84,6 +100,7 @@ export async function viewingWeather(lat: number, lon: number): Promise<ViewingW
       snow: snowCm > 0 && snowCm >= precipNext12h * 0.5,
       next12h,
       cloudHours,
+      hours,
       timeZone: typeof j?.timezone === 'string' ? j.timezone : null,
     };
   } catch {
