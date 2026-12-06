@@ -6,6 +6,7 @@ import { SITE } from '../lib/site';
 import { useI18n } from '../i18n/I18n';
 import type { MessageKey } from '../i18n/core';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
 const NAV: [MessageKey, Screen][] = [['nav.now', 'home'], ['nav.map', 'map'], ['nav.gallery', 'gallery'], ['nav.sun', 'sun'], ['nav.dashboard', 'account']];
@@ -15,6 +16,7 @@ export function Header({ kpLabel }: { kpLabel: string }) {
   const { user, profile } = useAuth();
   const { t } = useI18n();
   const planName = t(`tier.${plan.id}`);
+  const learn = /\/learn(\/|$)/.test(usePathname() ?? '');
   const avatar = live ? initials(profile?.displayName, user?.email) : 'SR';
   return (
     <header className="header">
@@ -28,7 +30,7 @@ export function Header({ kpLabel }: { kpLabel: string }) {
           <nav className="nav">
             {NAV.map(([label, screen]) => {
               // Plans, checkout, badges and alerts live under the Dashboard.
-              const on = current === screen || (screen === 'account' && (current === 'plans' || current === 'checkout' || current === 'badges' || current === 'alerts' || current === 'social'));
+              const on = !learn && (current === screen || (screen === 'account' && (current === 'plans' || current === 'checkout' || current === 'badges' || current === 'alerts' || current === 'social')));
               return (
                 <button key={screen} type="button" className={'btn nav-item' + (on ? ' on' : '')} aria-current={on ? 'page' : undefined}
                   onClick={screen === 'account' ? goAccount : () => go(screen)}>
@@ -40,6 +42,7 @@ export function Header({ kpLabel }: { kpLabel: string }) {
         </div>
         <div className="header-right">
           <span className="mono header-kp" style={{ fontSize: 12, color: 'var(--muted)', whiteSpace: 'nowrap' }}>{kpLabel}</span>
+          <Link href="/learn" className={'header-help' + (learn ? ' on' : '')} aria-current={learn ? 'page' : undefined}>{t('nav.learn')}</Link>
           <Link href="/support" className={'header-help' + (current === 'support' ? ' on' : '')} aria-current={current === 'support' ? 'page' : undefined}>{t('nav.help')}</Link>
           {signedIn ? (
             <button type="button" className="btn header-account" onClick={goAccount} aria-label={t('nav.dashboardPlan', { plan: planName })}>
@@ -149,6 +152,7 @@ export function Footer() {
       <div className="wrap" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', padding: '18px var(--gutter)', fontSize: 12, color: 'var(--dim)' }}>
         <span>{t('footer.sources')}</span>
         <span style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px', alignItems: 'baseline' }}>
+          <Link href="/learn" style={{ color: 'var(--dim)' }}>{t('nav.learn')}</Link>
           <Link href="/support" style={{ color: 'var(--dim)' }}>{t('support.title')}</Link>
           <Link href="/privacy" style={{ color: 'var(--dim)' }}>{t('footer.privacy')}</Link>
           <Link href="/terms" style={{ color: 'var(--dim)' }}>{t('footer.terms')}</Link>

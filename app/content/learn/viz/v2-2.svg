@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050806"/><stop offset="1" stop-color="#000"/></linearGradient>
+<radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".7" stop-color="#ffd36b"/><stop offset="1" stop-color="#f0a030"/></radialGradient>
+<radialGradient id="cloud" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9595" stop-opacity=".0"/><stop offset=".75" stop-color="#ffb27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffb27a" stop-opacity=".0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1200" height="1060" fill="url(#bg)"/>
+<text x="48" y="78" font-family="Archivo" font-weight="800" font-size="44" fill="#FFFFFF">Flare or CME: what reaches Earth?</text>
+<rect x="40" y="120" width="1120" height="430" rx="24" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<circle cx="175" cy="270" r="62" fill="url(#sun)"/>
+<line x1="253.0" y1="270.0" x2="293.0" y2="270.0" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="242.5" y1="309.0" x2="261.6" y2="320.0" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="214.0" y1="337.5" x2="234.0" y2="372.2" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="175.0" y1="348.0" x2="175.0" y2="370.0" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="136.0" y1="337.5" x2="116.0" y2="372.2" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="107.5" y1="309.0" x2="88.4" y2="320.0" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="97.0" y1="270.0" x2="57.0" y2="270.0" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="107.5" y1="231.0" x2="88.4" y2="220.0" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="136.0" y1="202.5" x2="116.0" y2="167.8" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="175.0" y1="192.0" x2="175.0" y2="170.0" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="214.0" y1="202.5" x2="234.0" y2="167.8" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<line x1="242.5" y1="231.0" x2="261.6" y2="220.0" stroke="#fff195" stroke-width="6" stroke-linecap="round"/>
+<circle cx="205" cy="246" r="18" fill="#ffffff" filter="url(#glow)"/><circle cx="205" cy="246" r="10" fill="#ffffff"/>
+<text x="330" y="192" font-family="Archivo" font-weight="800" font-size="40" fill="#FFFFFF">Solar flare</text>
+<text x="330" y="238" font-family="Barlow" font-weight="500" font-size="32" fill="#C9D0CB">A flash of light and radiation</text>
+<text x="330" y="320" font-family="JetBrains Mono" font-weight="600" font-size="52" fill="#FFFFFF">≈ 8 minutes</text>
+<text x="330" y="366" font-family="Barlow" font-size="31" fill="#9AA39D">to reach Earth, at the speed of light</text>
+<line x1="80" y1="410" x2="1120" y2="410" stroke="#2A302C" stroke-width="2"/>
+<circle cx="105" cy="466" r="16" fill="none" stroke="#9AA39D" stroke-width="4"/><line x1="97" y1="466" x2="113" y2="466" stroke="#9AA39D" stroke-width="4"/>
+<text x="140" y="477" font-family="Archivo" font-weight="800" font-size="32" fill="#C9D0CB">Aurora: little by itself</text>
+<text x="140" y="524" font-family="Barlow" font-size="31" fill="#9AA39D">Can cause radio blackouts on Earth's dayside</text>
+<rect x="40" y="580" width="1120" height="430" rx="24" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<circle cx="175" cy="730" r="62" fill="url(#sun)"/>
+<path d="M215,684 C325,600 365,860 215,776" fill="#ffb27a" fill-opacity=".18" stroke="#ffb27a" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>
+<path d="M223,700 C295,650 315,810 223,760" fill="none" stroke="#ff9595" stroke-width="5"/>
+<text x="330" y="652" font-family="Archivo" font-weight="800" font-size="40" fill="#FFFFFF">Coronal mass ejection (CME)</text>
+<text x="330" y="698" font-family="Barlow" font-weight="500" font-size="32" fill="#C9D0CB">A cloud of magnetized gas</text>
+<text x="330" y="780" font-family="JetBrains Mono" font-weight="600" font-size="52" fill="#FFFFFF">1 to 4 days</text>
+<text x="330" y="826" font-family="Barlow" font-size="31" fill="#9AA39D">to reach Earth; the fastest in under a day</text>
+<line x1="80" y1="870" x2="1120" y2="870" stroke="#2A302C" stroke-width="2"/>
+<circle cx="105" cy="926" r="18" fill="#6CFF2B"/><path d="M96,926 l6,7 l12,-14" fill="none" stroke="#000" stroke-width="4"/>
+<text x="140" y="937" font-family="Archivo" font-weight="800" font-size="32" fill="#6CFF2B">Aurora: can be strong</text>
+<text x="140" y="984" font-family="Barlow" font-size="31" fill="#9AA39D">Can drive geomagnetic storms if it hits Earth</text>
+<text x="1160" y="1030" font-family="Barlow" font-size="24" fill="#9AA39D" text-anchor="end">Simplified illustration</text>
+</svg>

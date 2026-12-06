@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx="55%" cy="45%" r="85%">
+      <stop offset="0" stop-color="#06100a"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+    <!-- altitude mapping: y = 820 - (km - 80) * 1.875 ; 400 km -> 220, 250 km -> 501, 100 km -> 782 -->
+    <linearGradient id="curtain" x1="0" y1="220" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5a5a" stop-opacity="0"/>
+      <stop offset="0.14" stop-color="#ff6b6b" stop-opacity="0.3"/>
+      <stop offset="0.38" stop-color="#ff7a7a" stop-opacity="0.42"/>
+      <stop offset="0.5" stop-color="#c9ff7a" stop-opacity="0.35"/>
+      <stop offset="0.66" stop-color="#6CFF2B" stop-opacity="0.6"/>
+      <stop offset="0.86" stop-color="#6CFF2B" stop-opacity="1"/>
+      <stop offset="0.93" stop-color="#7dff40" stop-opacity="0.9"/>
+      <stop offset="0.965" stop-color="#ff5fd2" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff5fd2" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-10%" width="160%" height="120%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-10%" width="200%" height="120%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <!-- altitude axis -->
+  <g font-family="JetBrains Mono" font-size="24" fill="#9AA39D" text-anchor="end">
+    <line x1="660" y1="220" x2="660" y2="820" stroke="#2A302C" stroke-width="2"/>
+    <line x1="650" y1="220" x2="1110" y2="220" stroke="#2A302C" stroke-width="1" stroke-dasharray="6 10"/>
+    <text x="640" y="228">400 km</text>
+    <line x1="650" y1="407" x2="1110" y2="407" stroke="#2A302C" stroke-width="1" stroke-dasharray="6 10"/>
+    <text x="640" y="415">300 km</text>
+    <line x1="650" y1="501" x2="1110" y2="501" stroke="#2A302C" stroke-width="2" stroke-dasharray="6 10"/>
+    <text x="640" y="509" fill="#C9D0CB">250 km</text>
+    <line x1="650" y1="595" x2="1110" y2="595" stroke="#2A302C" stroke-width="1" stroke-dasharray="6 10"/>
+    <text x="640" y="603">200 km</text>
+    <line x1="650" y1="782" x2="1110" y2="782" stroke="#2A302C" stroke-width="2" stroke-dasharray="6 10"/>
+    <text x="640" y="790" fill="#C9D0CB">100 km</text>
+  </g>
+
+  <!-- auroral curtain -->
+  <g>
+    <path d="M700 300 C780 270 860 330 940 290 S1060 300 1090 285 L1090 800 C1040 790 980 812 900 795 S760 805 700 798 Z" fill="url(#curtain)" filter="url(#glow)"/>
+    <g fill="url(#curtain)" filter="url(#soft)">
+      <rect x="725" y="250" width="14" height="545"/>
+      <rect x="780" y="235" width="12" height="565"/>
+      <rect x="842" y="265" width="16" height="530"/>
+      <rect x="905" y="240" width="12" height="560"/>
+      <rect x="960" y="255" width="15" height="540"/>
+      <rect x="1020" y="245" width="12" height="555"/>
+      <rect x="1062" y="270" width="12" height="525"/>
+    </g>
+  </g>
+
+  <!-- legend panel -->
+  <rect x="1150" y="230" width="390" height="560" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+  <g font-family="JetBrains Mono">
+    <circle cx="1192" cy="292" r="14" fill="#ff6b6b"/>
+    <text x="1222" y="290" font-size="28" fill="#C9D0CB">Oxygen</text>
+    <text x="1222" y="324" font-size="24" fill="#9AA39D">630.0 nm · red</text>
+    <text x="1222" y="354" font-size="24" fill="#9AA39D">above ~250 km</text>
+
+    <circle cx="1192" cy="422" r="14" fill="#6CFF2B"/>
+    <text x="1222" y="420" font-size="28" fill="#C9D0CB">Oxygen</text>
+    <text x="1222" y="454" font-size="24" fill="#9AA39D">557.7 nm · green</text>
+    <text x="1222" y="484" font-size="24" fill="#9AA39D">~100–250 km</text>
+
+    <circle cx="1192" cy="552" r="14" fill="#8c7bff"/>
+    <text x="1222" y="550" font-size="28" fill="#C9D0CB">Nitrogen</text>
+    <text x="1222" y="584" font-size="24" fill="#9AA39D">391–428 nm</text>
+    <text x="1222" y="614" font-size="24" fill="#9AA39D">blue-violet</text>
+
+    <circle cx="1192" cy="682" r="14" fill="#ff5fd2"/>
+    <text x="1222" y="680" font-size="28" fill="#C9D0CB">Nitrogen</text>
+    <text x="1222" y="714" font-size="24" fill="#9AA39D">pink lower edge</text>
+    <text x="1222" y="744" font-size="24" fill="#9AA39D">near ~100 km</text>
+  </g>
+
+  <!-- heading (kept right of the top-left share-card area) -->
+  <text x="1540" y="120" text-anchor="end" font-family="Archivo" font-weight="800" font-size="48" fill="#C9D0CB">Color shows the gas and the height</text>
+
+  <!-- ground -->
+  <line x1="660" y1="840" x2="1110" y2="840" stroke="#2A302C" stroke-width="2"/>
+  <text x="885" y="874" text-anchor="middle" font-family="Barlow" font-size="22" fill="#9AA39D">weather and aircraft below ~12 km</text>
+
+  <text x="60" y="860" font-family="Barlow" font-size="22" fill="#9AA39D">Simplified illustration</text>
+</svg>

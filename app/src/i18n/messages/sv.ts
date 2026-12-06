@@ -26,6 +26,7 @@ export const sv: Messages = {
   'nav.alerts': "Aviseringar",
   'nav.sun': "Sol",
   'nav.help': "Hjälp",
+  'nav.learn': "Lär dig",
   'support.title': "Hjälp och support",
   'support.h1a': "Hjälp och",
   'support.h1b': "support",

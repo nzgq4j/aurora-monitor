@@ -26,6 +26,7 @@ export const en = {
   'nav.alerts': 'Alerts',
   'nav.sun': "Sun",
   'nav.help': "Help",
+  'nav.learn': "Learn",
   'support.title': "Help & support",
   'support.h1a': "Help &",
   'support.h1b': "support",

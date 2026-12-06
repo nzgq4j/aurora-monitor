@@ -26,6 +26,7 @@ export const da: Messages = {
   'nav.alerts': "Varsler",
   'nav.sun': "Sol",
   'nav.help': "Hjælp",
+  'nav.learn': "Lær",
   'support.title': "Hjælp og support",
   'support.h1a': "Hjælp og",
   'support.h1b': "support",

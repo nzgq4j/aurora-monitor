@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1960" role="img" aria-labelledby="t d">
+<title id="t">Interacting CMEs</title><desc id="d">Two coronal mass ejections launched hours to days apart: the faster second one catches the slower first one, they merge, and they arrive at Earth as one larger disturbance that produces stronger, longer-lasting activity than one CME alone.</desc>
+<rect width="1200" height="1960" fill="#030504"/>
+<defs><filter id="bl4" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="2200"><feGaussianBlur stdDeviation="5"/></filter><filter id="bl12" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="2200"><feGaussianBlur stdDeviation="14"/></filter><radialGradient id="sun"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".6" stop-color="#FFD36A"/><stop offset="1" stop-color="#FFB13B"/></radialGradient><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0CB"/></marker><clipPath id="pc1"><rect x="40" y="180" width="1120" height="400" rx="22"/></clipPath><clipPath id="pc2"><rect x="40" y="610" width="1120" height="400" rx="22"/></clipPath><clipPath id="pc3"><rect x="40" y="1040" width="1120" height="400" rx="22"/></clipPath></defs>
+<text x="60" y="88" font-family="Archivo" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="start">When one CME catches another</text>
+<text x="60" y="136" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="start">A faster, later eruption can merge with a slower one on the way.</text>
+<rect x="40" y="180" width="1120" height="400" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<g clip-path="url(#pc1)">
+<circle cx="40" cy="430" r="120" fill="url(#sun)" opacity=".35" filter="url(#bl12)"/>
+<circle cx="40" cy="430" r="80" fill="url(#sun)"/>
+<circle cx="1090" cy="430" r="26" fill="#6f8aa3"/><path d="M1090,404 A26,26 0 0 1 1090,456 Z" fill="rgba(2,6,18,0.62)"/>
+<text x="1090" y="500" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#9AA39D" text-anchor="middle">Earth</text>
+<text x="70" y="550" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#9AA39D" text-anchor="start">Sun</text>
+<text x="80" y="240" font-family="Archivo" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="start">1  Two launches</text>
+<text x="80" y="280" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="start">Hours to days apart, often from the same region</text>
+<path d="M580,310 Q700,430 580,550" stroke="#fff195" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.85" filter="url(#bl4)"/><path d="M580,310 Q700,430 580,550" stroke="#fff195" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M190,350 Q270,430 190,510" stroke="#a1ff85" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.85" filter="url(#bl4)"/><path d="M190,350 Q270,430 190,510" stroke="#a1ff85" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M660,430 h60" stroke="#C9D0CB" stroke-width="4" marker-end="url(#ah)"/>
+<path d="M250,430 h170" stroke="#C9D0CB" stroke-width="4" marker-end="url(#ah)"/>
+<text x="610" y="548" font-family="JetBrains Mono" font-size="28" font-weight="600" fill="#fff195" text-anchor="start">CME 1: slower</text>
+<text x="200" y="548" font-family="JetBrains Mono" font-size="28" font-weight="600" fill="#a1ff85" text-anchor="start">CME 2: faster</text>
+</g>
+<rect x="40" y="610" width="1120" height="400" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<g clip-path="url(#pc2)">
+<circle cx="40" cy="860" r="120" fill="url(#sun)" opacity=".35" filter="url(#bl12)"/>
+<circle cx="40" cy="860" r="80" fill="url(#sun)"/>
+<circle cx="1090" cy="860" r="26" fill="#6f8aa3"/><path d="M1090,834 A26,26 0 0 1 1090,886 Z" fill="rgba(2,6,18,0.62)"/>
+<text x="1090" y="930" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#9AA39D" text-anchor="middle">Earth</text>
+<text x="70" y="980" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#9AA39D" text-anchor="start">Sun</text>
+<text x="80" y="670" font-family="Archivo" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="start">2  Catching up</text>
+<text x="80" y="710" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="start">CME 2 compresses CME 1 and the two merge</text>
+<path d="M670,725 Q810,860 670,995 L630,995 Q770,860 630,725 Z" fill="#fff195" opacity=".12"/>
+<path d="M710,725 Q850,860 710,995" stroke="#fff195" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.9" filter="url(#bl4)"/><path d="M710,725 Q850,860 710,995" stroke="#fff195" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M665,725 Q805,860 665,995" stroke="#a1ff85" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.9" filter="url(#bl4)"/><path d="M665,725 Q805,860 665,995" stroke="#a1ff85" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="560" y="870" font-family="JetBrains Mono" font-size="30" font-weight="600" fill="#FFFFFF" text-anchor="end">Merging</text>
+<path d="M575,860 h50" stroke="#C9D0CB" stroke-width="4" marker-end="url(#ah)"/>
+</g>
+<rect x="40" y="1040" width="1120" height="400" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<g clip-path="url(#pc3)">
+<circle cx="40" cy="1290" r="120" fill="url(#sun)" opacity=".35" filter="url(#bl12)"/>
+<circle cx="40" cy="1290" r="80" fill="url(#sun)"/>
+<circle cx="1090" cy="1290" r="26" fill="#6f8aa3"/><path d="M1090,1264 A26,26 0 0 1 1090,1316 Z" fill="rgba(2,6,18,0.62)"/>
+<text x="1090" y="1360" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#9AA39D" text-anchor="middle">Earth</text>
+<text x="70" y="1410" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#9AA39D" text-anchor="start">Sun</text>
+<text x="80" y="1100" font-family="Archivo" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="start">3  One larger arrival</text>
+<text x="80" y="1140" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="start">A thicker, longer-lasting disturbance hits Earth</text>
+<path d="M925,1140 Q1075,1290 925,1440" stroke="#ff9595" stroke-width="90" fill="none" opacity=".28" filter="url(#bl4)"/>
+<path d="M965,1140 Q1115,1290 965,1440" stroke="#ff9595" stroke-width="24" fill="none" stroke-linecap="round" opacity="0.95" filter="url(#bl4)"/><path d="M965,1140 Q1115,1290 965,1440" stroke="#ff9595" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M885,1140 Q1035,1290 885,1440" stroke="#ff9595" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.6" filter="url(#bl4)"/><path d="M885,1140 Q1035,1290 885,1440" stroke="#ff9595" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="830" y="1300" font-family="JetBrains Mono" font-size="30" font-weight="600" fill="#FFFFFF" text-anchor="end">Combined</text>
+</g>
+<rect x="40" y="1470" width="1120" height="420" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<text x="80" y="1530" font-family="Archivo" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="start">What Earth feels</text>
+<path d="M120,1590 V1810 H1100" stroke="#3A403C" stroke-width="3" fill="none"/>
+<text x="1100" y="1850" font-family="Barlow" font-size="26" font-weight="400" fill="#9AA39D" text-anchor="end">Time</text>
+<text x="136" y="1594" font-family="Barlow" font-size="26" font-weight="400" fill="#9AA39D" text-anchor="start">Activity</text>
+<path d="M180,1810 C213.6,1810 222.0,1720 264.0,1720 C369.0,1720 390.0,1783.0 600,1806" stroke="#fff195" stroke-width="5" fill="none" stroke-dasharray="14 10"/>
+<path d="M180,1810 C250.4,1810 268.0,1625 356.0,1625 C576.0,1625 620.0,1754.5 1060,1806" stroke="#ff9595" stroke-width="6" fill="none"/>
+<line x1="640" y1="1660" x2="700" y2="1660" stroke="#ff9595" stroke-width="6"/>
+<text x="716" y="1670" font-family="JetBrains Mono" font-size="28" font-weight="600" fill="#ff9595" text-anchor="start">Merged CMEs</text>
+<line x1="640" y1="1710" x2="700" y2="1710" stroke="#fff195" stroke-width="5" stroke-dasharray="14 10"/>
+<text x="716" y="1720" font-family="JetBrains Mono" font-size="28" font-weight="600" fill="#fff195" text-anchor="start">One CME alone</text>
+<text x="60" y="1930" font-family="Barlow" font-size="26" font-weight="400" fill="#9AA39D" text-anchor="start">Simplified illustration · not to scale</text>
+</svg>

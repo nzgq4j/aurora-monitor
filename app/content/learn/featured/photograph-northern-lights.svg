@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx="60%" cy="30%" r="90%">
+      <stop offset="0" stop-color="#06100a"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020612"/>
+      <stop offset="1" stop-color="#050806"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9595" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#ff9595" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#6CFF2B" stop-opacity="1"/>
+      <stop offset="1" stop-color="#6CFF2B" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sharp" x="-50%" y="-10%" width="200%" height="120%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="smear" x="-50%" y="-10%" width="200%" height="120%">
+      <feGaussianBlur stdDeviation="22 6"/>
+    </filter>
+    <filter id="glow" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <clipPath id="frame"><rect x="0" y="0" width="440" height="400" rx="20"/></clipPath>
+
+    <!-- one aurora scene in local coordinates 440 x 400 -->
+    <g id="rays">
+      <rect x="20" y="70" width="400" height="170" fill="url(#ray)" filter="url(#glow)" opacity="0.55"/>
+      <rect x="60" y="60" width="10" height="200" fill="url(#ray)"/>
+      <rect x="110" y="40" width="8" height="220" fill="url(#ray)"/>
+      <rect x="150" y="75" width="12" height="185" fill="url(#ray)"/>
+      <rect x="205" y="45" width="8" height="215" fill="url(#ray)"/>
+      <rect x="250" y="65" width="12" height="195" fill="url(#ray)"/>
+      <rect x="300" y="50" width="8" height="210" fill="url(#ray)"/>
+      <rect x="345" y="70" width="10" height="190" fill="url(#ray)"/>
+      <rect x="385" y="55" width="8" height="205" fill="url(#ray)"/>
+    </g>
+    <path id="land" d="M0 330 L60 300 L110 318 L170 285 L230 312 L300 292 L360 315 L440 298 L440 400 L0 400 Z" fill="#020302"/>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <text x="1540" y="120" text-anchor="end" font-family="Archivo" font-weight="800" font-size="48" fill="#C9D0CB">More light, more blur</text>
+  <text x="1540" y="168" text-anchor="end" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">same scene · ISO 3200 · f/2.8</text>
+
+  <!-- Panel 1: 1 s -->
+  <g transform="translate(70 250)">
+    <g clip-path="url(#frame)">
+      <rect width="440" height="400" fill="url(#sky)"/>
+      <g fill="#C9D0CB" opacity="0.5">
+        <circle cx="40" cy="30" r="2"/><circle cx="180" cy="22" r="1.6"/><circle cx="330" cy="28" r="2"/>
+        <circle cx="400" cy="140" r="1.6"/><circle cx="90" cy="160" r="1.6"/>
+      </g>
+      <g opacity="0.3" filter="url(#sharp)"><use href="#rays"/></g>
+      <use href="#land"/>
+    </g>
+    <rect width="440" height="400" rx="20" fill="none" stroke="#2A302C" stroke-width="2"/>
+    <text x="220" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="34" fill="#C9D0CB">1 s</text>
+    <text x="220" y="505" text-anchor="middle" font-family="Barlow" font-size="28" fill="#9AA39D">sharp but faint</text>
+  </g>
+
+  <!-- Panel 2: 6 s -->
+  <g transform="translate(580 250)">
+    <g clip-path="url(#frame)">
+      <rect width="440" height="400" fill="url(#sky)"/>
+      <g fill="#C9D0CB" opacity="0.85">
+        <circle cx="40" cy="30" r="2.4"/><circle cx="180" cy="22" r="2"/><circle cx="330" cy="28" r="2.4"/>
+        <circle cx="400" cy="140" r="2"/><circle cx="90" cy="160" r="2"/><circle cx="260" cy="18" r="1.6"/>
+      </g>
+      <g opacity="0.95" filter="url(#sharp)"><use href="#rays"/></g>
+      <use href="#land"/>
+    </g>
+    <rect width="440" height="400" rx="20" fill="none" stroke="#6CFF2B" stroke-width="3"/>
+    <text x="220" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="34" fill="#6CFF2B">6 s</text>
+    <text x="220" y="505" text-anchor="middle" font-family="Barlow" font-size="28" fill="#C9D0CB">bright and clear</text>
+  </g>
+
+  <!-- Panel 3: 25 s -->
+  <g transform="translate(1090 250)">
+    <g clip-path="url(#frame)">
+      <rect width="440" height="400" fill="url(#sky)"/>
+      <g stroke="#C9D0CB" stroke-width="3" stroke-linecap="round" opacity="0.85">
+        <line x1="34" y1="34" x2="48" y2="28"/><line x1="174" y1="26" x2="188" y2="20"/><line x1="324" y1="32" x2="338" y2="26"/>
+        <line x1="394" y1="144" x2="408" y2="138"/><line x1="84" y1="164" x2="98" y2="158"/><line x1="254" y1="22" x2="268" y2="16"/>
+      </g>
+      <g opacity="1" filter="url(#smear)"><use href="#rays"/><use href="#rays" x="14"/></g>
+      <use href="#land"/>
+    </g>
+    <rect width="440" height="400" rx="20" fill="none" stroke="#2A302C" stroke-width="2"/>
+    <text x="220" y="460" text-anchor="middle" font-family="JetBrains Mono" font-size="34" fill="#C9D0CB">25 s</text>
+    <text x="220" y="505" text-anchor="middle" font-family="Barlow" font-size="28" fill="#9AA39D">bright but smeared</text>
+  </g>
+
+  <text x="1540" y="860" text-anchor="end" font-family="Barlow" font-size="22" fill="#9AA39D">Simplified illustration</text>
+</svg>

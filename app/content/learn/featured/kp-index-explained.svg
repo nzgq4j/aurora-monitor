@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+<radialGradient id="bg" cx="62%" cy="55%" r="75%"><stop offset="0" stop-color="#0a110c"/><stop offset="1" stop-color="#000"/></radialGradient>
+<filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="blur20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="blur40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9AA39D"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6CFF2B"/></marker>
+
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<ellipse cx="300" cy="900" rx="700" ry="220" fill="#6CFF2B" opacity=".10" filter="url(#blur40)"/>
+<rect x="620" y="90" width="940" height="720" rx="20" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<text x="660" y="152" font-family="JetBrains Mono" font-size="24" fill="#9AA39D">Kp</text><text x="790" y="152" font-family="JetBrains Mono" font-size="24" fill="#9AA39D">NOAA storm</text><text x="1120" y="152" font-family="JetBrains Mono" font-size="24" fill="#9AA39D">aurora reach, approx.</text>
+<text x="1120" y="182" font-family="Barlow" font-size="24" fill="#9AA39D">geomagnetic latitude</text>
+<line x1="650" y1="210" x2="1530" y2="210" stroke="#2A302C" stroke-width="2"/>
+<text x="660" y="294" font-family="JetBrains Mono" font-weight="700" font-size="68" fill="#a1ff85">5</text><rect x="790" y="240" width="92" height="56" rx="14" fill="none" stroke="#a1ff85" stroke-width="2.5"/><text x="836" y="279" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#a1ff85">G1</text><text x="904" y="280" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">Minor</text><rect x="1120" y="260" width="300" height="12" rx="6" fill="#2A302C"/><rect x="1120" y="260" width="60" height="12" rx="6" fill="#a1ff85"/><text x="1520" y="280" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#C9D0CB">high lat.</text>
+<line x1="650" y1="328" x2="1530" y2="328" stroke="#2A302C" stroke-width="2"/>
+<text x="660" y="412" font-family="JetBrains Mono" font-weight="700" font-size="68" fill="#d0f88d">6</text><rect x="790" y="358" width="92" height="56" rx="14" fill="none" stroke="#d0f88d" stroke-width="2.5"/><text x="836" y="397" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#d0f88d">G2</text><text x="904" y="398" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">Moderate</text><rect x="1120" y="378" width="300" height="12" rx="6" fill="#2A302C"/><rect x="1120" y="378" width="120" height="12" rx="6" fill="#d0f88d"/><text x="1520" y="398" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#C9D0CB">~55°</text>
+<line x1="650" y1="446" x2="1530" y2="446" stroke="#2A302C" stroke-width="2"/>
+<text x="660" y="530" font-family="JetBrains Mono" font-weight="700" font-size="68" fill="#fff195">7</text><rect x="790" y="476" width="92" height="56" rx="14" fill="none" stroke="#fff195" stroke-width="2.5"/><text x="836" y="515" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#fff195">G3</text><text x="904" y="516" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">Strong</text><rect x="1120" y="496" width="300" height="12" rx="6" fill="#2A302C"/><rect x="1120" y="496" width="180" height="12" rx="6" fill="#fff195"/><text x="1520" y="516" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#C9D0CB">~50°</text>
+<line x1="650" y1="564" x2="1530" y2="564" stroke="#2A302C" stroke-width="2"/>
+<text x="660" y="648" font-family="JetBrains Mono" font-weight="700" font-size="68" fill="#ffc395">8</text><rect x="790" y="594" width="92" height="56" rx="14" fill="none" stroke="#ffc395" stroke-width="2.5"/><text x="836" y="633" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#ffc395">G4</text><text x="904" y="634" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">Severe</text><rect x="1120" y="614" width="300" height="12" rx="6" fill="#2A302C"/><rect x="1120" y="614" width="240" height="12" rx="6" fill="#ffc395"/><text x="1520" y="634" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#C9D0CB">~45°</text>
+<line x1="650" y1="682" x2="1530" y2="682" stroke="#2A302C" stroke-width="2"/>
+<text x="660" y="766" font-family="JetBrains Mono" font-weight="700" font-size="68" fill="#ff9595">9</text><rect x="790" y="712" width="92" height="56" rx="14" fill="none" stroke="#ff9595" stroke-width="2.5"/><text x="836" y="751" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#ff9595">G5</text><text x="904" y="752" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">Extreme</text><rect x="1120" y="732" width="300" height="12" rx="6" fill="#2A302C"/><rect x="1120" y="732" width="300" height="12" rx="6" fill="#ff9595"/><text x="1520" y="752" text-anchor="end" font-family="JetBrains Mono" font-weight="700" font-size="30" fill="#C9D0CB">~40°</text>
+<text x="1120" y="790" font-family="Barlow" font-size="22" fill="#9AA39D">Source: NOAA Space Weather Scales</text>
+<text x="40" y="872" font-family="Barlow" font-size="22" fill="#9AA39D">Latitudes approximate; aurora near the limit is often low on the horizon</text>
+<text x="1560" y="872" text-anchor="end" font-family="Barlow" font-size="22" fill="#9AA39D">Simplified illustration</text>
+</svg>

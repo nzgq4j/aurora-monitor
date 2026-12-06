@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx="65%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#07100a"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9595" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#ff9595" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#6CFF2B" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#6CFF2B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curtainDim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9595" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#ff9595" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#6CFF2B" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#6CFF2B" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <clipPath id="c1"><rect x="80" y="240" width="460" height="560" rx="22"/></clipPath>
+    <clipPath id="c2"><rect x="570" y="240" width="460" height="560" rx="22"/></clipPath>
+    <clipPath id="c3"><rect x="1060" y="240" width="460" height="560" rx="22"/></clipPath>
+    <g id="aurora">
+      <rect x="40" y="0" width="380" height="130" fill="url(#curtain)" filter="url(#glow)"/>
+      <g stroke="#6CFF2B" stroke-opacity="0.35" stroke-width="6" filter="url(#soft)">
+        <line x1="90" y1="20" x2="90" y2="110"/>
+        <line x1="160" y1="10" x2="160" y2="115"/>
+        <line x1="230" y1="25" x2="230" y2="112"/>
+        <line x1="300" y1="15" x2="300" y2="110"/>
+        <line x1="370" y1="25" x2="370" y2="108"/>
+      </g>
+    </g>
+    <g id="person" fill="#C9D0CB">
+      <circle cx="0" cy="-70" r="11"/>
+      <path d="M-12 -56 h24 l4 30 h-8 l-2 26 h-12 l-2 -26 h-8 z"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <!-- heading, top right (top-left kept free for the share-card title) -->
+  <text x="1520" y="120" text-anchor="end" font-family="Archivo" font-weight="800" font-size="48" fill="#C9D0CB">Which clouds hide the aurora?</text>
+  <text x="1520" y="168" text-anchor="end" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">aurora 100–300 km · weather below ~12 km</text>
+
+  <!-- Panel 1: low cloud -->
+  <rect x="80" y="240" width="460" height="560" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+  <g clip-path="url(#c1)">
+    <use href="#aurora" x="80" y="270"/>
+    <line x1="110" y1="440" x2="510" y2="440" stroke="#2A302C" stroke-width="2" stroke-dasharray="10 10"/>
+    <line x1="310" y1="625" x2="310" y2="612" stroke="#9AA39D" stroke-width="3" stroke-dasharray="8 8"/>
+    <g fill="#8a948e" filter="url(#soft)">
+      <ellipse cx="200" cy="585" rx="150" ry="34"/>
+      <ellipse cx="380" cy="580" rx="160" ry="38"/>
+      <ellipse cx="300" cy="565" rx="130" ry="30"/>
+    </g>
+    <rect x="80" y="700" width="460" height="100" fill="#050806"/>
+  </g>
+  <line x1="80" y1="700" x2="540" y2="700" stroke="#2A302C" stroke-width="2"/>
+  <use href="#person" x="310" y="700"/>
+  <text x="110" y="300" font-family="JetBrains Mono" font-size="24" fill="#C9D0CB">aurora</text>
+  <text x="110" y="472" font-family="Barlow" font-size="22" fill="#9AA39D">not to scale</text>
+  <text x="110" y="515" font-family="JetBrains Mono" font-size="24" fill="#C9D0CB">LOW &lt;2 km</text>
+  <text x="310" y="760" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="34" fill="#ff9595">Blocked</text>
+
+  <!-- Panel 2: middle cloud -->
+  <rect x="570" y="240" width="460" height="560" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+  <g clip-path="url(#c2)">
+    <use href="#aurora" x="570" y="270"/>
+    <line x1="600" y1="440" x2="1000" y2="440" stroke="#2A302C" stroke-width="2" stroke-dasharray="10 10"/>
+    <g fill="#7a847e" filter="url(#soft)">
+      <rect x="560" y="505" width="230" height="44" rx="22"/>
+      <rect x="840" y="512" width="210" height="40" rx="20"/>
+    </g>
+    <line x1="800" y1="700" x2="815" y2="556" stroke="#9AA39D" stroke-width="3" stroke-dasharray="8 8"/>
+    <line x1="815" y1="500" x2="830" y2="380" stroke="#6CFF2B" stroke-width="3" stroke-dasharray="8 8" stroke-opacity="0.8"/>
+    <rect x="570" y="700" width="460" height="100" fill="#050806"/>
+  </g>
+  <line x1="570" y1="700" x2="1030" y2="700" stroke="#2A302C" stroke-width="2"/>
+  <use href="#person" x="800" y="700"/>
+  <text x="600" y="300" font-family="JetBrains Mono" font-size="24" fill="#C9D0CB">aurora</text>
+  <text x="600" y="600" font-family="JetBrains Mono" font-size="24" fill="#C9D0CB">MIDDLE 2–7 km</text>
+  <text x="800" y="760" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="34" fill="#fff195">Gaps only</text>
+
+  <!-- Panel 3: high cloud -->
+  <rect x="1060" y="240" width="460" height="560" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+  <g clip-path="url(#c3)">
+    <use href="#aurora" x="1060" y="270"/>
+    <line x1="1090" y1="440" x2="1490" y2="440" stroke="#2A302C" stroke-width="2" stroke-dasharray="10 10"/>
+    <g fill="none" stroke="#C9D0CB" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" filter="url(#soft)">
+      <path d="M1080 480 q80 -18 160 0 t160 0 t160 0"/>
+      <path d="M1100 500 q70 -14 140 0 t140 0 t140 0"/>
+    </g>
+    <line x1="1290" y1="700" x2="1290" y2="390" stroke="#6CFF2B" stroke-width="3" stroke-dasharray="8 8" stroke-opacity="0.8"/>
+    <rect x="1060" y="700" width="460" height="100" fill="#050806"/>
+  </g>
+  <line x1="1060" y1="700" x2="1520" y2="700" stroke="#2A302C" stroke-width="2"/>
+  <use href="#person" x="1290" y="700"/>
+  <text x="1090" y="300" font-family="JetBrains Mono" font-size="24" fill="#C9D0CB">aurora</text>
+  <text x="1090" y="560" font-family="JetBrains Mono" font-size="24" fill="#C9D0CB">HIGH &gt;5 km</text>
+  <text x="1290" y="760" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="34" fill="#a1ff85">Dimmed</text>
+
+  <text x="1520" y="860" text-anchor="end" font-family="Barlow" font-size="22" fill="#9AA39D">Simplified illustration</text>
+</svg>

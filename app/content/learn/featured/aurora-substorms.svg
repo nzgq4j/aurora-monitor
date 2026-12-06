@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#050806"/>
+    </linearGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-300" y="-300" width="900" height="600">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="glowBig" filterUnits="userSpaceOnUse" x="-300" y="-300" width="900" height="600">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6CFF2B"/>
+    </marker>
+    <marker id="arrowM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9AA39D"/>
+    </marker>
+    <!-- Earth: sunlit left half, night right half -->
+    <g id="earth">
+      <circle r="55" fill="#6f8aa3"/>
+      <path d="M0,-55 A55,55 0 0 1 0,55 Z" fill="rgba(2,6,18,0.62)"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <!-- Heading (top right; top-left kept clear) -->
+  <text x="1560" y="120" text-anchor="end" font-family="Archivo" font-weight="800" font-size="48" fill="#C9D0CB">Stretch, then snap</text>
+  <text x="1560" y="168" text-anchor="end" font-family="Barlow" font-size="24" fill="#9AA39D">Simplified illustration · not to scale</text>
+
+  <!-- ============ Panel 1: growth (stretched tail) ============ -->
+  <rect x="40" y="230" width="750" height="630" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+  <text x="76" y="295" font-family="Archivo" font-weight="800" font-size="40" fill="#C9D0CB">1  Energy builds</text>
+
+  <g transform="translate(230 545)">
+    <!-- solar wind arrows -->
+    <g stroke="#9AA39D" stroke-width="2" marker-end="url(#arrowM)" opacity="0.8">
+      <line x1="-170" y1="-80" x2="-120" y2="-80"/>
+      <line x1="-170" y1="0" x2="-140" y2="0"/>
+      <line x1="-170" y1="80" x2="-120" y2="80"/>
+    </g>
+    <!-- dayside closed loops -->
+    <g fill="none" stroke="#9AA39D" stroke-width="2">
+      <path d="M8,-53 C-110,-110 -110,110 8,53"/>
+      <path d="M4,-55 C-150,-150 -150,150 4,55"/>
+    </g>
+    <!-- open lobe lines, stretched far downtail -->
+    <g fill="none" stroke="#9AA39D" stroke-width="2" opacity="0.75">
+      <path d="M-4,-55 C40,-175 230,-140 530,-60"/>
+      <path d="M-4,55 C40,175 230,140 530,60"/>
+      <path d="M2,-55 C50,-210 260,-190 530,-120"/>
+      <path d="M2,55 C50,210 260,190 530,120"/>
+    </g>
+    <!-- stretched closed loop: the "rubber band" -->
+    <path d="M-2,-55 C110,-110 450,-24 520,0 C450,24 110,110 -2,55" fill="none" stroke="#6CFF2B" stroke-width="7" opacity="0.45" filter="url(#glow)"/>
+    <path d="M-2,-55 C110,-110 450,-24 520,0 C450,24 110,110 -2,55" fill="none" stroke="#6CFF2B" stroke-width="3"/>
+    <use href="#earth"/>
+    <!-- faint quiet arc -->
+    <path d="M-30,-52 Q0,-64 30,-52" fill="none" stroke="#a1ff85" stroke-width="4" opacity="0.5" filter="url(#glow)"/>
+  </g>
+  <text x="76" y="812" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">Tail stretches, stores energy</text>
+
+  <!-- ============ Panel 2: release (snap back) ============ -->
+  <rect x="810" y="230" width="750" height="630" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+  <text x="846" y="295" font-family="Archivo" font-weight="800" font-size="40" fill="#C9D0CB">2  Snap back</text>
+
+  <g transform="translate(1000 545)">
+    <!-- dayside closed loops -->
+    <g fill="none" stroke="#9AA39D" stroke-width="2">
+      <path d="M8,-53 C-110,-110 -110,110 8,53"/>
+      <path d="M4,-55 C-150,-150 -150,150 4,55"/>
+    </g>
+    <!-- relaxed lobe lines -->
+    <g fill="none" stroke="#9AA39D" stroke-width="2" opacity="0.75">
+      <path d="M2,-55 C50,-200 260,-190 530,-160"/>
+      <path d="M2,55 C50,200 260,190 530,160"/>
+    </g>
+    <!-- relaxed, dipole-like night-side loops -->
+    <g fill="none" stroke="#6CFF2B" stroke-width="3">
+      <path d="M-6,-54 C170,-140 170,140 -6,54"/>
+    </g>
+    <g fill="none" stroke="#9AA39D" stroke-width="2">
+      <path d="M-4,-55 C240,-180 240,180 -4,55"/>
+    </g>
+    <!-- energy flowing back toward Earth -->
+    <g stroke="#6CFF2B" stroke-width="4" marker-end="url(#arrowG)">
+      <line x1="300" y1="0" x2="200" y2="0"/>
+    </g>
+    <!-- plasmoid released downtail -->
+    <ellipse cx="430" cy="0" rx="72" ry="34" fill="none" stroke="#9AA39D" stroke-width="2" stroke-dasharray="8 6"/>
+    <g stroke="#9AA39D" stroke-width="2" marker-end="url(#arrowM)">
+      <line x1="510" y1="0" x2="545" y2="0"/>
+    </g>
+    <use href="#earth"/>
+    <!-- bright aurora at both poles -->
+    <path d="M-34,-50 Q0,-70 34,-50" fill="none" stroke="#a1ff85" stroke-width="14" opacity="0.8" filter="url(#glowBig)"/>
+    <path d="M-34,-50 Q0,-70 34,-50" fill="none" stroke="#a1ff85" stroke-width="5"/>
+    <path d="M-34,50 Q0,70 34,50" fill="none" stroke="#a1ff85" stroke-width="14" opacity="0.8" filter="url(#glowBig)"/>
+    <path d="M-34,50 Q0,70 34,50" fill="none" stroke="#a1ff85" stroke-width="5"/>
+  </g>
+  <text x="846" y="812" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">Energy released: aurora erupts</text>
+</svg>
