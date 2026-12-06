@@ -29,3 +29,16 @@
 .rows dd { margin: 0; font: 600 15px var(--f-mono); color: var(--soft); white-space: nowrap; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 380px) { .tile { padding: 14px 13px 15px; border-radius: 18px; } .moon :global(svg) { width: 72px; height: 72px; } }
+.button { text-align: left; cursor: pointer; color: inherit; font: inherit; transition: border-color .15s; }
+.button:hover, .button:focus-visible { border-color: var(--green); }
+.more { margin-left: auto; color: var(--dim); }
+.button:hover .more { color: var(--green); }
+.sheet { display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
+.sheetBig { display: block; font: 800 44px/1 var(--f-display); color: #fff; }
+.sheetSub { display: block; margin-top: 6px; font-size: 16px; color: var(--soft); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 0; }
+.lgHorizon { border-top: 2px solid #8a90a6; }
+.lgDark { border-top: 2px dashed rgba(108, 255, 43, .7); margin-left: 8px; }
+.sheet .rows { border: 1px solid var(--line-2); border-radius: 16px; padding: 0 16px; background: #0b0d0c; }
+.sheet .rows div { padding: 13px 0; }
