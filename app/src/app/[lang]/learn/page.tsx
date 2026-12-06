@@ -54,9 +54,15 @@ export default async function Page({ params }: Props) {
             <div key={p.title} className="learn-path">
               <b>{p.title}</b>
               <span>{p.summary}</span>
-              <ol>
-                {p.numbers.map(n => byNumber(n)).filter((a): a is NonNullable<typeof a> => !!a).map(a => (
-                  <li key={a.slug}><Link href={`/learn/${a.slug}`}>{a.title.split(':')[0]}</Link></li>
+              <ol className="learn-steps">
+                {p.numbers.map(n => byNumber(n)).filter((a): a is NonNullable<typeof a> => !!a).map((a, i) => (
+                  <li key={a.slug}>
+                    <Link href={`/learn/${a.slug}`} className="learn-step">
+                      <span className="learn-step-n mono" aria-hidden="true">{i + 1}</span>
+                      <span className="learn-step-t">{a.title.split(':')[0]}<small>{a.minutes} min read</small></span>
+                      <svg className="learn-step-go" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </Link>
+                  </li>
                 ))}
               </ol>
             </div>
