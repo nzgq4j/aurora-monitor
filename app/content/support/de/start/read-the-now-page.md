@@ -27,18 +27,11 @@ Die Karte **Heute Nacht** ist die Einschätzung für Ihren Heimatort. Sie verbin
 
 Die Zeiten auf der Karte sind Ortszeit des jeweiligen Ortes.
 
-## Ihr Himmel
+## Beobachtungsbedingungen
 
-**Ihr Himmel** zeigt die vier Werte hinter der Einschätzung, für genau jetzt:
+**Beobachtungsbedingungen** zeigt, was darüber entscheidet, ob Sie an Ihrem Ort Polarlicht sehen: das Polarlicht über Ihnen, den Kp-Wert, den Ihr Ort braucht, Bewölkung, Dunkelheit und den Mond, dazu Temperatur, Wind, Niederschlag, Sicht und Objektivbeschlag. Tippen Sie auf eine Kachel, um ihre Details mit einem 24-Stunden-Diagramm zu sehen. Siehe [Beobachtungsbedingungen](/support/start/viewing-conditions).
 
-- **Aurora:** die Chance auf Polarlicht über Ihnen oder knapp polwärts von Ihnen.
-- **Wolken:** die vorhergesagte Bewölkung für die nächste Stunde, abgeglichen mit Satellitenbildern.
-- **Dunkel:** ob die Sonne weit genug unter dem Horizont steht, und bis wann.
-- **Nötig:** der Kp-Wert, den Ihr Ort normalerweise braucht, bevor dort Polarlicht zu sehen ist.
-
-Tippen Sie auf das **i** in der Ecke einer Karte, um eine kurze, einfache Erklärung zu allem darauf zu sehen.
-
-![Ihr Himmel: Polarlicht, Wolken, Dunkelheit und der Kp-Wert, den Ihr Ort braucht](screen:your-sky)
+![Beobachtungsbedingungen: Polarlicht, der nötige Kp-Wert, Bewölkung, Dunkelheit, der Mond und das Wetter](screen:viewing-conditions)
 
 ## Die nächsten Tage
 

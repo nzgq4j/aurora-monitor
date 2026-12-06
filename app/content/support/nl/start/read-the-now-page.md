@@ -27,18 +27,11 @@ De kaart **Vannacht** geeft het oordeel voor je thuislocatie. Hij combineert vie
 
 De tijden op de kaart zijn de lokale tijden van de plek.
 
-## Jouw hemel
+## Waarneemomstandigheden
 
-**Jouw hemel** toont de vier getallen achter het oordeel, voor dit moment:
+**Waarneemomstandigheden** toont wat bepaalt of je het poollicht op je plek te zien krijgt: het poollicht recht boven je, de Kp die je plek nodig heeft, bewolking, duisternis en de maan, plus de temperatuur, wind, neerslag, zicht en condens op de lens. Tik op een tegel voor de details, met een grafiek van 24 uur. Zie [Waarneemomstandigheden](/support/start/viewing-conditions).
 
-- **Aurora:** de kans op poollicht recht boven je of net iets dichter bij de pool.
-- **Wolken:** de verwachte bewolking voor het komende uur, gecontroleerd met satellietbeelden.
-- **Donker:** of de zon ver genoeg onder de horizon staat, en tot wanneer.
-- **Nodig:** de Kp die je plek meestal nodig heeft voordat er poollicht te zien is.
-
-Tik op de **i** in de hoek van een kaart voor een korte, eenvoudige uitleg van alles erop.
-
-![Jouw hemel: poollicht, bewolking, duisternis en de Kp die je plek nodig heeft](screen:your-sky)
+![Waarneemomstandigheden: poollicht, de benodigde Kp, bewolking, duisternis, de maan en het weer](screen:viewing-conditions)
 
 ## De komende dagen
 

@@ -21,7 +21,7 @@ Nyt-sivun **Revontulivyöhyke**-kartta näyttää tämän renkaan sellaisena kui
 
 ## Miksi ne näkyvät vyöhykkeen ulkopuolelle
 
-Revontulet ovat korkealla, 100 km:ssä ja ylempänä. Muutaman sadan kilometrin päästä vyöhykkeen ulkopuolelta näet yhä niiden yläosan matalalla horisontin yllä navan suunnassa. Siksi **Oma taivas** -kortti etsii revontulia paikkasi ja noin 6 leveysasteen päässä navan suuntaan olevan alueen väliltä.
+Revontulet ovat korkealla, 100 km:ssä ja ylempänä. Muutaman sadan kilometrin päästä vyöhykkeen ulkopuolelta näet yhä niiden yläosan matalalla horisontin yllä navan suunnassa. Siksi **Havainto-olosuhteet** -kortin **Revontulet**-ruutu etsii revontulia paikkasi ja noin 6 leveysasteen päässä navan suuntaan olevan alueen väliltä.
 
 ## Lähteet
 

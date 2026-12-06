@@ -27,18 +27,11 @@ Siden **Nu** svarer på to spørgsmål: Hvad gør nordlyset lige nu, og er det v
 
 Tidspunkterne på kortet er i stedets lokale tid.
 
-## Din himmel
+## Observationsforhold
 
-**Din himmel** viser de fire tal bag vurderingen, lige nu:
+**Observationsforhold** viser det, der afgør, om du får nordlyset at se på dit sted: nordlyset over dig, den Kp, dit sted kræver, skydække, mørke og Månen samt temperatur, vind, nedbør, sigtbarhed og dug på objektivet. Tryk på et felt for at se detaljerne med et diagram over 24 timer. Se [Observationsforhold](/support/start/viewing-conditions).
 
-- **Nordlys:** chancen for nordlys lige over dig eller lidt mod polen fra dig.
-- **Skyer:** prognosen for skyer den næste time, tjekket mod satellitbilleder.
-- **Mørke:** om Solen er langt nok under horisonten, og indtil hvornår.
-- **Kræver:** den Kp, dit sted normalt kræver, før der ses nordlys der.
-
-Tryk på **i** i et korts hjørne for en kort og enkel forklaring af alt på kortet.
-
-![Din himmel: nordlys, skyer, mørke og den Kp, dit sted kræver](screen:your-sky)
+![Observationsforhold: nordlys, den nødvendige Kp, skydække, mørke, Månen og vejret](screen:viewing-conditions)
 
 ## De kommende dage
 

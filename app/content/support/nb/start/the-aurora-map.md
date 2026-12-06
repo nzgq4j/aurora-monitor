@@ -29,6 +29,8 @@ Dra panelet opp, eller trykk på **Vis mer**, og trykk deretter på **Kartlag** 
 
 ![Kartlagene: nordlys, skyer, natt, beste steder, observasjoner, lagrede steder og bylys](screen:map-layers)
 
+På en datamaskin åpner knappen **Kartlag** øverst på kartet den samme listen og viser hvor mange lag som er slått på. Valgene gjelder med en gang; klikk utenfor listen eller trykk på Escape for å lukke den.
+
 **Kartvisning** bytter mellom **Flatt kart** og **3D-globus**. Globusen viser hele ovalen, med nattsiden og bylysene.
 
 ## Det siste døgnet

@@ -17,13 +17,13 @@ Kontoen er gratis. Chaser er en valgfri opgradering; se [Abonnementer: Gratis og
 2. Indtast dit navn, din e-mailadresse og en adgangskode på mindst 8 tegn, og tryk på **Opret konto**.
 3. Åbn bekræftelseslinket, som vi sender dig på e-mail, for at gøre det færdigt.
 
-Du kan også trykke på **Google** for at bruge din Google-konto i stedet for en adgangskode.
+Du kan også trykke på **Fortsæt med Google** for at bruge din Google-konto i stedet for en adgangskode.
 
-![Formularen Opret konto med Google-knappen nedenunder](screen:signin)
+![Formularen Opret konto med Fortsæt med Google nedenunder](screen:signin)
 
 ## Log ind på en anden enhed
 
-Vælg **Log ind**, og brug den samme e-mail og adgangskode, eller **Google**. Steder, du har gemt på enheden, før du loggede ind, føjes til din konto, op til dit abonnements grænse.
+Vælg **Log ind**, og brug den samme e-mail og adgangskode, eller **Fortsæt med Google**. Steder, du har gemt på enheden, før du loggede ind, føjes til din konto, op til dit abonnements grænse.
 
 ## Glemt din adgangskode?
 

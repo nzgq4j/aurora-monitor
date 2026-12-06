@@ -13,7 +13,7 @@ The auroral oval is centred on Earth's **magnetic** pole, not the geographic Nor
 
 ## How Polar Lights uses it
 
-The **Your sky** card shows your magnetic latitude (**Mag. lat**) and, under **Needs**, the Kp at which aurora is usually seen from your place. Places right under the auroral zone can see aurora even at Kp 0. Further from the pole, every 2° of magnetic latitude adds roughly one point of Kp.
+The **Needs** tile in **Viewing conditions** shows your magnetic latitude (**Mag. lat**) and the Kp at which aurora is usually seen from your place. Places right under the auroral zone can see aurora even at Kp 0. Further from the pole, every 2° of magnetic latitude adds roughly one point of Kp. Tap the tile to see whether Kp is high enough right now.
 
 ## It changes
 

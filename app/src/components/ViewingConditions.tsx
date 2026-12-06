@@ -125,7 +125,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
     <div className={s.head}>
       <div className={s.headText}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <h2 id="viewing-conditions" className="display" style={{ fontSize: 'var(--h-section)', lineHeight: 1, margin: 0 }}>{headLead(t('vc.h2a'))}<span className="hl">{t('vc.h2b')}</span></h2>
+          <h2 id="viewing-conditions" className="display" style={{ fontSize: 'var(--h-section)', lineHeight: 1, margin: 0 }}>{headLead(t('vc.h2a'), t('vc.h2b'))}<span className="hl">{t('vc.h2b')}</span></h2>
           <InfoButton title={headText(t('vc.h2a'), t('vc.h2b'))} content={skyInfo(t)} />
         </div>
         {shownPlace && (

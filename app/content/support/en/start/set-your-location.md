@@ -16,7 +16,7 @@ Then choose **Save as Home**. Your alerts are for this place too.
 
 ## Switch between places
 
-Tap the place name at the top of the **Tonight** card. **Saved locations** lists your places; tap one to see tonight's forecast there. **Your sky**, further down, always shows the same place, and its **Change location** button opens the same list.
+Tap the place name at the top of the **Tonight** card. **Saved locations** lists your places; tap one to see tonight's forecast there. **Viewing conditions**, further down, always shows the same place, and its **Change location** button opens the same list.
 
 ![The place list: saved places, Another place… and Manage saved locations](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Tap the place name at the top of the **Tonight** card. **Saved locations** lists
 
 In the list, tap **Another place…** and find it the same way. Then choose:
 
-- **Show this place** to see its forecast now without saving it. **Back to Home** in **Your sky** returns to Home.
+- **Show this place** to see its forecast now without saving it. **Back to Home** in **Viewing conditions** returns to Home.
 - **Save as Home** to make it your Home. On the Free plan, this replaces your current Home.
 
 ## Manage your places

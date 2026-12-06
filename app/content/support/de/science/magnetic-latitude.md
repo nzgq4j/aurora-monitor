@@ -13,7 +13,7 @@ Das Polarlichtoval liegt um den **magnetischen** Pol der Erde, nicht um den geog
 
 ## Wie Polar Lights sie nutzt
 
-Die Karte **Ihr Himmel** zeigt Ihre magnetische Breite (**Magn. Breite**) und unter **Nötig** den Kp-Wert, ab dem Polarlicht von Ihrem Ort aus normalerweise zu sehen ist. Orte direkt unter der Polarlichtzone können Polarlicht sogar bei Kp 0 sehen. Weiter vom Pol entfernt kommt pro 2° magnetischer Breite ungefähr ein Kp-Punkt hinzu.
+Die Kachel **Nötig** in **Beobachtungsbedingungen** zeigt Ihre magnetische Breite (**Magn. Breite**) und den Kp-Wert, ab dem Polarlicht von Ihrem Ort aus normalerweise zu sehen ist. Orte direkt unter der Polarlichtzone können Polarlicht sogar bei Kp 0 sehen. Weiter vom Pol entfernt kommt pro 2° magnetischer Breite ungefähr ein Kp-Punkt hinzu. Tippen Sie auf die Kachel, um zu sehen, ob der Kp-Wert im Moment hoch genug ist.
 
 ## Sie verändert sich
 

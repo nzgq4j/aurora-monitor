@@ -16,7 +16,7 @@ Vælg så **Gem som Hjem**. Dine varsler gælder også for dette sted.
 
 ## Skift mellem steder
 
-Tryk på stedets navn øverst på **I nat**-kortet. **Gemte placeringer** viser dine steder; tryk på et af dem for at se nattens prognose der. **Din himmel** længere nede viser altid det samme sted, og dens knap **Skift placering** åbner den samme liste.
+Tryk på stedets navn øverst på **I nat**-kortet. **Gemte placeringer** viser dine steder; tryk på et af dem for at se nattens prognose der. **Observationsforhold** længere nede viser altid det samme sted, og knappen **Skift placering** der åbner den samme liste.
 
 ![Stedlisten: gemte steder, Et andet sted… og Administrer gemte placeringer](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Tryk på stedets navn øverst på **I nat**-kortet. **Gemte placeringer** viser 
 
 Tryk på **Et andet sted…** i listen, og find stedet på samme måde. Vælg derefter:
 
-- **Vis dette sted** for at se prognosen der nu uden at gemme det. **Tilbage til Hjem** i **Din himmel** fører dig tilbage til Hjem.
+- **Vis dette sted** for at se prognosen der nu uden at gemme det. **Tilbage til Hjem** i **Observationsforhold** fører dig tilbage til Hjem.
 - **Gem som Hjem** for at gøre det til dit Hjem. Med abonnementet Gratis erstatter det dit nuværende Hjem.
 
 ## Administrer dine steder

@@ -27,18 +27,11 @@ Kortet **I kväll** är bedömningen för ditt Hem. Den väger samman fyra saker
 
 Tiderna på kortet är lokala för platsen.
 
-## Din himmel
+## Observationsförhållanden
 
-**Din himmel** visar de fyra värdena bakom bedömningen, för just nu:
+**Observationsförhållanden** visar det som avgör om du får se norrskenet där du är: norrskenet rakt ovanför, det Kp som din plats behöver, molnighet, mörker och månen, samt temperatur, vind, nederbörd, sikt och imma på objektivet. Tryck på en ruta för detaljerna, med ett diagram över 24 timmar. Se [Observationsförhållanden](/support/start/viewing-conditions).
 
-- **Norrsken:** chansen till norrsken rakt ovanför dig eller strax mot polen från dig.
-- **Moln:** prognosen för moln den närmaste timmen, kontrollerad mot satellitbilder.
-- **Mörkt:** om solen är tillräckligt långt under horisonten, och till när.
-- **Kräver:** det Kp som din plats brukar behöva innan norrsken syns där.
-
-Tryck på **i** i hörnet av ett kort för en kort och enkel förklaring av allt på kortet.
-
-![Din himmel: norrsken, moln, mörker och det Kp som din plats behöver](screen:your-sky)
+![Observationsförhållanden: norrsken, Kp som krävs, molnighet, mörker, månen och vädret](screen:viewing-conditions)
 
 ## De kommande dagarna
 

@@ -11,7 +11,7 @@ Die Raumsonden **DSCOVR** der NOAA und **ACE** der NASA befinden sich am Punkt L
 
 ## Das Polarlicht: das OVATION-Modell der NOAA
 
-Das **OVATION**-Modell setzt den an L1 gemessenen Sonnenwind in eine Karte um, die rund um jeden Pol die Wahrscheinlichkeit von Polarlicht direkt über dem jeweiligen Ort zeigt, für etwa die nächsten 30 bis 90 Minuten. Es wird alle paar Minuten aktualisiert. Darauf beruhen die Karte **Polarlichtoval**, die Ebene Polarlicht der Karte, der Wert **Aurora** in **Ihr Himmel** und die ersten Stunden der Einschätzung **Heute Nacht**.
+Das **OVATION**-Modell setzt den an L1 gemessenen Sonnenwind in eine Karte um, die rund um jeden Pol die Wahrscheinlichkeit von Polarlicht direkt über dem jeweiligen Ort zeigt, für etwa die nächsten 30 bis 90 Minuten. Es wird alle paar Minuten aktualisiert. Darauf beruhen die Karte **Polarlichtoval**, die Ebene Polarlicht der Karte, die Kachel **Aurora** in **Beobachtungsbedingungen** und die ersten Stunden der Einschätzung **Heute Nacht**.
 
 ## Kp
 
@@ -26,7 +26,7 @@ Der **Kp**-Index stammt aus dem Netz von Bodenmagnetometern des GFZ Potsdam und 
 
 ## Wetter und Dunkelheit
 
-- **Wolkenvorhersagen** stammen von Open-Meteo, der **Wolkenabgleich per Satellit** von Infrarotbildern von EUMETSAT.
+- **Wolken- und Wettervorhersagen** stammen von Open-Meteo: Bewölkung, Temperatur, Wind, Niederschlag, Sicht und Luftfeuchtigkeit, Stunde für Stunde für Ihren Ort. Der **Wolkenabgleich per Satellit** stammt von Infrarotbildern von EUMETSAT.
 - **Dunkelheit und Mond** berechnet die App aus Ihrer Position und der Uhrzeit.
 - **Stadtlichter** auf der Karte stammen aus Black Marble der NASA.
 

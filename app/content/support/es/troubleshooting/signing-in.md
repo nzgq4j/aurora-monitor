@@ -7,7 +7,7 @@ order: 70
 
 | Mensaje | Qué hacer |
 | --- | --- |
-| **Ese correo y esa contraseña no coinciden con ninguna cuenta.** | Comprueba que el correo no tenga errores. Si has olvidado la contraseña, restablécela (más abajo). Si creaste la cuenta con Google, toca **Google**. |
+| **Ese correo y esa contraseña no coinciden con ninguna cuenta.** | Comprueba que el correo no tenga errores. Si has olvidado la contraseña, restablécela (más abajo). Si creaste la cuenta con Google, toca **Continuar con Google**. |
 | **Primero confirma tu correo. Busca el enlace en tu bandeja de entrada.** | Abre el enlace del correo que te enviamos al crear la cuenta. Si no está en tu bandeja de entrada, revisa el spam. |
 | **Ya existe una cuenta con ese correo. Inicia sesión.** | Ya tienes una cuenta. Elige **Entrar** o restablece la contraseña. |
 | **Demasiados intentos. Espera unos minutos e inténtalo de nuevo.** | Espera unos minutos antes de volver a intentarlo o de pedir otro correo. |

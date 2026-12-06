@@ -13,7 +13,7 @@ Nordlysovalen er centreret om Jordens **magnetiske** pol, ikke den geografiske n
 
 ## Sådan bruger Polar Lights den
 
-**Din himmel** viser din magnetiske bredde (**Mag. bredde**) og under **Kræver** den Kp, hvor der normalt ses nordlys fra dit sted. Steder lige under nordlyszonen kan se nordlys selv ved Kp 0. Længere fra polen lægger hver 2° magnetisk bredde ca. ét point til den Kp, der kræves.
+Feltet **Kræver** i **Observationsforhold** viser din magnetiske bredde (**Mag. bredde**) og den Kp, hvor der normalt ses nordlys fra dit sted. Steder lige under nordlyszonen kan se nordlys selv ved Kp 0. Længere fra polen lægger hver 2° magnetisk bredde ca. ét point til den Kp, der kræves. Tryk på feltet for at se, om Kp er høj nok lige nu.
 
 ## Den ændrer sig
 

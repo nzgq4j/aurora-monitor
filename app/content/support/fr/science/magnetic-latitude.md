@@ -13,7 +13,7 @@ L’ovale auroral est centré sur le pôle **magnétique** de la Terre, et non s
 
 ## Comment Polar Lights l’utilise
 
-La carte **Votre ciel** indique votre latitude magnétique (**Lat. mag.**) et, sous **Requis**, le Kp à partir duquel l’aurore est habituellement visible depuis votre lieu. Les lieux situés juste sous la zone aurorale peuvent voir l’aurore même à Kp 0. Plus loin du pôle, chaque tranche de 2° de latitude magnétique ajoute environ un point de Kp.
+La vignette **Requis** de **Conditions d’observation** indique votre latitude magnétique (**Lat. mag.**) et le Kp à partir duquel l’aurore est habituellement visible depuis votre lieu. Les lieux situés juste sous la zone aurorale peuvent voir l’aurore même à Kp 0. Plus loin du pôle, chaque tranche de 2° de latitude magnétique ajoute environ un point de Kp. Touchez la vignette pour savoir si le Kp est suffisant en ce moment.
 
 ## Elle évolue
 

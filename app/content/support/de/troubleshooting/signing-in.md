@@ -7,7 +7,7 @@ order: 70
 
 | Meldung | Was Sie tun können |
 | --- | --- |
-| **E-Mail und Passwort passen zu keinem Konto.** | Prüfen Sie die E-Mail-Adresse auf Tippfehler. Wenn Sie das Passwort vergessen haben, setzen Sie es zurück (siehe unten). Wenn Sie das Konto mit Google erstellt haben, tippen Sie stattdessen auf **Google**. |
+| **E-Mail und Passwort passen zu keinem Konto.** | Prüfen Sie die E-Mail-Adresse auf Tippfehler. Wenn Sie das Passwort vergessen haben, setzen Sie es zurück (siehe unten). Wenn Sie das Konto mit Google erstellt haben, tippen Sie stattdessen auf **Weiter mit Google**. |
 | **Bestätigen Sie zuerst Ihre E-Mail-Adresse. Der Link ist in Ihrem Posteingang.** | Öffnen Sie den Link in der E-Mail, die wir Ihnen beim Erstellen des Kontos gesendet haben. Prüfen Sie den Spam-Ordner, wenn sie nicht in Ihrem Posteingang ist. |
 | **Es gibt bereits ein Konto mit dieser E-Mail. Melden Sie sich stattdessen an.** | Sie haben bereits ein Konto. Wählen Sie **Anmelden** oder setzen Sie das Passwort zurück. |
 | **Zu viele Versuche. Warten Sie ein paar Minuten und versuchen Sie es erneut.** | Warten Sie ein paar Minuten, bevor Sie es erneut versuchen oder eine weitere E-Mail anfordern. |

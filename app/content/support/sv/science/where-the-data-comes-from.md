@@ -11,7 +11,7 @@ NOAA:s **DSCOVR** och NASA:s **ACE** befinner sig vid punkten L1, ungefär **1,5
 
 ## Norrskenet: NOAA:s OVATION-modell
 
-Modellen **OVATION** omvandlar solvinden som mäts vid L1 till en karta över chansen till norrsken i zenit runt varje pol, för ungefär de närmaste 30 till 90 minuterna. Den uppdateras med några minuters mellanrum. Den styr kartan **Norrskensoval**, kartans lager Norrsken, värdet **Norrsken** i **Din himmel** och de första timmarna i bedömningen **I kväll**.
+Modellen **OVATION** omvandlar solvinden som mäts vid L1 till en karta över chansen till norrsken i zenit runt varje pol, för ungefär de närmaste 30 till 90 minuterna. Den uppdateras med några minuters mellanrum. Den styr kartan **Norrskensoval**, kartans lager Norrsken, rutan **Norrsken** i **Observationsförhållanden** och de första timmarna i bedömningen **I kväll**.
 
 ## Kp
 
@@ -26,7 +26,7 @@ Modellen **OVATION** omvandlar solvinden som mäts vid L1 till en karta över ch
 
 ## Väder och mörker
 
-- **Molnprognoser** kommer från Open-Meteo; **satellitkontrollen av moln** från EUMETSAT:s infraröda bilder.
+- **Moln- och väderprognoser** kommer från Open-Meteo: moln, temperatur, vind, nederbörd, sikt och luftfuktighet, timme för timme för din plats. **Satellitkontrollen av moln** kommer från EUMETSAT:s infraröda bilder.
 - **Mörker och månen** räknas ut i appen utifrån din position och tiden.
 - **Stadsljus** på kartan kommer från NASA:s Black Marble.
 

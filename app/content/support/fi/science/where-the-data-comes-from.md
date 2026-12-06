@@ -11,7 +11,7 @@ NOAA:n **DSCOVR**- ja NASAn **ACE**-luotaimet ovat L1-pisteessä noin **1,5 milj
 
 ## Revontulet: NOAA:n OVATION-malli
 
-**OVATION**-malli muuntaa L1-pisteessä mitatun aurinkotuulen kartaksi, joka näyttää revontulten todennäköisyyden yläpuolella kummankin navan ympärillä suunnilleen seuraavien 30–90 minuutin ajalle. Se päivittyy muutaman minuutin välein. Sen varassa toimivat **Revontulivyöhyke**-kartta, kartan Revontulet-taso, **Oma taivas** -kortin **Revontulet**-luku ja **Tänä yönä** -arvion ensimmäiset tunnit.
+**OVATION**-malli muuntaa L1-pisteessä mitatun aurinkotuulen kartaksi, joka näyttää revontulten todennäköisyyden yläpuolella kummankin navan ympärillä suunnilleen seuraavien 30–90 minuutin ajalle. Se päivittyy muutaman minuutin välein. Sen varassa toimivat **Revontulivyöhyke**-kartta, kartan Revontulet-taso, **Havainto-olosuhteet** -kortin **Revontulet**-ruutu ja **Tänä yönä** -arvion ensimmäiset tunnit.
 
 ## Kp
 
@@ -26,7 +26,7 @@ NOAA:n **DSCOVR**- ja NASAn **ACE**-luotaimet ovat L1-pisteessä noin **1,5 milj
 
 ## Sää ja pimeys
 
-- **Pilviennusteet** tulevat Open-Meteolta ja **satelliittipilvitarkistus** EUMETSATin infrapunakuvista.
+- **Pilvi- ja sääennusteet** tulevat Open-Meteolta: pilvisyys, lämpötila, tuuli, sade, näkyvyys ja ilmankosteus tunti tunnilta paikallesi. **Satelliittipilvitarkistus** perustuu EUMETSATin infrapunakuviin.
 - **Pimeys ja Kuu** lasketaan sovelluksessa sijaintisi ja kellonajan perusteella.
 - Kartan **kaupunkien valot** tulevat NASAn Black Marble -aineistosta.
 

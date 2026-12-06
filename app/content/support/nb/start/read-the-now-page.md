@@ -27,18 +27,11 @@ order: 40
 
 Tidene på kortet er lokale for stedet.
 
-## Din himmel
+## Observasjonsforhold
 
-**Din himmel** viser de fire tallene bak vurderingen, akkurat nå:
+**Observasjonsforhold** viser det som avgjør om du får se nordlyset der du er: nordlyset over deg, Kp-en stedet ditt trenger, skydekke, mørke og månen, i tillegg til temperatur, vind, nedbør, sikt og dugg på objektivet. Trykk på en rute for å se detaljene, med et diagram for 24 timer. Se [Observasjonsforhold](/support/start/viewing-conditions).
 
-- **Nordlys:** sjansen for nordlys rett over deg eller litt nærmere polen.
-- **Skyer:** skyvarselet for den neste timen, kontrollert mot satellittbilder.
-- **Mørkt:** om sola er langt nok under horisonten, og til når.
-- **Trenger:** Kp-en stedet ditt vanligvis trenger før nordlys kan ses der.
-
-Trykk på **i** i hjørnet av et kort for en kort og enkel forklaring av alt på kortet.
-
-![Din himmel: nordlys, skyer, mørke og Kp-en stedet ditt trenger](screen:your-sky)
+![Observasjonsforhold: nordlys, nødvendig Kp, skydekke, mørke, månen og været](screen:viewing-conditions)
 
 ## De neste dagene
 

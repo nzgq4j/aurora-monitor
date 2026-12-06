@@ -7,7 +7,7 @@ order: 70
 
 | Message | What to do |
 | --- | --- |
-| **That email and password don't match an account.** | Check the email for typos. If you've forgotten the password, reset it (below). If you created the account with Google, tap **Google** instead. |
+| **That email and password don't match an account.** | Check the email for typos. If you've forgotten the password, reset it (below). If you created the account with Google, tap **Continue with Google** instead. |
 | **Confirm your email first. Check your inbox for the link.** | Open the link in the email we sent when you created the account. Check spam if it isn't in your inbox. |
 | **An account with that email already exists. Sign in instead.** | You already have an account. Choose **Sign in**, or reset the password. |
 | **Too many attempts. Wait a few minutes and try again.** | Wait a few minutes before trying again or asking for another email. |

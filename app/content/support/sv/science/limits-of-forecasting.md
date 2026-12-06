@@ -23,7 +23,7 @@ Bz kan svänga mellan norr och söder inom några minuter, och substormar frigö
 
 ## Lokala förhållanden
 
-Även en perfekt rymdväderprognos kan förstöras av moln, månsken, ljusföroreningar eller skymning. Polar Lights väger samman dem med norrskensprognosen i bedömningen **I kväll**, men molnprognoser har sina egna fel; satellitkontrollen i **Din himmel** hjälper till att fånga dem.
+Även en perfekt rymdväderprognos kan förstöras av moln, månsken, ljusföroreningar eller skymning. Polar Lights väger samman dem med norrskensprognosen i bedömningen **I kväll**, men molnprognoser har sina egna fel; satellitkontrollen i **Observationsförhållanden** hjälper till att fånga dem.
 
 ## Få ut det mesta av den
 

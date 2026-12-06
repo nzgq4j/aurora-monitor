@@ -59,7 +59,9 @@ const SHOTS = [
   { name: 'tonight-places', path: '', full: true, setup: async p => { await p.locator('.tonight-place').first().click(); await p.waitForTimeout(800); } },
   { name: 'you-locations', path: '/dashboard', setup: async (p, l) => { await p.locator('.you-row', { hasText: msg(l, 'you.locations') }).first().click(); await p.waitForTimeout(1200); } },
   { name: 'now-top', path: '' },
-  { name: 'your-sky', path: '', target: 'section[aria-labelledby="your-sky"]' },
+  { name: 'viewing-conditions', path: '', target: 'section[aria-labelledby="viewing-conditions"]', height: 2200, wait: 4000 },
+  { name: 'vc-cloud', path: '', full: true, height: 1010, wait: 4000, setup: async (p, l) => {
+      await p.locator(`button[aria-label="${msg(l, 'vc.cloudSheet.open')}"]`).first().click(); await p.waitForTimeout(1200); } },
   { name: 'map', path: '/map', full: true, wait: 6000 },
   { name: 'map-layers', path: '/map', full: true, wait: 6000, setup: async (p, l) => { await p.locator(`[aria-label="${msg(l, 'map.panel.expand')}"]`).first().click(); await p.waitForTimeout(1200);
       await p.locator('.you-row', { hasText: msg(l, 'map.layers') }).first().click(); await p.waitForTimeout(1200); } },
@@ -72,6 +74,36 @@ const SHOTS = [
   { name: 'plans', path: '/plans' },
 ];
 
+// Midday today (UTC 11:00, noon in Tromsø), the time every picture is taken at.
+const noonTime = (() => { const d = new Date(); d.setUTCHours(11, 0, 0, 0); return d.getTime(); })();
+const H = 36e5;
+/** /api/conditions for Tromsø: a moderate aurora chance, some cloud, and the Kp the place needs. */
+const sampleConditions = now => ({
+  lat: 69.65, lon: 18.96, aurora: { overhead: 18, nearby: 34, forecastAt: now },
+  cloud: { now: 40, aurora: 28, layers: { low: 10, mid: 15, high: 60 }, timeZone: 'Europe/Oslo',
+    next12h: Array.from({ length: 12 }, (_, i) => ({ t: now + i * H, pct: [28, 30, 25, 18, 12, 9, 14, 20, 35, 50, 55, 60][i] })) },
+  satellite: { pct: 22 }, sun: { altitude: -4, dark: false, changesAt: now + 4 * H }, magLat: 66.7, kpNeeded: 0,
+});
+/** /api/weather for Tromsø: a cold, mostly dry winter day with a snow shower. */
+const sampleWeather = now => {
+  const start = now - (now % H);
+  const hours = Array.from({ length: 24 }, (_, i) => {
+    const temp = -6 - 3 * Math.sin(i / 24 * Math.PI * 2 + 1);
+    const precip = [0, 0, 0, 0.1, 0.3, 0.4, 0.2, 0, 0, 0, 0, 0, 0, 0, 0, 0.1, 0.2, 0.1, 0, 0, 0, 0, 0, 0][i];
+    return { t: start + i * H, temp, feels: temp - 6 - (i % 5), dew: temp - 1.5 - Math.abs(Math.sin(i / 4)) * 3, humidity: 85 + (i % 4) * 3,
+      precipProb: [10, 10, 20, 35, 50, 60, 40, 20, 10, 5, 0, 0, 0, 5, 10, 20, 30, 25, 15, 10, 5, 5, 10, 15][i], precip, snow: precip,
+      visibility: [24000, 22000, 18000, 9000, 4000, 3000, 6000, 15000, 24000, 24000, 24000, 24000, 24000, 20000, 16000, 8000, 5000, 9000, 16000, 22000, 24000, 24000, 24000, 24000][i],
+      wind: 12 + 8 * Math.sin(i / 5), gust: 22 + 14 * Math.sin(i / 5), dir: 200 + i * 3 };
+  });
+  const lo = [60, 55, 40, 20, 10, 5, 5, 8, 15, 30, 45, 60, 70, 65, 50, 35, 20, 10, 8, 12, 25, 40, 55, 60];
+  const mi = [30, 25, 20, 15, 10, 5, 5, 5, 10, 20, 25, 30, 35, 30, 25, 20, 10, 5, 5, 8, 15, 20, 25, 30];
+  const hi = [40, 40, 50, 60, 60, 50, 40, 30, 30, 40, 50, 60, 70, 70, 60, 50, 40, 30, 30, 40, 50, 60, 60, 60];
+  const cloudHours = hours.map((h, i) => ({ t: h.t, total: Math.max(lo[i], mi[i], hi[i]), low: lo[i], mid: mi[i], high: hi[i],
+    aurora: Math.round(Math.min(100, 100 * (1 - (1 - lo[i] / 100) * (1 - mi[i] / 100) * (1 - hi[i] / 200)))) }));
+  return { temp: -7.4, feelsLike: -13.8, dewPoint: -9.1, humidity: 87, wind: 16, gusts: 31, windDir: 200, visibility: 24100, code: 2,
+    precipNow: 0, precipNext12h: 0.6, precipProbMax: 35, snow: true, next12h: [], hours, cloudHours, timeZone: 'Europe/Oslo' };
+};
+
 const b = await chromium.launch();
 for (const lang of LANGS) {
   fs.mkdirSync(path.join(OUT, lang), { recursive: true });
@@ -79,7 +111,7 @@ for (const lang of LANGS) {
     stripe_customer_id: null, subscription_status: 'active', current_period_end: '2027-10-01T00:00:00Z', cancel_at_period_end: false, billing_source: 'play', play_purchase_token: 'sample' };
   for (const s of SHOTS) {
     if (ONLY && !ONLY.includes(s.name)) continue;
-    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: lang });
+    const ctx = await b.newContext({ viewport: { width: 390, height: s.height ?? 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: lang });
     await ctx.addCookies([{ name: 'pl.lang', value: lang, url: BASE }]);
     await ctx.addInitScript(([sess, locs]) => {
       if (sess) localStorage.setItem('sb-mockref-auth-token', sess);
@@ -99,12 +131,14 @@ for (const lang of LANGS) {
       if (u.pathname.endsWith('/rpc/my_member')) return json([{ handle: 'aurora_tromso', points: 640, helpful: 12, is_admin: false }]);
       return json(obj ? null : []);
     });
+    // Sample sky and weather for Viewing conditions (the live feeds aren't reached from a local build).
+    await ctx.route('**/api/conditions**', r => r.fulfill({ json: sampleConditions(noonTime) }));
+    await ctx.route('**/api/weather**', r => r.fulfill({ json: sampleWeather(noonTime) }));
     // Every picture at midday today in Tromsø, so each language shows the same thing (daylight: "Too light",
     // and "I saw it" waiting for dark, as the articles describe).
-    const noon = new Date(); noon.setUTCHours(11, 0, 0, 0);
-    await ctx.clock.install({ time: noon });
+    await ctx.clock.install({ time: new Date(noonTime) });
     const p = await ctx.newPage();
-    await p.goto(`${BASE}/${lang}${s.path}`, { waitUntil: 'load', timeout: 60000 });
+    await p.goto(`${BASE}/${lang}${s.path}`, { waitUntil: 'load', timeout: 120000 });
     await p.waitForTimeout(s.wait ?? 2500);
     if (s.setup) try { await s.setup(p, lang); } catch (e) { console.warn(lang, s.name, 'setup failed:', e.message.split('\n')[0]); }
     const scroll = typeof s.scrollTo === 'function' ? s.scrollTo(lang) : s.scrollTo;
@@ -127,6 +161,8 @@ for (const lang of LANGS) {
     }).catch(() => console.warn(lang, s.name, 'no ring target'));
     let png;
     if (s.target) {
+      // The tab bar floats over the page; keep it off pictures of one part.
+      await p.addStyleTag({ content: '.tabbar { display: none !important; }' });
       const el = p.locator(s.target).first();
       if (s.crop) {
         // Just the part around one control, with a margin.

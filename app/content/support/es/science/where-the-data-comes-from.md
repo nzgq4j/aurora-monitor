@@ -11,7 +11,7 @@ Las naves **DSCOVR** de la NOAA y **ACE** de la NASA están en el punto L1, a un
 
 ## La aurora: el modelo OVATION de la NOAA
 
-El modelo **OVATION** convierte el viento solar medido en L1 en un mapa de la probabilidad de aurora sobre la cabeza alrededor de cada polo, para aproximadamente los próximos 30 a 90 minutos. Se actualiza cada pocos minutos. Alimenta el mapa **Óvalo auroral**, la capa Aurora del mapa, el dato **Aurora** de **Tu cielo** y las primeras horas de la valoración de **Esta noche**.
+El modelo **OVATION** convierte el viento solar medido en L1 en un mapa de la probabilidad de aurora sobre la cabeza alrededor de cada polo, para aproximadamente los próximos 30 a 90 minutos. Se actualiza cada pocos minutos. Alimenta el mapa **Óvalo auroral**, la capa Aurora del mapa, el recuadro **Aurora** de **Condiciones de observación** y las primeras horas de la valoración de **Esta noche**.
 
 ## Kp
 
@@ -26,7 +26,7 @@ El índice **Kp** procede de la red de magnetómetros terrestres del GFZ Potsdam
 
 ## Tiempo y oscuridad
 
-- **Las previsiones de nubes** proceden de Open-Meteo; **la comprobación de nubes por satélite**, de las imágenes infrarrojas de EUMETSAT.
+- **Las previsiones de nubes y del tiempo** proceden de Open-Meteo: nubes, temperatura, viento, precipitación, visibilidad y humedad, hora a hora para tu lugar. **La comprobación de nubes por satélite** procede de las imágenes infrarrojas de EUMETSAT.
 - **La oscuridad y la Luna** se calculan en la app a partir de tu posición y la hora.
 - **Las luces urbanas** del mapa proceden de Black Marble, de la NASA.
 

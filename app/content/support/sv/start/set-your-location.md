@@ -16,7 +16,7 @@ Välj därefter **Spara som Hem**. Dina aviseringar gäller också den här plat
 
 ## Växla mellan platser
 
-Tryck på platsens namn högst upp på kortet **I kväll**. **Sparade platser** listar dina platser; tryck på en för att se kvällens prognos där. **Din himmel**, längre ned, visar alltid samma plats, och dess knapp **Byt plats** öppnar samma lista.
+Tryck på platsens namn högst upp på kortet **I kväll**. **Sparade platser** listar dina platser; tryck på en för att se kvällens prognos där. **Observationsförhållanden**, längre ned, visar alltid samma plats, och dess knapp **Byt plats** öppnar samma lista.
 
 ![Platslistan: sparade platser, En annan plats… och Hantera sparade platser](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Tryck på platsens namn högst upp på kortet **I kväll**. **Sparade platser** 
 
 Tryck på **En annan plats…** i listan och hitta platsen på samma sätt. Välj sedan:
 
-- **Visa den här platsen** för att se prognosen där nu utan att spara den. **Tillbaka till Hem** i **Din himmel** tar dig tillbaka till Hem.
+- **Visa den här platsen** för att se prognosen där nu utan att spara den. **Tillbaka till Hem** i **Observationsförhållanden** tar dig tillbaka till Hem.
 - **Spara som Hem** för att göra den till ditt Hem. Med Gratisplanen ersätter den ditt nuvarande Hem.
 
 ## Hantera dina platser

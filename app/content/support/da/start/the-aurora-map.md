@@ -29,6 +29,8 @@ Træk panelet op, eller tryk på **Vis mere**, og tryk derefter på **Kortlag** 
 
 ![Kortlagene: nordlys, skyer, nat, bedste steder, observationer, gemte steder og bylys](screen:map-layers)
 
+På en computer åbner knappen **Kortlag** øverst på kortet den samme liste og viser, hvor mange lag der er slået til. Dine valg træder i kraft med det samme; klik uden for listen, eller tryk på Escape for at lukke den.
+
 **Kortvisning** skifter mellem **Fladt kort** og **3D-globus**. Globussen viser hele ovalen med natsiden og bylys.
 
 ## Det seneste døgn

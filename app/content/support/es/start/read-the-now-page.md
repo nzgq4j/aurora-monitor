@@ -27,18 +27,11 @@ La tarjeta **Esta noche** es el veredicto para tu ubicación principal. Combina 
 
 Las horas de la tarjeta son las locales del lugar.
 
-## Tu cielo
+## Condiciones de observación
 
-**Tu cielo** muestra los cuatro datos en los que se basa el veredicto, para este momento:
+**Condiciones de observación** muestra lo que decide si verás la aurora desde tu lugar: la aurora sobre tu cabeza, el Kp que necesita tu lugar, la nubosidad, la oscuridad y la Luna, además de la temperatura, el viento, la precipitación, la visibilidad y el rocío en la lente. Toca cualquier recuadro para ver sus detalles, con un gráfico de 24 horas. Consulta [Condiciones de observación](/support/start/viewing-conditions).
 
-- **Aurora:** la probabilidad de aurora sobre ti o justo hacia el polo desde donde estás.
-- **Nubes:** las nubes previstas para la próxima hora, contrastadas con imágenes de satélite.
-- **Noche:** si el Sol está lo bastante por debajo del horizonte, y hasta cuándo.
-- **Requiere:** el Kp que tu lugar suele necesitar para que se vea la aurora.
-
-Toca la **i** de la esquina de una tarjeta para ver una explicación breve y sencilla de todo lo que muestra.
-
-![Tu cielo: la aurora, las nubes, la oscuridad y el Kp que necesita tu lugar](screen:your-sky)
+![Condiciones de observación: la aurora, el Kp necesario, la nubosidad, la oscuridad, la Luna y el tiempo](screen:viewing-conditions)
 
 ## Los próximos días
 

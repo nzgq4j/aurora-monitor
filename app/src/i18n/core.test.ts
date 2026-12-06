@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { negotiate } from './config';
-import { headLead, makeI18n, type Messages } from './core';
+import { headLead, headText, makeI18n, type Messages } from './core';
 
 describe('negotiate', () => {
   it('picks the best supported language', () => {
@@ -43,5 +43,11 @@ describe('headLead', () => {
   });
   it('adds a space otherwise', () => {
     expect(headLead('Space') + 'weather').toBe('Space weather');
+  });
+  it('keeps the hyphen where the same vowel meets across the join', () => {
+    expect(headLead('Havainto-', 'olosuhteet') + 'olosuhteet').toBe('Havainto-olosuhteet');
+    expect(headText('Havainto-', 'olosuhteet')).toBe('Havainto-olosuhteet');
+    expect(headText('Avaruus-', 'sää')).toBe('Avaruussää');
+    expect(headText('Beobachtungs-', 'bedingungen')).toBe('Beobachtungsbedingungen');
   });
 });

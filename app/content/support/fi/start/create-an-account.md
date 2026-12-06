@@ -17,13 +17,13 @@ Tili on ilmainen. Chaser on valinnainen lisätilaus; katso [Tilaukset: Ilmainen 
 2. Anna nimesi, sähköpostiosoitteesi ja vähintään 8 merkin salasana ja napauta sitten **Luo tili**.
 3. Viimeistele avaamalla vahvistuslinkki, jonka lähetämme sähköpostiisi.
 
-Voit myös napauttaa **Google** ja käyttää Google-tiliäsi salasanan sijaan.
+Voit myös napauttaa **Jatka Google-tilillä** ja käyttää Google-tiliäsi salasanan sijaan.
 
-![Luo tili -lomake ja sen alla Google-painike](screen:signin)
+![Luo tili -lomake ja sen alla Jatka Google-tilillä](screen:signin)
 
 ## Kirjaudu sisään toisella laitteella
 
-Valitse **Kirjaudu** ja käytä samaa sähköpostiosoitetta ja salasanaa tai **Google**-kirjautumista. Paikat, jotka tallensit laitteelle ennen kirjautumista, lisätään tilillesi tilauksesi rajaan asti.
+Valitse **Kirjaudu** ja käytä samaa sähköpostiosoitetta ja salasanaa tai valitse **Jatka Google-tilillä**. Paikat, jotka tallensit laitteelle ennen kirjautumista, lisätään tilillesi tilauksesi rajaan asti.
 
 ## Unohditko salasanasi?
 

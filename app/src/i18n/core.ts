@@ -54,7 +54,12 @@ export function makeI18n(locale: Locale, messages: Messages): I18n {
  * one compound word end it with a hyphen ("Rom-" + "vær"): the hyphen becomes a soft hyphen, shown only if the
  * heading wraps there, and no space is added, so it reads "Romvær". Anything else gets the usual space.
  */
-/** A two-part heading as plain text (for labels), joined the same way as headLead. */
-export const headText = (a: string, b: string) => (a.endsWith('-') ? `${a.slice(0, -1)}${b}` : `${a} ${b}`);
+/** Whether a compound split as "a-" + "b" keeps its hyphen when joined: Finnish (and Dutch) spelling keeps it
+ *  where the same vowel meets across the join ("Havainto-olosuhteet"). */
+const keepsHyphen = (a: string, b?: string) => !!b && /[aeiouyäöå]/i.test(a.slice(-2, -1)) && a.slice(-2, -1).toLowerCase() === b.charAt(0).toLowerCase();
 
-export const headLead = (s: string) => (s.endsWith('-') ? `${s.slice(0, -1)}­` : `${s} `);
+/** A two-part heading as plain text (for labels), joined the same way as headLead. */
+export const headText = (a: string, b: string) => (a.endsWith('-') ? (keepsHyphen(a, b) ? `${a}${b}` : `${a.slice(0, -1)}${b}`) : `${a} ${b}`);
+
+/** Pass the second half as `next` so a hyphen that the spelling needs is kept (it may still break the line there). */
+export const headLead = (s: string, next?: string) => (s.endsWith('-') ? (keepsHyphen(s, next) ? s : `${s.slice(0, -1)}­`) : `${s} `);

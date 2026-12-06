@@ -13,7 +13,7 @@ Revontulivyöhykkeen keskipiste on Maan **magneettinen** napa, ei maantieteellin
 
 ## Miten Polar Lights käyttää sitä
 
-**Oma taivas** -kortti näyttää magneettisen leveysasteesi (**Magn. lev.**) ja kohdassa **Tarvitsee** Kp:n, jolla revontulia yleensä nähdään paikastasi. Revontulivyöhykkeen alla olevissa paikoissa revontulia voi nähdä jopa Kp 0:lla. Kauempana navasta jokainen 2° magneettista leveysastetta lisää tarvetta noin yhdellä Kp-pykälällä.
+**Havainto-olosuhteet** -kortin **Tarvitsee**-ruutu näyttää magneettisen leveysasteesi (**Magn. lev.**) ja Kp:n, jolla revontulia yleensä nähdään paikastasi. Revontulivyöhykkeen alla olevissa paikoissa revontulia voi nähdä jopa Kp 0:lla. Kauempana navasta jokainen 2° magneettista leveysastetta lisää tarvetta noin yhdellä Kp-pykälällä. Napauttamalla ruutua näet, onko Kp juuri nyt riittävän korkea.
 
 ## Se muuttuu
 

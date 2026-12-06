@@ -11,7 +11,7 @@ Les sondes **DSCOVR** de la NOAA et **ACE** de la NASA se trouvent au point L1, 
 
 ## L’aurore : le modèle OVATION de la NOAA
 
-Le modèle **OVATION** transforme le vent solaire mesuré à L1 en une carte de la chance d’aurore au-dessus de vous autour de chaque pôle, pour les 30 à 90 prochaines minutes environ. Il est mis à jour toutes les quelques minutes. Il alimente la carte **Ovale auroral**, le calque Aurore de la carte, la valeur **Aurore** de **Votre ciel** et les premières heures de l’indice **Ce soir**.
+Le modèle **OVATION** transforme le vent solaire mesuré à L1 en une carte de la chance d’aurore au-dessus de vous autour de chaque pôle, pour les 30 à 90 prochaines minutes environ. Il est mis à jour toutes les quelques minutes. Il alimente la carte **Ovale auroral**, le calque Aurore de la carte, la vignette **Aurore** de **Conditions d’observation** et les premières heures de l’indice **Ce soir**.
 
 ## Le Kp
 
@@ -26,7 +26,7 @@ L’indice **Kp** provient du réseau de magnétomètres au sol du GFZ Potsdam e
 
 ## Météo et obscurité
 
-- **Les prévisions de nuages** proviennent d’Open-Meteo ; la **vérification satellite des nuages**, des images infrarouges d’EUMETSAT.
+- **Les prévisions de nuages et de météo** proviennent d’Open-Meteo : nuages, température, vent, précipitations, visibilité et humidité, heure par heure pour votre lieu. La **vérification satellite des nuages** provient des images infrarouges d’EUMETSAT.
 - **L’obscurité et la Lune** sont calculées dans l’application à partir de votre position et de l’heure.
 - Le calque **Lumières** de la carte, qui montre les lumières des villes, provient du Black Marble de la NASA.
 

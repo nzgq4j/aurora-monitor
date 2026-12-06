@@ -7,7 +7,7 @@ order: 70
 
 | Melding | Hva du gjør |
 | --- | --- |
-| **E-postadressen og passordet passer ikke med noen konto.** | Sjekk e-postadressen for skrivefeil. Har du glemt passordet, tilbakestiller du det (se under). Opprettet du kontoen med Google, trykker du på **Google** i stedet. |
+| **E-postadressen og passordet passer ikke med noen konto.** | Sjekk e-postadressen for skrivefeil. Har du glemt passordet, tilbakestiller du det (se under). Opprettet du kontoen med Google, trykker du på **Fortsett med Google** i stedet. |
 | **Bekreft e-postadressen din først. Se etter lenken i innboksen.** | Åpne lenken i e-posten vi sendte da du opprettet kontoen. Sjekk søppelpost hvis den ikke er i innboksen. |
 | **Det finnes allerede en konto med denne e-postadressen. Logg inn i stedet.** | Du har allerede en konto. Velg **Logg inn**, eller tilbakestill passordet. |
 | **For mange forsøk. Vent noen minutter og prøv igjen.** | Vent noen minutter før du prøver igjen eller ber om en ny e-post. |

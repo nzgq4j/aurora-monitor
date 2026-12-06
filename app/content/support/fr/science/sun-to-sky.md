@@ -21,7 +21,7 @@ La carte **Ovale auroral** de la page Direct montre cet anneau tel que la NOAA l
 
 ## Pourquoi on peut la voir depuis l’extérieur de l’ovale
 
-L’aurore se forme en altitude, à 100 km et plus. À quelques centaines de kilomètres à l’extérieur de l’ovale, on peut encore voir son sommet, bas sur l’horizon en direction du pôle. C’est pourquoi la carte **Votre ciel** recherche l’aurore entre votre lieu et environ 6° de latitude en direction du pôle.
+L’aurore se forme en altitude, à 100 km et plus. À quelques centaines de kilomètres à l’extérieur de l’ovale, on peut encore voir son sommet, bas sur l’horizon en direction du pôle. C’est pourquoi la vignette **Aurore** de **Conditions d’observation** recherche l’aurore entre votre lieu et environ 6° de latitude en direction du pôle.
 
 ## Sources
 

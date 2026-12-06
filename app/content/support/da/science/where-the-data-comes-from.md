@@ -11,7 +11,7 @@ NOAA's **DSCOVR** og NASA's **ACE** befinder sig ved L1-punktet, ca. **1,5 mio. 
 
 ## Nordlyset: NOAA's OVATION-model
 
-**OVATION**-modellen omsætter solvinden målt ved L1 til et kort over chancen for nordlys lige over hovedet omkring hver pol for omtrent de næste 30 til 90 minutter. Den opdateres med få minutters mellemrum. Den ligger bag kortet **Nordlysoval**, kortets lag Nordlys, tallet **Nordlys** i **Din himmel** og de første timer af chancescoren på **I nat**-kortet.
+**OVATION**-modellen omsætter solvinden målt ved L1 til et kort over chancen for nordlys lige over hovedet omkring hver pol for omtrent de næste 30 til 90 minutter. Den opdateres med få minutters mellemrum. Den ligger bag kortet **Nordlysoval**, kortets lag Nordlys, feltet **Nordlys** i **Observationsforhold** og de første timer af chancescoren på **I nat**-kortet.
 
 ## Kp
 
@@ -26,7 +26,7 @@ NOAA's **DSCOVR** og NASA's **ACE** befinder sig ved L1-punktet, ca. **1,5 mio. 
 
 ## Vejr og mørke
 
-- **Skyprognoser** kommer fra Open-Meteo; **satellittjekket af skyer** fra EUMETSAT's infrarøde billeder.
+- **Sky- og vejrprognoser** kommer fra Open-Meteo: skyer, temperatur, vind, nedbør, sigtbarhed og luftfugtighed, time for time for dit sted. **Satellittjekket af skyer** kommer fra EUMETSAT's infrarøde billeder.
 - **Mørke og Månen** beregnes i appen ud fra din position og tidspunktet.
 - **Bylys** på kortet kommer fra NASA's Black Marble.
 

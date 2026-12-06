@@ -29,6 +29,8 @@ Vedä paneelia ylöspäin tai napauta **Näytä lisää** ja napauta sitten **Ka
 
 ![Karttatasot: revontulet, pilvet, yö, parhaat paikat, havainnot, tallennetut paikat ja kaupunkien valot](screen:map-layers)
 
+Tietokoneella kartan yläreunan **Karttatasot**-painike avaa saman luettelon ja näyttää, kuinka monta tasoa on käytössä. Valinnat tulevat voimaan heti; sulje luettelo napsauttamalla sen ulkopuolelle tai painamalla Esc-näppäintä.
+
 Kohdassa **Karttanäkymä** voit vaihtaa näkymäksi **Tasokartta** tai **3D-maapallo**. Maapallolla näkyy koko revontulivyöhyke sekä yöpuoli ja kaupunkien valot.
 
 ## Viime vuorokausi

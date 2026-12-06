@@ -17,13 +17,13 @@ Het account is gratis. Chaser is een optionele upgrade; zie [Abonnementen: Grati
 2. Vul je naam, e-mailadres en een wachtwoord van minstens 8 tekens in en tik op **Account aanmaken**.
 3. Open de bevestigingslink die we je mailen om het af te ronden.
 
-Of tik op **Google** om je Google-account te gebruiken in plaats van een wachtwoord.
+Of tik op **Doorgaan met Google** om je Google-account te gebruiken in plaats van een wachtwoord.
 
-![Het formulier Account aanmaken, met de knop Google eronder](screen:signin)
+![Het formulier Account aanmaken, met Doorgaan met Google eronder](screen:signin)
 
 ## Inloggen op een ander apparaat
 
-Kies **Inloggen** en gebruik hetzelfde e-mailadres en wachtwoord, of **Google**. Plekken die je op dat apparaat had opgeslagen voordat je inlogde, worden aan je account toegevoegd, tot het maximum van je abonnement.
+Kies **Inloggen** en gebruik hetzelfde e-mailadres en wachtwoord, of **Doorgaan met Google**. Plekken die je op dat apparaat had opgeslagen voordat je inlogde, worden aan je account toegevoegd, tot het maximum van je abonnement.
 
 ## Wachtwoord vergeten?
 

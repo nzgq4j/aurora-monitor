@@ -23,7 +23,7 @@ Bz kan binnen enkele minuten tussen noord en zuid omslaan, en substorms geven en
 
 ## Plaatselijke omstandigheden
 
-Zelfs een perfecte ruimteweerverwachting kan worden bedorven door bewolking, maanlicht, lichtvervuiling of schemering. Polar Lights combineert die met de poollichtverwachting in de score van **Vannacht**, maar ook bewolkingsverwachtingen zitten er weleens naast; de satellietcontrole in **Jouw hemel** helpt om dat op te merken.
+Zelfs een perfecte ruimteweerverwachting kan worden bedorven door bewolking, maanlicht, lichtvervuiling of schemering. Polar Lights combineert die met de poollichtverwachting in de score van **Vannacht**, maar ook bewolkingsverwachtingen zitten er weleens naast; de satellietcontrole in **Waarneemomstandigheden** helpt om dat op te merken.
 
 ## Er het beste van maken
 
