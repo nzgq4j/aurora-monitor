@@ -277,6 +277,8 @@ export const sv: Messages = {
   'plans.pick': "Välj en plan",
   'plans.recommended': "Rekommenderas",
   'plans.perYear': "/ år",
+  'plans.movingToFree': "Du byter till Free den {date}",
+  'plans.movingToFreeNoDate': "Du byter till Free när faktureringsperioden slutar",
   'plans.footFree': "Inget kort behövs",
   'plans.ctaTrial': "Starta {days} dagars gratis provperiod",
   'plans.footTrial': "Gratis provperiod · Avsluta när du vill",

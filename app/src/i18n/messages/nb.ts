@@ -277,6 +277,8 @@ export const nb: Messages = {
   'plans.pick': "Velg en plan",
   'plans.recommended': "Anbefalt",
   'plans.perYear': "/ år",
+  'plans.movingToFree': "Du går over til Free {date}",
+  'plans.movingToFreeNoDate': "Du går over til Free ved slutten av faktureringsperioden",
   'plans.footFree': "Ingen kort trengs",
   'plans.ctaTrial': "Start {days} dager gratis",
   'plans.footTrial': "Gratis prøveperiode · Avslutt når som helst",

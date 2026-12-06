@@ -277,6 +277,8 @@ export const en = {
   'plans.pick': 'Choose a plan',
   'plans.recommended': 'Recommended',
   'plans.perYear': '/ yr',
+  'plans.movingToFree': "You’ll move to Free on {date}",
+  'plans.movingToFreeNoDate': "You’ll move to Free at the end of your billing period",
   'plans.footFree': 'No card needed',
   'plans.ctaTrial': 'Start {days}-day free trial',
   'plans.footTrial': 'Free trial · Cancel anytime',

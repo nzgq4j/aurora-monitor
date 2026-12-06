@@ -76,3 +76,18 @@ describe('cancelPlay', () => {
     expect((c.init?.headers as Record<string, string>).authorization).toBe('Bearer tok');
   });
 });
+
+describe('cancelPlay when already cancelled', () => {
+  it('treats Google 409 (renewal already stopped) as done, other errors as failures', async () => {
+    const { generateKeyPairSync } = await import('crypto');
+    const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+    process.env.PLAY_SERVICE_ACCOUNT = JSON.stringify({ project_id: 'p', client_email: 'sa2@p.iam.gserviceaccount.com', private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }) });
+    let status = 409;
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(url.includes('oauth2') ? JSON.stringify({ access_token: 't', expires_in: 3600 }) : '{}', { status: url.includes('oauth2') ? 200 : status })));
+    const { cancelPlay } = await import('./play');
+    await expect(cancelPlay('tok')).resolves.toBeUndefined();
+    status = 500;
+    await expect(cancelPlay('tok')).rejects.toThrow('play cancel 500');
+    vi.unstubAllGlobals();
+  });
+});

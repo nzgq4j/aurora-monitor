@@ -277,6 +277,8 @@ export const fi: Messages = {
   'plans.pick': "Valitse tilaus",
   'plans.recommended': "Suositeltu",
   'plans.perYear': "/ v",
+  'plans.movingToFree': "Siirryt Freehen {date}",
+  'plans.movingToFreeNoDate': "Siirryt Freehen laskutuskauden lopussa",
   'plans.footFree': "Korttia ei tarvita",
   'plans.ctaTrial': "Aloita ilmainen kokeilu ({days} pv)",
   'plans.footTrial': "Ilmainen kokeilu · Peru milloin vain",

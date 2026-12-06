@@ -289,6 +289,8 @@ export const ru: Messages = {
   'plans.pick': "Выберите тариф",
   'plans.recommended': "Рекомендуем",
   'plans.perYear': "/ год",
+  'plans.movingToFree': "{date} вы перейдёте на Free",
+  'plans.movingToFreeNoDate': "Вы перейдёте на Free в конце оплаченного периода",
   'plans.footFree': "Карта не нужна",
   'plans.ctaTrial': "Пробный период бесплатно, дней: {days}",
   'plans.footTrial': "Пробный период · Отмена в любой момент",

@@ -80,7 +80,8 @@ export async function cancelPlay(token: string): Promise<void> {
     method: 'POST',
     body: JSON.stringify({ cancellationContext: { cancellationType: 'USER_REQUESTED_STOP_RENEWALS' } }),
   });
-  if (!res.ok) throw new Error(`play cancel ${res.status}`);
+  // 409: Google has already stopped renewal (cancelled before, or ended): nothing left to do.
+  if (!res.ok && res.status !== 409) throw new Error(`play cancel ${res.status}`);
 }
 
 /**
