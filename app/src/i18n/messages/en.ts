@@ -338,6 +338,8 @@ export const en = {
   'signin.newHere': 'New here?',
   'signin.createLink': 'Create an account',
   'signin.forgot': 'Forgot your password?',
+  'signin.google': "Continue with Google",
+  'signin.or': "or",
   'signin.haveAccount': 'Have an account?',
   'signin.pickMembership': 'Pick a membership',
   'reset.h1a': 'New',

@@ -338,6 +338,8 @@ export const sv: Messages = {
   'signin.newHere': "Ny här?",
   'signin.createLink': "Skapa ett konto",
   'signin.forgot': "Glömt lösenordet?",
+  'signin.google': "Fortsätt med Google",
+  'signin.or': "eller",
   'signin.haveAccount': "Har du ett konto?",
   'signin.pickMembership': "Välj ett medlemskap",
   'reset.h1a': "Nytt",

@@ -338,6 +338,8 @@ export const fi: Messages = {
   'signin.newHere': "Uusi käyttäjä?",
   'signin.createLink': "Luo tili",
   'signin.forgot': "Unohditko salasanasi?",
+  'signin.google': "Jatka Google-tilillä",
+  'signin.or': "tai",
   'signin.haveAccount': "Onko sinulla jo tili?",
   'signin.pickMembership': "Valitse jäsenyys",
   'reset.h1a': "Uusi",

@@ -338,6 +338,8 @@ export const da: Messages = {
   'signin.newHere': "Ny her?",
   'signin.createLink': "Opret en konto",
   'signin.forgot': "Glemt din adgangskode?",
+  'signin.google': "Fortsæt med Google",
+  'signin.or': "eller",
   'signin.haveAccount': "Har du en konto?",
   'signin.pickMembership': "Vælg et medlemskab",
   'reset.h1a': "Ny",
