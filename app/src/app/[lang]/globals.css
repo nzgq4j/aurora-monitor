@@ -247,7 +247,7 @@ button.pill-ghost { border: 1px solid var(--line-2); }
 @media (prefers-reduced-motion: reduce) { .map-pulse { animation: none; } }
 
 /* ---- Aurora map ---- */
-.aurora-map { height: clamp(420px, calc(100svh - 190px), 1000px); width: 100%; background: #000; }
+.aurora-map { height: clamp(420px, calc(100svh - 72px - 100px), 1000px); width: 100%; background: #000; }
 .aurora-map.leaflet-container { background: #000; font-family: var(--f-body); }
 .aurora-map .leaflet-control-zoom a { background: #111; color: #fff; border-color: var(--line-2); }
 .aurora-map .leaflet-control-zoom a:hover { background: #1d211e; }
@@ -269,8 +269,8 @@ button.pill-ghost { border: 1px solid var(--line-2); }
 .map-saved span { position: absolute; left: 10px; top: -9px; white-space: nowrap; color: var(--soft); font: 600 12px var(--f-body); text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; cursor: pointer; }
 /* Layer toggles above the map: a row of their own under the title, on one line; icons only when narrow. */
 .map-toggles { display: flex; flex-wrap: nowrap; gap: 6px; flex: 1 1 100%; min-width: 0; }
-/* 1000 px: the longest labels (Spanish) need about 900 px of row. */
-@media (max-width: 1000px) {
+/* 860 px: the longest labels (Spanish) need about 800 px of row at the header's compact size. */
+@media (max-width: 860px) {
   .map-toggle-label { display: none; }
   .map-toggle { padding: 9px 11px; }
 }
@@ -319,7 +319,15 @@ button.pill-ghost { border: 1px solid var(--line-2); }
 .map-time-label { flex: none; display: flex; flex-direction: column; align-items: flex-end; min-width: 120px; }
 .map-time-label b { font-size: 13px; white-space: nowrap; }
 .map-time-label small { font-size: 11px; color: var(--muted); }
-.map-head-time { flex: 1 1 100%; }
+.map-head { width: 100%; padding: 10px var(--gutter); display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; }
+.map-head-time { flex: 1 1 360px; min-width: 0; }
+/* In the header the slider is one slim line: a smaller play button and "Live · 52/52" side by side. */
+.map-head .map-time { gap: 10px; }
+.map-head .map-time-play { width: 32px; height: 32px; }
+.map-head .map-time-play svg { width: 15px; height: 15px; }
+.map-head .map-time input[type="range"] { height: 24px; }
+.map-head .map-time-label { flex-direction: row; align-items: baseline; gap: 8px; min-width: 0; }
+.map-head .map-toggle { padding: 6px 11px; font-size: 12.5px; }
 .map-layer-row > svg { color: var(--soft); }
 .map-layer-row[aria-checked="true"] > svg, .map-layer-row[aria-pressed="true"] > svg { color: var(--green); }
 @media (prefers-reduced-motion: reduce) { .map-sheet { transition: none; } }

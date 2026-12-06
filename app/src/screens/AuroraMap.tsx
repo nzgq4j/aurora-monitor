@@ -570,20 +570,21 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
   return (
     <main data-screen-label="Aurora map" style={{ display: 'flex', flexDirection: 'column' }}>
       {/* On phones this row is hidden (the title stays for screen readers) and the layers menu on the map takes over. */}
-      <div className="wrap map-head" style={{ width: '100%', padding: '16px var(--gutter)', display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <h1 className="display" style={{ fontSize: 'clamp(28px, 7vw, 40px)', lineHeight: 1 }}>{headLead(t('map.h1a'))}<span className="hl">{t('map.h1b')}</span></h1>
+      {/* Two slim rows: the title, 2D/3D and the time slider, then the layers. */}
+      <div className="wrap map-head">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 'none' }}>
+          <h1 className="display" style={{ fontSize: 28, lineHeight: 1 }}>{headLead(t('map.h1a'))}<span className="hl">{t('map.h1b')}</span></h1>
           <div role="group" aria-label={t('map.view')} style={{ display: 'flex', padding: 3, border: '1px solid var(--line-2)', borderRadius: 999, background: '#111', flex: 'none' }}>
             {(['2d', '3d'] as const).map(v => (
               <button key={v} type="button" className="btn mono" aria-pressed={view === v} onClick={() => chooseView(v)}
-                style={{ minWidth: 44, padding: '7px 11px', borderRadius: 999, fontWeight: 700, fontSize: 13, background: view === v ? '#fff' : 'transparent', color: view === v ? '#000' : C.soft }}>
+                style={{ minWidth: 40, padding: '5px 10px', borderRadius: 999, fontWeight: 700, fontSize: 12, background: view === v ? '#fff' : 'transparent', color: view === v ? '#000' : C.soft }}>
                 {v.toUpperCase()}
               </button>
             ))}
           </div>
         </div>
-        {layerRow}
         {frames.length > 0 && <div className="map-head-time">{timeSlider}</div>}
+        {layerRow}
       </div>
       <div style={{ position: 'relative' }}>
         {/* Phones have no header, so the map (and globe) carries the logo. */}
