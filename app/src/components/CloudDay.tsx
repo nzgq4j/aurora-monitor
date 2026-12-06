@@ -12,7 +12,7 @@ import s from './CloudDay.module.css';
  */
 
 /** The hours that are dark enough at the place (Sun ≤ DARK_ALT at the middle of the hour). */
-export const darkHours = (hours: CloudHour[], lat: number, lon: number) => hours.map(h => sunAltitude(h.t + 18e5, lat, lon) <= DARK_ALT);
+export const darkHours = (hours: { t: number }[], lat: number, lon: number) => hours.map(h => sunAltitude(h.t + 18e5, lat, lon) <= DARK_ALT);
 
 /** The longest run of hours that are both dark and clear enough (aurora-weighted cloud ≤ 30 %). */
 export function bestWindow(hours: CloudHour[], dark: boolean[]): { from: number; to: number } | null {

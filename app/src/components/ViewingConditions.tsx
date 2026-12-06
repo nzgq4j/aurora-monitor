@@ -17,6 +17,7 @@ import { BottomSheet } from './BottomSheet';
 import { SunDayChart, sunDay } from './SunDay';
 import { CloudDayChart, bestWindow, darkHours } from './CloudDay';
 import { MoonDayChart, MoonWeek, moonDay, nextPhases } from './MoonDay';
+import { DetailSheet, type Kind } from './DetailSheets';
 import s from './ViewingConditions.module.css';
 
 /**
@@ -75,6 +76,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
   const [sunOpen, setSunOpen] = useState(false);
   const [cloudOpen, setCloudOpen] = useState(false);
   const [moonOpen, setMoonOpen] = useState(false);
+  const [detail, setDetail] = useState<Kind | null>(null);
   useEffect(() => { load(); }, [load]);
   const home = locations.find(l => l.isHome) ?? null;
   const { data: cond, loading: condLoading } = useConditions(shownPlace?.lat, shownPlace?.lon);
@@ -198,12 +200,12 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
       {picking && <PlacePicker onClose={() => setPicking(false)} />}
       {verdict && <p className={s.verdict} style={{ borderColor: vcol }}><span style={{ color: vcol }}>●</span> {verdict}</p>}
       <div className={s.grid}>
-        <Tile icon={I.aurora} label={t('info.sky.m.aurora')}>
+        <Tile icon={I.aurora} label={t('info.sky.m.aurora')} onOpen={() => setDetail('aurora')} openLabel={t('vc.d.open', { what: t('info.sky.m.aurora') })}>
           {aur !== null ? <><span className={s.big}>{aur}<small>%</small></span><span className={s.word}>{t('vc.aurora.word')}</span></> : dash}
           <p className={s.note} style={{ color: aur !== null && aur >= 10 ? C.green : undefined }}>{aur === null ? (condLoading ? t('sky.checking') : t('common.noData')) : t(`sky.auroraNote.${look}`)}</p>
         </Tile>
 
-        <Tile icon={I.gauge} label={t('info.sky.m.needs')}>
+        <Tile icon={I.gauge} label={t('info.sky.m.needs')} onOpen={() => setDetail('kp')} openLabel={t('vc.d.open', { what: t('vc.d.kp.title') })}>
           {need !== null ? <><span className={s.big}>Kp {need}</span><span className={s.word}>{t('vc.kp.now', { kp: kp === null ? '—' : num(kp, 1) })}</span></> : dash}
           <p className={s.note}>{cond ? t('sky.magLat', { lat: num(cond.magLat, 1) }) : t('sky.approx')}</p>
         </Tile>
@@ -247,12 +249,12 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
           {m && <p className={s.note}>{!m.up ? t('moon.effect.none') : m.illumination < 0.25 ? t('moon.effect.faint') : m.illumination < 0.6 ? t('moon.effect.hides') : t('moon.effect.bright')}</p>}
         </Tile>
 
-        <Tile icon={I.temp} label={t('vc.temp')}>
+        <Tile icon={I.temp} label={t('vc.temp')} onOpen={() => setDetail('temp')} openLabel={t('vc.d.open', { what: t('vc.temp') })}>
           {wx ? <><span className={s.big}>{num(Math.round(wx.temp))}°<small>C</small></span><span className={s.word}>{num(f(wx.temp))}°F · {t('vc.feels', { c: num(Math.round(wx.feelsLike)), f: num(f(wx.feelsLike)) })}</span></> : dash}
           <p className={s.note}>{wx ? t(wx.feelsLike <= -25 ? 'vc.temp.severe' : wx.feelsLike <= -10 ? 'vc.temp.cold' : wx.feelsLike <= 0 ? 'vc.temp.cool' : 'vc.temp.mild') : loading ? t('sky.checking') : t('common.noData')}</p>
         </Tile>
 
-        <Tile icon={I.wind} label={t('vc.wind')}>
+        <Tile icon={I.wind} label={t('vc.wind')} onOpen={() => setDetail('wind')} openLabel={t('vc.d.open', { what: t('vc.wind') })}>
           {wx ? (
             <>
               <span className={s.big}>{num(Math.round(wx.wind))}<small>km/h</small>
@@ -264,22 +266,28 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
           <p className={s.note}>{wx ? t(wx.gusts >= 50 ? 'vc.wind.strong' : wx.wind >= 20 ? 'vc.wind.breezy' : 'vc.wind.calm') : ''}</p>
         </Tile>
 
-        <Tile icon={I.rain} label={t('vc.precip')}>
+        <Tile icon={I.rain} label={t('vc.precip')} onOpen={() => setDetail('precip')} openLabel={t('vc.d.open', { what: t('vc.precip') })}>
           {wx ? <><span className={s.big}>{wx.precipProbMax ?? 0}<small>%</small></span><span className={s.word}>{t('vc.precip.chance')}</span></> : dash}
           <p className={s.note}>{wx ? (wx.precipNext12h >= 0.2 ? t(wx.snow ? 'vc.precip.snow' : 'vc.precip.rain', { mm: num(wx.precipNext12h, 1) }) : t('vc.precip.dry')) : ''}</p>
         </Tile>
 
-        <Tile icon={I.eye} label={t('vc.visibility')}>
+        <Tile icon={I.eye} label={t('vc.visibility')} onOpen={() => setDetail('vis')} openLabel={t('vc.d.open', { what: t('vc.visibility') })}>
           {visKm !== null ? <><span className={s.big}>{num(visKm >= 10 ? Math.round(visKm) : visKm, visKm >= 10 ? 0 : 1)}<small>km</small></span><span className={s.word}>{num(Math.round(visKm * 0.621371))} mi</span></> : dash}
           <p className={s.note}>{visKm === null ? (loading ? '' : t('common.noData')) : t(visKm >= 20 ? 'vc.vis.excellent' : visKm >= 10 ? 'vc.vis.good' : visKm >= 4 ? 'vc.vis.haze' : visKm >= 1 ? 'vc.vis.mist' : 'vc.vis.fog')}</p>
         </Tile>
 
-        <Tile icon={I.dew} label={t('vc.dew')} wide>
+        <Tile icon={I.dew} label={t('vc.dew')} wide onOpen={() => setDetail('dew')} openLabel={t('vc.d.open', { what: t('vc.dew') })}>
           {dewSpread !== null && wx ? <><span className={s.big}>{t(dewSpread < 2 ? 'vc.dew.high' : dewSpread < 4 ? 'vc.dew.some' : 'vc.dew.low')}</span><span className={s.word}>{t('vc.dew.detail', { rh: wx.humidity, dp: num(Math.round(wx.dewPoint)) })}</span></> : dash}
           <p className={s.note}>{dewSpread !== null ? t(dewSpread < 2 ? 'vc.dew.highNote' : dewSpread < 4 ? 'vc.dew.someNote' : 'vc.dew.lowNote') : ''}</p>
         </Tile>
       </div>
       <p className={s.source}>{t('vc.source')}</p>
+      {detail && (() => {
+        const hours = wx?.hours ?? [];
+        const hourLabel = (x: number) => new Date(x).toLocaleTimeString(INTL_TAG[i18n.locale], { hour: 'numeric', ...(tz ? { timeZone: tz } : {}) });
+        return <DetailSheet kind={detail} onClose={() => setDetail(null)} hours={hours} dark={darkHours(hours, shownPlace.lat, shownPlace.lon)}
+          cond={cond ?? null} kp={kp} clock={clock} hourLabel={hourLabel} look={look} />;
+      })()}
       {moonOpen && m && now !== null && (() => {
         const md = moonDay(shownPlace.lat, shownPlace.lon, now, m.illumination, tz);
         const dateOf = (x: number) => new Date(x).toLocaleDateString(INTL_TAG[i18n.locale], { weekday: 'short', day: 'numeric', month: 'short', ...(tz ? { timeZone: tz } : {}) });
