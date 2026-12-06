@@ -11,6 +11,7 @@ import { InstallPrompt } from '../../components/InstallPrompt';
 import { G_SCALE } from '../../lib/astro';
 import { kpNow } from '../../lib/feeds';
 import { AuthProvider } from '../../lib/auth';
+import { LAUNCH_BOOT, LaunchScreen } from '../../components/LaunchScreen';
 import { NIGHT_BOOT, NightFilter, NightModeProvider } from '../../components/NightMode';
 import { LocationsProvider } from '../../lib/locations';
 import { StoreProvider } from '../../store';
@@ -71,6 +72,8 @@ export default async function RootLayout({ children, params }: Props & { childre
       <head>
         {/* Red night mode, applied before the first paint when it's switched on (components/NightMode). */}
         <script dangerouslySetInnerHTML={{ __html: NIGHT_BOOT }} />
+        {/* The app's loading screen, switched on before the first paint (components/LaunchScreen). */}
+        <script dangerouslySetInnerHTML={{ __html: LAUNCH_BOOT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* Loaded as a stylesheet (not next/font) so the SVG charts can reference the families by name.
@@ -82,6 +85,7 @@ export default async function RootLayout({ children, params }: Props & { childre
         />
       </head>
       <body>
+        <LaunchScreen />
         <NightFilter />
         <I18nProvider locale={locale} messages={messages}>
           <AuthProvider>
