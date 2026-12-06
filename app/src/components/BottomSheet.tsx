@@ -35,7 +35,7 @@ function unlockPage() {
  * scroll while it's open. Rendered at the end of <body>, so a clipped or positioned parent
  * (the map's panel) can't hide it.
  */
-export function BottomSheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function BottomSheet({ title, onClose, children, hideTitle = false }: { title: string; onClose: () => void; children: ReactNode; /** Keep the title for screen readers only (the content has its own heading). */ hideTitle?: boolean }) {
   const panel = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
   const [closing, setClosing] = useState(false);
@@ -109,7 +109,7 @@ export function BottomSheet({ title, onClose, children }: { title: string; onClo
       <div ref={panel} className={'you-sheet' + (dragging ? ' dragging' : '')} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} onPointerUp={tap}
         style={{ transform: closing ? 'translateY(100%)' : offset ? `translateY(${offset}px)` : undefined }}>
         <span className="you-sheet-handle" aria-hidden="true" />
-        <h2 className="you-sheet-title">{title}</h2>
+        <h2 className={hideTitle ? 'sr-only' : 'you-sheet-title'}>{title}</h2>
         {children}
       </div>
     </div>,

@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { usePathname, useRouter } from 'next/navigation';
 import { TIERS, type ChannelKey, type Tier, type TierId, type TriggerKey } from './data';
 import { PAYMENTS, useAuth } from './lib/auth';
-import { PLAY_MANAGE_URL, buyWithPlay, playBilling, playMissing } from './lib/playBilling';
+import { PLAY_MANAGE_URL, buyWithPlay, playBilling, playMissing, resendPlayPurchases } from './lib/playBilling';
 import { DEFAULT_RULES, DEFAULT_STORM_KP, normalizeRules, type AlertRules } from './lib/alerts';
 import { supabase } from './lib/supabase';
 import { useI18n } from './i18n/I18n';
@@ -46,6 +46,8 @@ export interface AppState {
   /** Demo-mode sign-in flag; with accounts connected this comes from the session. */
   signedIn: boolean;
   toast: string;
+  /** The Android app's membership sheet (the paywall) is open. */
+  paywall: boolean;
   /** Storm alert Kp (alert_settings.kp_threshold). */
   kpThreshold: number;
   alertRules: AlertRules;
@@ -78,6 +80,10 @@ interface Store {
   cancelPlan: () => Promise<void>;
   /** Open Stripe's billing portal (card, invoices, plan changes, cancellation). */
   openBilling: () => Promise<void>;
+  /** Paywall: buy Chaser through Google Play (signs in first if needed). */
+  subscribe: () => Promise<void>;
+  /** Paywall: re-check this Google account's Play purchases and apply any Chaser one. */
+  restore: () => Promise<void>;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -98,6 +104,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     annual: true,
     signedIn: !live && screen === 'account',
     toast: '',
+    paywall: false,
     kpThreshold: DEFAULT_STORM_KP,
     alertRules: DEFAULT_RULES,
     channels: { email: true, push: true, sms: false },
@@ -131,6 +138,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const signedIn = live ? !!auth.user : s.signedIn;
     const go: Store['go'] = (to, patch) => {
       // Signed-in members see plans inside the Dashboard; /plans stays the public pricing page.
+      // In the Android app (Google Play billing), Free members get the membership sheet instead of a page.
+      if (to === 'plans' && playBilling() && (!signedIn || (live ? auth.effectivePlan : s.plan) === 'free')) { set({ ...patch, paywall: true }); return; }
       if (to === 'plans' && signedIn) { to = 'account'; patch = { ...patch, tab: 'plans' }; }
       if (patch) set(patch);
       if (to !== screen) router.push(PATHS[to]);
@@ -174,6 +183,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           return;
         }
         go('checkout', { pending: TIERS[i].id, toast: '' });
+      },
+      subscribe: async () => {
+        if (!auth.user) { set({ paywall: false }); router.push('/signin?mode=signup'); return; }
+        const r = await buyWithPlay('annual', !!auth.profile?.trialEndsAt, auth.user.id, auth.verifyPlay);
+        if (r === 'done') { set({ paywall: false }); go('account', { tab: 'overview', toast: t('toast.welcome', { plan: t('tier.chaser') }) }); return; }
+        if (r !== 'cancelled') set({ toast: t(`play.result.${r}`) });
+      },
+      restore: async () => {
+        if (!auth.user) { set({ paywall: false }); router.push('/signin'); return; }
+        const sent = await resendPlayPurchases(auth.user.id, null, auth.verifyPlay).catch(() => false);
+        const p = sent ? await auth.refreshProfile() : null;
+        const paid = !!p && ['trialing', 'active', 'past_due'].includes(p.subscriptionStatus ?? '');
+        set(paid ? { paywall: false, toast: t('paywall.restored') } : { toast: t('paywall.nothing') });
       },
       confirm: async () => {
         if (live) {
