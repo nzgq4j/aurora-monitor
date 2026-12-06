@@ -13,6 +13,8 @@ import { PlacePicker } from './PlacePicker';
 import { skyInfo } from '../lib/cardInfo';
 import type { ViewingWeather } from '../lib/weather';
 import { MoonDisc } from './MoonDisc';
+import { BottomSheet } from './BottomSheet';
+import { SunDayChart, sunDay } from './SunDay';
 import s from './ViewingConditions.module.css';
 
 /**
@@ -28,7 +30,7 @@ const SUNRISE_ALT = -0.833;
 /** The next time within `hours` that the Sun crosses `alt` going down (or up), in 5-minute steps. */
 function crossing(lat: number, lon: number, from: number, alt: number, down: boolean, hours = 30): number | null {
   let prev = sunAltitude(from, lat, lon);
-  for (let x = from + 3e5; x <= from + hours * 36e5; x += 3e5) {
+  for (let x = from + 6e4; x <= from + hours * 36e5; x += 6e4) {
     const a = sunAltitude(x, lat, lon);
     if (down ? prev > alt && a <= alt : prev < alt && a >= alt) return x;
     prev = a;
@@ -51,13 +53,16 @@ const I = {
   dew: 'M12 3v4M5.6 5.6l2.8 2.8M3 12h4M18.4 5.6l-2.8 2.8M21 12h-4M7 18h10M9 21h6',
 };
 
-function Tile({ icon, label, wide, extra, children }: { icon: string; label: string; wide?: boolean; extra?: string; children: React.ReactNode }) {
-  return (
-    <div className={s.tile + (wide ? ` ${s.wide}` : '') + (extra ? ` ${extra}` : '')}>
-      <span className={s.label}><Icon d={icon} />{label}</span>
-      {children}
-    </div>
+function Tile({ icon, label, wide, extra, onOpen, openLabel, children }: { icon: string; label: string; wide?: boolean; extra?: string; onOpen?: () => void; openLabel?: string; children: React.ReactNode }) {
+  const cls = s.tile + (wide ? ` ${s.wide}` : '') + (extra ? ` ${extra}` : '') + (onOpen ? ` ${s.button}` : '');
+  const head = (
+    <span className={s.label}><Icon d={icon} />{label}
+      {onOpen && <svg className={s.more} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+    </span>
   );
+  return onOpen
+    ? <button type="button" className={`btn ${cls}`} onClick={onOpen} aria-label={openLabel}>{head}{children}</button>
+    : <div className={cls}>{head}{children}</div>;
 }
 
 export function ViewingConditions({ kp }: { kp: number | null }) {
@@ -65,6 +70,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
   const { t, num, tn } = i18n;
   const { locations, load, viewPlace, setViewPlace, shownPlace } = useLocations();
   const [picking, setPicking] = useState(false);
+  const [sunOpen, setSunOpen] = useState(false);
   useEffect(() => { load(); }, [load]);
   const home = locations.find(l => l.isHome) ?? null;
   const { data: cond, loading: condLoading } = useConditions(shownPlace?.lat, shownPlace?.lon);
@@ -98,11 +104,15 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
     const darkEnd = crossing(lat, lon, darkStart ?? now, DARK_ALT, false);
     const sunset = crossing(lat, lon, now, SUNRISE_ALT, true);
     const sunrise = crossing(lat, lon, now, SUNRISE_ALT, false);
-    const curve = Array.from({ length: 49 }, (_, i) => sunAltitude(now + i * 18e5, lat, lon));
-    return { alt, dark, darkStart, darkEnd, sunset, sunrise, curve };
+    return { alt, dark, darkStart, darkEnd, sunset, sunrise };
   }, [shownPlace, now]);
 
   const m = shownPlace && now !== null ? moon(now, shownPlace.lat, shownPlace.lon) : null;
+  // Today, midnight to midnight at the place, for the Darkness tile's graph and its detail sheet.
+  const day = useMemo(() => (shownPlace && now !== null ? sunDay(shownPlace.lat, shownPlace.lon, now, tz) : null), [shownPlace, now, tz]);
+  // No sunrise or sunset all day: the Sun stays below (polar night) or above (midnight sun) the horizon.
+  const polar = !day ? '—' : Math.max(...day.curve) < -0.833 ? t('vc.sun.polarNight') : Math.min(...day.curve) > -0.833 ? t('vc.sun.midnightSun') : '—';
+  const hm = (min: number) => t('vc.sun.hm', { h: Math.floor(min / 60), m: min % 60 });
 
   const pill = { fontSize: 14, padding: '11px 18px', whiteSpace: 'nowrap' as const };
   const header = (
@@ -164,9 +174,6 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
   const cloudWord = cloud === null ? '' : t(cloud.aurora < 20 ? 'vc.cloud.clear' : cloud.aurora < 50 ? 'vc.cloud.partly' : cloud.aurora < 80 ? 'vc.cloud.mostly' : 'vc.cloud.overcast');
   const best = cloud?.next12h.length ? cloud.next12h.reduce((a, b) => (b.pct < a.pct ? b : a)) : null;
 
-  // Darkness curve (x: next 24 h; y: altitude −60…+60°).
-  const W = 200, H = 64, yOf = (a: number) => H / 2 - (Math.max(-60, Math.min(60, a)) / 60) * (H / 2 - 4);
-  const curvePath = sun ? sun.curve.map((a, i) => `${i ? 'L' : 'M'}${((i / 48) * W).toFixed(1)} ${yOf(a).toFixed(1)}`).join('') : '';
 
   // Moon: days to the next new and full moon from the phase (0 new, 0.5 full).
   const toNew = m ? Math.round(((1 - m.phase) % 1) * SYNODIC) : null;
@@ -210,22 +217,14 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
             {sat !== null && <><br /><span className={s.sub}>{t(sat < 20 ? 'sky.sat.clear' : sat < 60 ? 'sky.sat.some' : 'sky.sat.cloudy', { pct: sat })}</span></>}</p>
         </Tile>
 
-        <Tile icon={I.dark} label={t('vc.dark')}>
+        <Tile icon={I.dark} label={t('vc.dark')} onOpen={() => setSunOpen(true)} openLabel={t('vc.sun.open')}>
           {sun ? <span className={s.big}>{sun.dark ? t('vc.dark.now') : sun.darkStart ? clock(sun.darkStart) : t('vc.dark.none')}</span> : dash}
-          {sun && (
-            <svg viewBox={`0 0 ${W} ${H}`} className={s.curve} aria-hidden="true">
-              <rect x="0" y={yOf(DARK_ALT)} width={W} height={H - yOf(DARK_ALT)} fill="rgba(2,6,18,.55)" />
-              <line x1="0" x2={W} y1={yOf(0)} y2={yOf(0)} stroke="#3A403C" />
-              <line x1="0" x2={W} y1={yOf(DARK_ALT)} y2={yOf(DARK_ALT)} stroke="#2A302C" strokeDasharray="3 3" />
-              <path d={curvePath} fill="none" stroke="#C9D0CB" strokeWidth="1.6" />
-              <circle cx="0" cy={yOf(sun.alt)} r="4" fill={sun.dark ? '#6CFF2B' : '#E6B800'} />
-            </svg>
-          )}
+          {day && now !== null && <SunDayChart d={day} now={now} />}
           <p className={s.note}>
             {!sun ? '' : sun.dark ? (sun.darkEnd ? t('vc.dark.until', { time: clock(sun.darkEnd) }) : t('vc.dark.allDay'))
               : sun.darkStart ? (sun.darkEnd ? t('vc.dark.window', { from: clock(sun.darkStart), to: clock(sun.darkEnd) }) : t('vc.dark.from', { time: clock(sun.darkStart) }))
               : t('vc.dark.noneNote')}
-            {sun && (sun.sunset || sun.sunrise) ? <><br /><span className={s.sub}>{sun.sunset ? t('vc.sunset', { time: clock(sun.sunset) }) : ''}{sun.sunset && sun.sunrise ? ' · ' : ''}{sun.sunrise ? t('vc.sunrise', { time: clock(sun.sunrise) }) : ''}</span></> : null}
+            {day && (day.sunrise || day.sunset) ? <><br /><span className={s.sub}>{day.sunrise ? t('vc.sunrise', { time: clock(day.sunrise) }) : ''}{day.sunrise && day.sunset ? ' · ' : ''}{day.sunset ? t('vc.sunset', { time: clock(day.sunset) }) : ''}</span></> : null}
           </p>
         </Tile>
 
@@ -277,6 +276,29 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
         </Tile>
       </div>
       <p className={s.source}>{t('vc.source')}</p>
+      {sunOpen && day && sun && now !== null && (
+        <BottomSheet title={t('vc.dark')} onClose={() => setSunOpen(false)}>
+          <div className={s.sheet}>
+            <div>
+              <span className={s.sheetBig}>{sun.dark ? t('vc.dark.now') : sun.darkStart ? clock(sun.darkStart) : t('vc.dark.none')}</span>
+              <span className={s.sheetSub}>{sun.dark ? (sun.darkEnd ? t('vc.dark.until', { time: clock(sun.darkEnd) }) : t('vc.dark.allDay')) : sun.darkStart ? t('vc.sun.tonight') : t('vc.dark.noneNote')}</span>
+            </div>
+            <SunDayChart d={day} now={now} large />
+            <span className={s.legend}><i className={s.lgHorizon} />{t('vc.sun.horizon')}<i className={s.lgDark} />{t('vc.sun.darkLine')}</span>
+            <dl className={s.rows}>
+              <div><dt>{t('vc.sun.darkUntil')}</dt><dd>{day.darkUntil ? clock(day.darkUntil) : '—'}</dd></div>
+              <div><dt>{t('vc.sun.firstLight')}</dt><dd>{day.firstLight ? clock(day.firstLight) : '—'}</dd></div>
+              <div><dt>{t('vc.sun.sunrise')}</dt><dd>{day.sunrise ? clock(day.sunrise) : polar}</dd></div>
+              <div><dt>{t('vc.sun.sunset')}</dt><dd>{day.sunset ? clock(day.sunset) : polar}</dd></div>
+              <div><dt>{t('vc.sun.lastLight')}</dt><dd>{day.lastLight ? clock(day.lastLight) : '—'}</dd></div>
+              <div><dt>{t('vc.sun.darkFrom')}</dt><dd>{day.darkFrom ? clock(day.darkFrom) : '—'}</dd></div>
+              <div><dt>{t('vc.sun.daylight')}</dt><dd>{hm(day.daylight)}</dd></div>
+              <div><dt>{t('vc.sun.darkness')}</dt><dd>{hm(day.darkness)}</dd></div>
+            </dl>
+            <p className={s.note}>{t('vc.sun.explain')}</p>
+          </div>
+        </BottomSheet>
+      )}
     </section>
   );
 }
