@@ -36,17 +36,31 @@ const Check = ({ on }: { on: boolean }) => (
  * (no page wrapper or hero heading).
  */
 export function Plans({ embedded = false }: { embedded?: boolean }) {
-  const { signedIn, planIndex, choose } = useStore();
+  const { signedIn, planIndex, choose, cancelPlan } = useStore();
   const { profile } = useAuth();
-  const { t, money } = useI18n();
+  const { t, money, date } = useI18n();
+  const [confirmDown, setConfirmDown] = useState(false);
+  const [busy, setBusy] = useState(false);
   // Signed in on a paid plan: that plan; otherwise the paid plan is offered first.
   const [sel, setSel] = useState(() => (signedIn && planIndex > 0 ? planIndex : TIERS.length - 1));
   const order = TIERS.map((_, i) => i).reverse();
   const current = (i: number) => signedIn && i === planIndex;
   const trial = !profile?.trialEndsAt && !(signedIn && planIndex > 0);
 
+  // A paid member choosing Free: if renewal is already off they simply move to Free at the end of the period;
+  // a renewing Google Play membership asks to confirm first, as Cancel subscription does.
+  const paidMember = signedIn && planIndex > 0;
+  const ending = paidMember && !!profile?.cancelAtPeriodEnd;
+  const until = profile?.currentPeriodEnd ? date(profile.currentPeriodEnd, { month: 'long', day: 'numeric', year: 'numeric' }) : null;
+  const playRenewing = paidMember && !ending && profile?.billingSource === 'play' && !!profile.playPurchaseToken;
+  const downDisabled = sel === 0 && ending;
+  const onCta = () => {
+    if (sel === 0 && playRenewing) { setConfirmDown(true); return; }
+    choose(sel);
+  };
   const tier = TIERS[sel], name = t(`tier.${tier.id}`);
   const cta = current(sel) ? t('plans.current')
+    : downDisabled ? (until ? t('plans.movingToFree', { date: until }) : t('plans.movingToFreeNoDate'))
     : sel === 0 ? (signedIn && planIndex > 0 ? t('plans.downgrade') : t('plans.startFree'))
     : trial ? t('plans.ctaTrial', { days: TRIAL_DAYS }) : t('plans.choose', { plan: name });
   const foot = sel === 0 ? t('plans.footFree') : trial ? t('plans.footTrial') : t('plans.footCancel');
@@ -119,7 +133,19 @@ export function Plans({ embedded = false }: { embedded?: boolean }) {
           })}
         </div>
 
-        <button type="button" className="btn plans-cta" onClick={() => choose(sel)} disabled={current(sel)}>{cta}</button>
+        {!confirmDown ? (
+          <button type="button" className="btn plans-cta" onClick={onCta} disabled={current(sel) || downDisabled || busy}>{cta}</button>
+        ) : (
+          <div role="group" aria-label={t('plans.downgrade')} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <p style={{ margin: 0, fontSize: 15, color: 'var(--soft)' }}>{until ? t('billing.playConfirm', { date: until }) : t('billing.playConfirmNoDate')}</p>
+            <button type="button" className="btn plans-cta" disabled={busy}
+              onClick={async () => { setBusy(true); await cancelPlan(); setBusy(false); setConfirmDown(false); }}>
+              {busy ? t('common.oneMoment') : t('billing.playConfirmYes')}
+            </button>
+            <button type="button" className="btn" disabled={busy} onClick={() => setConfirmDown(false)}
+              style={{ fontWeight: 700, fontSize: 15, color: 'var(--green)', alignSelf: 'center' }}>{t('billing.playKeep')}</button>
+          </div>
+        )}
         <p className="plans-foot">{foot}</p>
         {embedded && <CancelSection />}
         {embedded && <RestorePurchase />}

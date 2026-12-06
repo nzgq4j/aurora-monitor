@@ -277,6 +277,8 @@ export const da: Messages = {
   'plans.pick': "Vælg et abonnement",
   'plans.recommended': "Anbefalet",
   'plans.perYear': "/ år",
+  'plans.movingToFree': "Du skifter til Free den {date}",
+  'plans.movingToFreeNoDate': "Du skifter til Free ved udgangen af betalingsperioden",
   'plans.footFree': "Intet kort nødvendigt",
   'plans.ctaTrial': "Start {days} dages gratis prøve",
   'plans.footTrial': "Gratis prøve · Opsig når som helst",

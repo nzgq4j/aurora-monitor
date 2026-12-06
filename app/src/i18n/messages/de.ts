@@ -277,6 +277,8 @@ export const de: Messages = {
   'plans.pick': 'Tarif wählen',
   'plans.recommended': 'Empfohlen',
   'plans.perYear': '/ Jahr',
+  'plans.movingToFree': "Am {date} wechselst du zu Free",
+  'plans.movingToFreeNoDate': "Zum Ende des Abrechnungszeitraums wechselst du zu Free",
   'plans.footFree': 'Keine Karte nötig',
   'plans.ctaTrial': '{days} Tage kostenlos testen',
   'plans.footTrial': 'Kostenloser Test · Jederzeit kündbar',

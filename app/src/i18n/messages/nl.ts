@@ -277,6 +277,8 @@ export const nl: Messages = {
   'plans.pick': 'Kies een abonnement',
   'plans.recommended': 'Aanbevolen',
   'plans.perYear': '/ jaar',
+  'plans.movingToFree': "Op {date} ga je over naar Free",
+  'plans.movingToFreeNoDate': "Aan het einde van je factuurperiode ga je over naar Free",
   'plans.footFree': 'Geen kaart nodig',
   'plans.ctaTrial': 'Start {days} dagen gratis proberen',
   'plans.footTrial': 'Gratis proefperiode · Altijd opzegbaar',

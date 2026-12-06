@@ -277,6 +277,8 @@ export const fr: Messages = {
   'plans.pick': 'Choisir une formule',
   'plans.recommended': 'Recommandé',
   'plans.perYear': '/ an',
+  'plans.movingToFree': "Vous passerez à Free le {date}",
+  'plans.movingToFreeNoDate': "Vous passerez à Free à la fin de votre période de facturation",
   'plans.footFree': 'Sans carte bancaire',
   'plans.ctaTrial': 'Commencer l’essai gratuit de {days} jours',
   'plans.footTrial': 'Essai gratuit · Résiliable à tout moment',
