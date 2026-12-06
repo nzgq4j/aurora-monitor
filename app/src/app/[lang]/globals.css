@@ -1141,3 +1141,38 @@ html.intro-open { overflow: hidden; }
 .paywall-cta:disabled, .paywall-restore:disabled { opacity: .6; }
 .paywall-restore { align-self: center; font-weight: 700; font-size: 16px; color: var(--green); padding: 8px 12px; }
 .paywall-foot { text-align: center; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+/* ---- Launch screen (components/LaunchScreen.tsx): the Android app's loading screen ---- */
+.launch { display: none; }
+html.launching .launch {
+  position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; background: radial-gradient(120% 80% at 50% 100%, #06140d 0%, #030807 45%, #000 100%);
+  transition: opacity .45s ease-out;
+}
+html.launch-out .launch { opacity: 0; pointer-events: none; }
+html.launching body { overflow: hidden; }
+.launch-stars, .launch-stars::after {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 27% 9%, #cfe 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 41% 24%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 58% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 73% 21%, #dff 50%, transparent 51%), radial-gradient(1px 1px at 88% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 41%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 33% 46%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 64% 38%, #cfe 50%, transparent 51%), radial-gradient(1.2px 1.2px at 92% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 19% 63%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 81% 61%, #fff 50%, transparent 51%);
+  opacity: .8;
+}
+.launch-stars::after { content: ''; transform: translate(3%, 5%) scale(1.3); opacity: .5; animation: launch-twinkle 3.2s ease-in-out infinite alternate; }
+.launch-aurora { position: absolute; left: 0; top: 0; width: 100%; height: 86%; filter: blur(1.5px); }
+.launch-land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 20%; }
+/* The ring sits at the centre of the screen at the size of the app's native launch icon
+   (mobile/android/.../drawable/splash_icon.xml), so the native launch screen hands over without a jump. */
+.launch-brand { position: absolute; left: 0; right: 0; top: 50%; margin-top: -72px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.launch-ring { display: block; }
+.launch-halo { animation: launch-pulse 2.4s ease-in-out infinite alternate; transform-origin: 256px 256px; }
+@keyframes launch-pulse { from { opacity: .7; } to { opacity: 1; } }
+.launch-name { font: 900 28px/1 var(--f-display); letter-spacing: .06em; color: #fff; }
+.launch-name .hl { color: var(--green); }
+@media (prefers-reduced-motion: reduce) {
+  .launch-stars::after, .launch-halo { animation: none !important; }
+}

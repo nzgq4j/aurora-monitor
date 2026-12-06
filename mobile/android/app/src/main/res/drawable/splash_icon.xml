@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Android 12+ launch screen icon: the Polar Lights ring and its bright centre, in the same place and at the
+  same size as the website's loading screen (app/src/components/LaunchScreen.tsx), so the hand-over doesn't
+  jump. 288 x 288 dp with everything inside the 192 dp circle the system shows. Animated by
+  splash_icon_animated.xml; this still version is what Android 7 to 11 show.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+
+    <group
+        android:name="ring"
+        android:pivotX="144"
+        android:pivotY="144"
+        android:rotation="-22">
+        <!-- Soft glow: wide, faint strokes under the ring. -->
+        <path
+            android:name="glow1"
+            android:pathData="M65,144a79,50 0,1 0,158 0a79,50 0,1 0,-158 0z"
+            android:strokeWidth="30"
+            android:strokeAlpha="0.07"
+            android:strokeColor="#6CFF2B"
+            android:strokeLineCap="round" />
+        <path
+            android:name="glow2"
+            android:pathData="M65,144a79,50 0,1 0,158 0a79,50 0,1 0,-158 0z"
+            android:strokeWidth="23"
+            android:strokeAlpha="0.12"
+            android:strokeColor="#6CFF2B"
+            android:strokeLineCap="round" />
+        <path
+            android:name="glow3"
+            android:pathData="M65,144a79,50 0,1 0,158 0a79,50 0,1 0,-158 0z"
+            android:strokeWidth="17"
+            android:strokeAlpha="0.2"
+            android:strokeColor="#6CFF2B"
+            android:strokeLineCap="round" />
+        <path
+            android:name="line"
+            android:pathData="M65,144a79,50 0,1 0,158 0a79,50 0,1 0,-158 0z"
+            android:strokeWidth="12"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="65"
+                    android:startY="94"
+                    android:endX="223"
+                    android:endY="194">
+                    <item android:offset="0" android:color="#FFB6FF94" />
+                    <item android:offset="0.5" android:color="#FF6CFF2B" />
+                    <item android:offset="1" android:color="#FF2FA84A" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <group
+        android:name="core"
+        android:pivotX="144"
+        android:pivotY="144">
+        <path
+            android:name="halo"
+            android:pathData="M115,144a29,29 0,1 0,58 0a29,29 0,1 0,-58 0z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="144"
+                    android:centerY="144"
+                    android:gradientRadius="29">
+                    <item android:offset="0" android:color="#FFFFFFFF" />
+                    <item android:offset="0.45" android:color="#FFB6FF94" />
+                    <item android:offset="1" android:color="#006CFF2B" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:name="dot"
+            android:fillColor="#FFFFFF"
+            android:pathData="M134,144a10,10 0,1 0,20 0a10,10 0,1 0,-20 0z" />
+    </group>
+</vector>

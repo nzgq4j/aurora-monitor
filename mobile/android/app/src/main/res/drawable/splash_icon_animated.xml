@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The launch screen animation (Android 12+, at most 1 second): the bright centre swells in, the ring draws
+  itself around it, and the centre's glow settles into a slow pulse while the app loads.
+-->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_icon">
+    <target android:name="core" android:animation="@animator/splash_core" />
+    <target android:name="halo" android:animation="@animator/splash_halo" />
+    <target android:name="glow1" android:animation="@animator/splash_draw" />
+    <target android:name="glow2" android:animation="@animator/splash_draw" />
+    <target android:name="glow3" android:animation="@animator/splash_draw" />
+    <target android:name="line" android:animation="@animator/splash_draw" />
+</animated-vector>

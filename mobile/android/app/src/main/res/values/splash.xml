@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The night-sky colour at the centre of the website's loading screen, so the hand-over is seamless. -->
+    <color name="splash_background">#020504</color>
+</resources>
