@@ -338,6 +338,8 @@ export const nb: Messages = {
   'signin.newHere': "Ny her?",
   'signin.createLink': "Opprett en konto",
   'signin.forgot': "Glemt passordet?",
+  'signin.google': "Fortsett med Google",
+  'signin.or': "eller",
   'signin.haveAccount': "Har du en konto?",
   'signin.pickMembership': "Velg et medlemskap",
   'reset.h1a': "Nytt",

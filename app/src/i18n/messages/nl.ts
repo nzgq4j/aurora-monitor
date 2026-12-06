@@ -338,6 +338,8 @@ export const nl: Messages = {
   'signin.newHere': 'Nieuw hier?',
   'signin.createLink': 'Maak een account aan',
   'signin.forgot': 'Wachtwoord vergeten?',
+  'signin.google': "Doorgaan met Google",
+  'signin.or': "of",
   'signin.haveAccount': 'Heb je al een account?',
   'signin.pickMembership': 'Kies een lidmaatschap',
   'reset.h1a': 'Nieuw',

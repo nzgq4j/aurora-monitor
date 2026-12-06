@@ -338,6 +338,8 @@ export const de: Messages = {
   'signin.newHere': 'Neu hier?',
   'signin.createLink': 'Konto erstellen',
   'signin.forgot': 'Passwort vergessen?',
+  'signin.google': "Weiter mit Google",
+  'signin.or': "oder",
   'signin.haveAccount': 'Sie haben schon ein Konto?',
   'signin.pickMembership': 'Mitgliedschaft wählen',
   'reset.h1a': 'Neues',

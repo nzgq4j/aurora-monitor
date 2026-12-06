@@ -350,6 +350,8 @@ export const ru: Messages = {
   'signin.newHere': "Впервые здесь?",
   'signin.createLink': "Создайте аккаунт",
   'signin.forgot': "Забыли пароль?",
+  'signin.google': "Продолжить с Google",
+  'signin.or': "или",
   'signin.haveAccount': "Уже есть аккаунт?",
   'signin.pickMembership': "Выберите подписку",
   'reset.h1a': "Новый",
