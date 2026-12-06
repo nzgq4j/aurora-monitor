@@ -25,6 +25,9 @@ jobs:
           mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i playwright@1 sharp >/dev/null
           npx playwright install --with-deps chromium >/dev/null
           pip install requests numpy pillow >/dev/null
+      - name: Geomagnetic grid
+        run: pip install aacgmv2 >/dev/null && mkdir -p content/learn/data && python scripts/learn-aacgm.py
+        continue-on-error: true
       - name: Data
         if: hashFiles('app/scripts/learn-data.py') != ''
         run: python scripts/learn-data.py
