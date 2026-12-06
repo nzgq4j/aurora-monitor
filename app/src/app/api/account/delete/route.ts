@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { billingProfile, stripe, supabaseAdmin, userFromRequest } from '../../../../lib/billing';
-import { PLAY_PRODUCT, cancelPlay, playAccount } from '../../../../lib/play';
+import { cancelPlay, playAccount } from '../../../../lib/play';
 import { removeFolder } from '../../../../lib/galleryFiles';
 
 export const dynamic = 'force-dynamic';
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
   if (playPaying) {
     if (!playAccount()) return NextResponse.json({ error: 'billing_failed' }, { status: 503 });
     try {
-      await cancelPlay(profile.play_product_id ?? PLAY_PRODUCT, profile.play_purchase_token!);
+      await cancelPlay(profile.play_purchase_token!);
     } catch (e) {
       console.error('account delete: play', user.id.slice(0, 8), (e as Error).message);
       return NextResponse.json({ error: 'billing_failed' }, { status: 502 });

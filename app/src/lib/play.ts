@@ -68,9 +68,18 @@ export async function acknowledgePlay(productId: string, token: string): Promise
   if (!res.ok) throw new Error(`play acknowledge ${res.status}`);
 }
 
-/** Stop renewal (the user keeps what they've paid for). Used when the account is deleted. */
-export async function cancelPlay(productId: string, token: string): Promise<void> {
-  const res = await call(`subscriptions/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}:cancel`, { method: 'POST', body: '{}' });
+/**
+ * Stop renewal at the user's request: the user keeps what they've paid for until it expires. Used by
+ * "Cancel subscription" in the app and when the account is deleted. purchases.subscriptionsv2.cancel with
+ * USER_REQUESTED_STOP_RENEWALS (the v1 subscriptions.cancel is deprecated; Android Publisher API discovery
+ * document, revision 20261203). Turning renewal back on, and changing the payment method, have no API: the
+ * user does those in Google Play.
+ */
+export async function cancelPlay(token: string): Promise<void> {
+  const res = await call(`subscriptionsv2/tokens/${encodeURIComponent(token)}:cancel`, {
+    method: 'POST',
+    body: JSON.stringify({ cancellationContext: { cancellationType: 'USER_REQUESTED_STOP_RENEWALS' } }),
+  });
   if (!res.ok) throw new Error(`play cancel ${res.status}`);
 }
 

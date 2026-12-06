@@ -150,6 +150,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     // A Stripe subscription is changed or cancelled in Stripe's portal, never by flipping the plan here.
     const stripeManaged = ['trialing', 'active', 'past_due'].includes(auth.profile?.subscriptionStatus ?? '');
     const cancel = async () => {
+      // A Google Play membership is cancelled here in the app (renewal stops; it runs to the end of the period).
+      if (live && auth.profile?.billingSource === 'play' && auth.profile.playPurchaseToken) {
+        const { error } = await auth.cancelPlay();
+        set({ toast: error ? t('toast.cancelFailed', { error: tx(error) }) : t('toast.playCancelled') });
+        return;
+      }
       if (live && stripeManaged) { await openBilling(); return; }
       if (live) {
         const { error } = await auth.cancelMembership();

@@ -79,6 +79,8 @@ interface AuthCtx {
   openBillingPortal: () => Promise<{ url?: string; error?: string }>;
   /** Send a Google Play purchase token to the server to check and apply; true when it's been applied. */
   verifyPlay: (purchaseToken: string) => Promise<boolean>;
+  /** Stop a Google Play membership renewing (it runs to the end of the paid period), from inside the app. */
+  cancelPlay: () => Promise<Result>;
   /** Delete the account and everything stored with it, then sign out on this device. */
   deleteAccount: () => Promise<Result>;
 }
@@ -252,6 +254,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const r = await billing('/api/play/verify', { purchaseToken }) as { status?: string; error?: string };
         if (user) await loadProfile(user);
         return !!r.status;
+      },
+      cancelPlay: async () => {
+        const r = await billing('/api/play/cancel') as { ok?: boolean; error?: string };
+        if (user) await loadProfile(user);
+        return { error: r.ok ? null : r.error === 'network' ? 'err.network' : 'err.playCancel' };
       },
       deleteAccount: async () => {
         if (!sb || !user) return none;

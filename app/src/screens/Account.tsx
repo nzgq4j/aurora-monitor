@@ -21,6 +21,7 @@ import { supabase } from '../lib/supabase';
 import { PHONE_QUERY, usePhone } from '../lib/usePhone';
 import { disablePush } from '../lib/push';
 import { inApp } from '../lib/native';
+import { PLAY_MANAGE_URL } from '../lib/playBilling';
 import { PushRow, ToggleRow } from '../components/AlertControls';
 import { useStore, type Tab } from '../store';
 import { Field } from '../components/Field';
@@ -726,15 +727,7 @@ export function Billing({ bare = false }: { bare?: boolean }) {
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 22 }}>
           <span className="label">{t('billing.payment')}</span>
           {playBilled ? (
-            <>
-              <span style={{ fontWeight: 700, fontSize: 18 }}>{t('billing.play')}</span>
-              {profile?.subscriptionStatus === 'past_due' && <span role="status" style={{ fontSize: 14, fontWeight: 600, color: C.amber }}>{t('billing.playPastDue')}</span>}
-              <span style={{ fontSize: 14, color: 'var(--soft)' }}>{t('billing.playBody')}</span>
-              <button type="button" className="btn" onClick={() => openBilling()}
-                style={{ fontWeight: 700, fontSize: 14, color: 'var(--green)', marginTop: 6, alignSelf: 'flex-start' }}>
-                {`${t('billing.playManage')} →`}
-              </button>
-            </>
+            <PlayBilling />
           ) : stripeCustomer && appView ? (
             <>
               <span style={{ fontWeight: 700, fontSize: 18 }}>{t('billing.stripe')}</span>
@@ -762,10 +755,49 @@ export function Billing({ bare = false }: { bare?: boolean }) {
           )}
         </div>
       </div>
-      {planIndex > 0 && !(appView && stripeCustomer) && (
+      {planIndex > 0 && !(appView && stripeCustomer) && !playBilled && (
         <button type="button" className="btn" onClick={cancelPlan} style={{ alignSelf: 'flex-start', fontWeight: 600, fontSize: 14, color: C.red }}>{t('billing.cancel')}</button>
       )}
     </section>
+  );
+}
+
+/**
+ * The payment card for a Google Play membership. Cancelling (stopping renewal) happens here in the app,
+ * through Google's API; turning renewal back on and changing the payment method can only be done in
+ * Google Play, so those open Play's page for this subscription.
+ */
+function PlayBilling() {
+  const { profile } = useAuth();
+  const { cancelPlan } = useStore();
+  const { t, date } = useI18n();
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const off = !!profile?.cancelAtPeriodEnd;
+  const until = profile?.currentPeriodEnd ? date(profile.currentPeriodEnd, { month: 'long', day: 'numeric', year: 'numeric' }) : null;
+  const openPlay = () => window.open(PLAY_MANAGE_URL, '_blank', 'noopener');
+  const link = { fontWeight: 700, fontSize: 14, color: 'var(--green)', alignSelf: 'flex-start' } as const;
+  return (
+    <>
+      <span style={{ fontWeight: 700, fontSize: 18 }}>{t('billing.play')}</span>
+      {profile?.subscriptionStatus === 'past_due' && <span role="status" style={{ fontSize: 14, fontWeight: 600, color: C.amber }}>{t('billing.playPastDue')}</span>}
+      {off && <span role="status" style={{ fontSize: 14, color: 'var(--soft)' }}>{until ? t('billing.playOff', { date: until }) : t('billing.playOffNoDate')}</span>}
+      {!off && !confirming && (
+        <button type="button" className="btn" onClick={() => setConfirming(true)} style={{ ...link, color: C.red, marginTop: 6 }}>{t('billing.playCancel')}</button>
+      )}
+      {!off && confirming && (
+        <div role="group" aria-label={t('billing.playCancel')} style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 6 }}>
+          <span style={{ fontSize: 14, color: 'var(--soft)' }}>{until ? t('billing.playConfirm', { date: until }) : t('billing.playConfirmNoDate')}</span>
+          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+            <button type="button" className="btn" disabled={busy} onClick={async () => { setBusy(true); await cancelPlan(); setBusy(false); setConfirming(false); }}
+              style={{ ...link, color: C.red, opacity: busy ? .6 : 1 }}>{busy ? t('common.oneMoment') : t('billing.playConfirmYes')}</button>
+            <button type="button" className="btn" disabled={busy} onClick={() => setConfirming(false)} style={link}>{t('billing.playKeep')}</button>
+          </div>
+        </div>
+      )}
+      {off && <button type="button" className="btn" onClick={openPlay} style={{ ...link, marginTop: 6 }}>{`${t('billing.playResume')} →`}</button>}
+      <button type="button" className="btn" onClick={openPlay} style={{ ...link, fontWeight: 600, color: 'var(--soft)' }}>{`${t('billing.playPayment')} →`}</button>
+    </>
   );
 }
 
