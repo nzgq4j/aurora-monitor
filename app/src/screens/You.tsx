@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { initials, useAuth } from '../lib/auth';
 import { TIERS } from '../data';
 import { useStore } from '../store';
+import { playBilling } from '../lib/playBilling';
 import { useLocations } from '../lib/locations';
 import { feed, myMember } from '../lib/community';
 import { rank } from '../lib/badges';
@@ -142,9 +143,10 @@ export function You() {
     if (s.tab === 'overview') return;
     const tab = s.tab;
     set({ tab: 'overview' });
-    if (tab === 'plans' || tab === 'locations') open(tab);
+    if (tab === 'plans' && playBilling() && planIndex === 0) set({ paywall: true });
+    else if (tab === 'plans' || tab === 'locations') open(tab);
     else if (tab === 'alerts') go('alerts');
-  }, [s.tab, set, go, open]);
+  }, [s.tab, set, go, open, planIndex]);
 
   if (live && !auth.ready) return <main className="you" aria-busy="true" />;
 
@@ -195,7 +197,7 @@ export function You() {
             <span className="you-badge" style={{ color: plan.accent, borderColor: plan.accent }}>{t(`tier.${plan.id}`)}</span>
           </div>
           {!top && (
-            <button type="button" className="btn pill pill-primary you-cta" onClick={() => open('plans')}>
+            <button type="button" className="btn pill pill-primary you-cta" onClick={() => (playBilling() && planIndex === 0 ? set({ paywall: true }) : open('plans'))}>
               {t('you.upgrade', { plan: t(`tier.${TIERS[planIndex + 1].id}`) })}
             </button>
           )}

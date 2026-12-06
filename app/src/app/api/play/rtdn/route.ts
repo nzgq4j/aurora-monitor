@@ -45,13 +45,13 @@ export async function POST(req: Request) {
 
   try {
     const sub = await getPlaySubscription(purchaseToken);
-    if (!sub) return NextResponse.json({ ok: true, ignored: 'unknown' });
+    if (!sub) { console.log('play rtdn ignored unknown token', note?.subscriptionNotification?.notificationType); return NextResponse.json({ ok: true, ignored: 'unknown' }); }
     let userId = sub.externalAccountIdentifiers?.obfuscatedExternalAccountId;
     if (!userId) {
       const { data } = await supabaseAdmin().from('profiles').select('id').eq('play_purchase_token', purchaseToken).maybeSingle();
       userId = data?.id;
     }
-    if (!userId) return NextResponse.json({ ok: true, ignored: 'no_account' });
+    if (!userId) { console.log('play rtdn ignored no account', note?.subscriptionNotification?.notificationType); return NextResponse.json({ ok: true, ignored: 'no_account' }); }
     const s = await syncPlay(userId, purchaseToken, sub);
     let acked = false;
     if (needsAcknowledging(sub)) {
