@@ -11,10 +11,10 @@ import { LEVEL_COLOR, ROWS, StormOutlook, stormSummary, useDay, useStorm } from 
 import { stormHeadline } from '../lib/storm';
 import { outlookLine, summaryText } from '../lib/detailSummaries';
 import type { KpPoint } from '../lib/feeds';
-import { YourSky } from '../components/YourSky';
 import { Tonight } from '../components/Tonight';
 import { G_SCALE } from '../lib/astro';
 import { useLocations } from '../lib/locations';
+import { ViewingConditions } from '../components/ViewingConditions';
 import { useConditions } from '../lib/useConditions';
 import { INTL_TAG } from '../i18n/config';
 import type { NowData } from '../lib/now';
@@ -275,7 +275,7 @@ export function Home({ data, season }: { data: NowData; season?: AccountData }) 
       {/* The answer for your location (see components/Tonight). */}
       <Tonight kp={kp} series={data.series} />
 
-      <YourSky kp={kp} />
+      <ViewingConditions kp={kp} />
 
       <Outlook data={data} />
 
