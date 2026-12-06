@@ -335,7 +335,6 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
                 <>
                   <span className={s.legendTitle}>{t('vc.cloudSheet.next24')}</span>
                   <CloudDayChart hours={hours} dark={dk} label={hourLabel} />
-                  <span className={s.legend}><i className={s.lgBar} />{t('vc.cloudSheet.legendCloud')}<i className={s.lgDarkBox} />{t('vc.cloudSheet.legendDark')}</span>
                 </>
               ) : <p className={s.note}>{wx === undefined ? t('sky.checking') : t('common.noData')}</p>}
               <dl className={s.rows}>
@@ -344,8 +343,11 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
                 {cloud && (['low', 'mid', 'high'] as const).map(k => <div key={k}><dt>{t(`vc.cloudSheet.${k}`)}</dt><dd>{cloud.layers[k]}%</dd></div>)}
                 {sat !== null && <div><dt>{t('vc.cloudSheet.satellite')}</dt><dd>{sat}%</dd></div>}
               </dl>
-              <p className={s.note}>{t('vc.cloudSheet.layersNote')}</p>
-              <p className={s.note}>{t('vc.cloudSheet.explain')}</p>
+              <ul className={s.boxLegend}>
+                {([['#6CFF2B', 'lgClear'], ['#E6B800', 'lgPartly'], ['#9AA39D', 'lgCloudy'], ['dark', 'legendDark'], ['rgba(95,184,255,.85)', 'lgLow'], ['rgba(95,184,255,.85)', 'lgMid'], ['rgba(95,184,255,.45)', 'lgHigh']] as const).map(([c, k]) => (
+                  <li key={k}><i className={c === 'dark' ? s.lgDarkBox : undefined} style={c === 'dark' ? undefined : { background: c }} />{t(`vc.cloudSheet.${k}`)}</li>
+                ))}
+              </ul>
             </div>
           </BottomSheet>
         );
