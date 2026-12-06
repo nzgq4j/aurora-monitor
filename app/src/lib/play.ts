@@ -159,34 +159,3 @@ export async function syncPlay(userId: string, token: string, sub: PlaySubscript
   return s;
 }
 
-/**
- * Safety net for Google's real-time notifications: every Play membership whose paid period (or trial) has
- * ended is checked with Google again, about hourly (/api/cron/play-sync). A renewed one gets its new end date;
- * a cancelled or lapsed one moves to Free, as on its next billing date. A token Google no longer knows
- * (long expired) is treated as ended. Returns what was done, per member (short IDs only).
- */
-export async function reconcilePlay(now = Date.now(), limit = 50): Promise<{ checked: number; results: string[] }> {
-  const db = supabaseAdmin();
-  const { data, error } = await db.from('profiles').select('id, play_purchase_token')
-    .eq('billing_source', 'play').not('play_purchase_token', 'is', null)
-    .in('subscription_status', ['trialing', 'active', 'past_due'])
-    .lt('current_period_end', new Date(now).toISOString()).limit(limit);
-  if (error) throw error;
-  const results: string[] = [];
-  for (const p of data ?? []) {
-    try {
-      const sub = await getPlaySubscription(p.play_purchase_token!);
-      if (sub) {
-        const s = await syncPlay(p.id, p.play_purchase_token!, sub);
-        results.push(`${p.id.slice(0, 8)} ${s.status}`);
-      } else {
-        const { error: e } = await db.from('profiles').update({ plan: 'free', subscription_status: 'canceled', cancel_at_period_end: false, updated_at: new Date(now).toISOString() }).eq('id', p.id);
-        if (e) throw e;
-        results.push(`${p.id.slice(0, 8)} canceled (unknown to Google)`);
-      }
-    } catch (e) {
-      results.push(`${p.id.slice(0, 8)} error ${(e as Error).message}`);
-    }
-  }
-  return { checked: data?.length ?? 0, results };
-}
