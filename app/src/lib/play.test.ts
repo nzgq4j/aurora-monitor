@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { needsAcknowledging, playStatus, purchaseOwner, type PlaySubscription } from './play';
 
 const now = Date.parse('2026-10-22T12:00:00Z');
@@ -53,5 +53,26 @@ describe('purchaseOwner', () => {
     expect(purchaseOwner(undefined, 'u1', null)).toBe('claim');
     expect(purchaseOwner(null, 'u1', 'u1')).toBe('claim');
     expect(purchaseOwner(undefined, 'u1', 'u2')).toBe('other');
+  });
+});
+
+describe('cancelPlay', () => {
+  it('stops renewal with purchases.subscriptionsv2.cancel and a user-requested cancellation', async () => {
+    const { generateKeyPairSync } = await import('crypto');
+    const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+    process.env.PLAY_SERVICE_ACCOUNT = JSON.stringify({ project_id: 'p', client_email: 'sa@p.iam.gserviceaccount.com', private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }) });
+    const calls: { url: string; init?: RequestInit }[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push({ url, init });
+      return new Response(url.includes('oauth2') ? JSON.stringify({ access_token: 'tok', expires_in: 3600 }) : '{}', { status: 200 });
+    }));
+    const { cancelPlay } = await import('./play');
+    await cancelPlay('abc/def');
+    vi.unstubAllGlobals();
+    const c = calls.find(x => x.url.includes('androidpublisher'))!;
+    expect(c.url).toBe('https://androidpublisher.googleapis.com/androidpublisher/v3/applications/io.polarlights.app/purchases/subscriptionsv2/tokens/abc%2Fdef:cancel');
+    expect(c.init?.method).toBe('POST');
+    expect(JSON.parse(String(c.init?.body))).toEqual({ cancellationContext: { cancellationType: 'USER_REQUESTED_STOP_RENEWALS' } });
+    expect((c.init?.headers as Record<string, string>).authorization).toBe('Bearer tok');
   });
 });

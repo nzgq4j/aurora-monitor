@@ -80,3 +80,10 @@ current by Play's real-time developer notifications at `/api/play/rtdn`. Steps, 
 5. **Testers:** Play Console → *Settings → License testing*: add the Google accounts that test purchases
    (they're never charged; renewals happen every few minutes).
 6. **Switch on:** set `NEXT_PUBLIC_PLAY_BILLING=1` in Vercel and redeploy.
+
+**Managing a Play subscription in the app.** Account → Billing shows the plan and its renewal date, and
+*Cancel subscription* stops renewal from inside the app: `POST /api/play/cancel` calls
+`purchases.subscriptionsv2.cancel` with `USER_REQUESTED_STOP_RENEWALS`, so the member keeps Chaser to the end
+of the paid period. This needs the service account's *Manage orders and subscriptions* permission (step 3).
+Google has no API for turning renewal back on or changing the payment method, so those two links open the
+subscription's page in Google Play.
