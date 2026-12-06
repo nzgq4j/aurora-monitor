@@ -15,6 +15,7 @@ import type { ViewingWeather } from '../lib/weather';
 import { MoonDisc } from './MoonDisc';
 import { BottomSheet } from './BottomSheet';
 import { SunDayChart, sunDay } from './SunDay';
+import { CloudDayChart, bestWindow, darkHours } from './CloudDay';
 import s from './ViewingConditions.module.css';
 
 /**
@@ -71,6 +72,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
   const { locations, load, viewPlace, setViewPlace, shownPlace } = useLocations();
   const [picking, setPicking] = useState(false);
   const [sunOpen, setSunOpen] = useState(false);
+  const [cloudOpen, setCloudOpen] = useState(false);
   useEffect(() => { load(); }, [load]);
   const home = locations.find(l => l.isHome) ?? null;
   const { data: cond, loading: condLoading } = useConditions(shownPlace?.lat, shownPlace?.lon);
@@ -204,7 +206,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
           <p className={s.note}>{cond ? t('sky.magLat', { lat: num(cond.magLat, 1) }) : t('sky.approx')}</p>
         </Tile>
 
-        <Tile icon={I.cloud} label={t('vc.cloud')}>
+        <Tile icon={I.cloud} label={t('vc.cloud')} onOpen={() => setCloudOpen(true)} openLabel={t('vc.cloudSheet.open')}>
           {cloud ? <><span className={s.big}>{cloud.aurora}<small>%</small></span><span className={s.word}>{cloudWord}</span></> : dash}
           {cloud && (
             <div className={s.layers} aria-label={t('sky.cloud.layers', { ...cloud.layers })}>
@@ -276,6 +278,38 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
         </Tile>
       </div>
       <p className={s.source}>{t('vc.source')}</p>
+      {cloudOpen && (() => {
+        const hours = wx?.cloudHours ?? [];
+        const dk = darkHours(hours, shownPlace.lat, shownPlace.lon);
+        const win = bestWindow(hours, dk);
+        const clearest = hours.length ? hours.reduce((a, b) => (b.aurora < a.aurora ? b : a)) : null;
+        const hourLabel = (x: number) => new Date(x).toLocaleTimeString(INTL_TAG[i18n.locale], { hour: 'numeric', ...(tz ? { timeZone: tz } : {}) });
+        return (
+          <BottomSheet title={t('vc.cloud')} onClose={() => setCloudOpen(false)}>
+            <div className={s.sheet}>
+              <div>
+                <span className={s.sheetBig}>{cloud ? `${cloud.aurora}%` : '—'}</span>
+                <span className={s.sheetSub}>{cloud ? `${cloudWord} · ${t('vc.cloudSheet.now')}` : t('common.noData')}</span>
+              </div>
+              {hours.length ? (
+                <>
+                  <span className={s.legendTitle}>{t('vc.cloudSheet.next24')}</span>
+                  <CloudDayChart hours={hours} dark={dk} label={hourLabel} />
+                  <span className={s.legend}><i className={s.lgBar} />{t('vc.cloudSheet.legendCloud')}<i className={s.lgDarkBox} />{t('vc.cloudSheet.legendDark')}</span>
+                </>
+              ) : <p className={s.note}>{wx === undefined ? t('sky.checking') : t('common.noData')}</p>}
+              <dl className={s.rows}>
+                <div><dt>{t('vc.cloudSheet.window')}</dt><dd>{win ? t('vc.cloudSheet.range', { from: clock(win.from), to: clock(win.to) }) : t('vc.cloudSheet.noWindow')}</dd></div>
+                <div><dt>{t('vc.cloudSheet.clearest')}</dt><dd>{clearest ? `${clock(clearest.t)} · ${clearest.aurora}%` : '—'}</dd></div>
+                {cloud && (['low', 'mid', 'high'] as const).map(k => <div key={k}><dt>{t(`vc.cloudSheet.${k}`)}</dt><dd>{cloud.layers[k]}%</dd></div>)}
+                {sat !== null && <div><dt>{t('vc.cloudSheet.satellite')}</dt><dd>{sat}%</dd></div>}
+              </dl>
+              <p className={s.note}>{t('vc.cloudSheet.layersNote')}</p>
+              <p className={s.note}>{t('vc.cloudSheet.explain')}</p>
+            </div>
+          </BottomSheet>
+        );
+      })()}
       {sunOpen && day && sun && now !== null && (
         <BottomSheet title={t('vc.dark')} onClose={() => setSunOpen(false)}>
           <div className={s.sheet}>

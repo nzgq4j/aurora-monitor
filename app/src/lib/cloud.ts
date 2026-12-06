@@ -15,7 +15,7 @@ export interface CloudForecast {
 }
 
 /** Layers combined as independent coverings, with high cloud at half weight; never above the total. */
-const auroraCloud = (total: number, { low, mid, high }: CloudLayers) =>
+export const auroraCloud = (total: number, { low, mid, high }: CloudLayers) =>
   Math.round(Math.min(total, 100 * (1 - (1 - low / 100) * (1 - mid / 100) * (1 - high / 200))));
 
 export async function cloudCover(lat: number, lon: number): Promise<CloudForecast | null> {
