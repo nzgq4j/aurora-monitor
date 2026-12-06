@@ -1,0 +1,282 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import { C } from '../data';
+import { DARK_ALT, moon, sunAltitude } from '../lib/astro';
+import { useLocations } from '../lib/locations';
+import { useConditions } from '../lib/useConditions';
+import { useI18n } from '../i18n/I18n';
+import { INTL_TAG } from '../i18n/config';
+import { headLead, headText } from '../i18n/core';
+import { InfoButton } from './InfoSheet';
+import { PlacePicker } from './PlacePicker';
+import { skyInfo } from '../lib/cardInfo';
+import type { ViewingWeather } from '../lib/weather';
+import { MoonDisc } from './MoonDisc';
+import s from './ViewingConditions.module.css';
+
+/**
+ * "Viewing conditions" on Now: tiles for the current place (the one the Tonight card and Your sky show) on
+ * everything besides the aurora itself that decides a night out: cloud, darkness, the Moon, temperature,
+ * wind, precipitation, visibility and dew on lenses. Cloud and darkness come from /api/conditions and the
+ * app's own Sun and Moon calculations; the rest from /api/weather (Open-Meteo). Times are local to the place.
+ */
+
+const SYNODIC = 29.530589;
+const SUNRISE_ALT = -0.833;
+
+/** The next time within `hours` that the Sun crosses `alt` going down (or up), in 5-minute steps. */
+function crossing(lat: number, lon: number, from: number, alt: number, down: boolean, hours = 30): number | null {
+  let prev = sunAltitude(from, lat, lon);
+  for (let x = from + 3e5; x <= from + hours * 36e5; x += 3e5) {
+    const a = sunAltitude(x, lat, lon);
+    if (down ? prev > alt && a <= alt : prev < alt && a >= alt) return x;
+    prev = a;
+  }
+  return null;
+}
+
+const Icon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+const I = {
+  aurora: 'M3 18c3-7 6-10 9-10s6 3 9 10M7 18c1.6-3.5 3.3-5.5 5-5.5s3.4 2 5 5.5',
+  gauge: 'M4 17a8 8 0 0 1 16 0M12 17l4-5',
+  cloud: 'M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18Z',
+  dark: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z',
+  temp: 'M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z',
+  wind: 'M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8',
+  rain: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z',
+  eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+  dew: 'M12 3v4M5.6 5.6l2.8 2.8M3 12h4M18.4 5.6l-2.8 2.8M21 12h-4M7 18h10M9 21h6',
+};
+
+function Tile({ icon, label, wide, extra, children }: { icon: string; label: string; wide?: boolean; extra?: string; children: React.ReactNode }) {
+  return (
+    <div className={s.tile + (wide ? ` ${s.wide}` : '') + (extra ? ` ${extra}` : '')}>
+      <span className={s.label}><Icon d={icon} />{label}</span>
+      {children}
+    </div>
+  );
+}
+
+export function ViewingConditions({ kp }: { kp: number | null }) {
+  const i18n = useI18n();
+  const { t, num, tn } = i18n;
+  const { locations, load, viewPlace, setViewPlace, shownPlace } = useLocations();
+  const [picking, setPicking] = useState(false);
+  useEffect(() => { load(); }, [load]);
+  const home = locations.find(l => l.isHome) ?? null;
+  const { data: cond, loading: condLoading } = useConditions(shownPlace?.lat, shownPlace?.lon);
+  const [wx, setWx] = useState<ViewingWeather | null | undefined>(undefined);
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    setNow(Date.now()); // eslint-disable-line react-hooks/set-state-in-effect -- the clock starts in the browser
+    const id = setInterval(() => setNow(Date.now()), 5 * 6e4);
+    return () => clearInterval(id);
+  }, []);
+  useEffect(() => {
+    if (!shownPlace) return;
+    let live = true;
+    setWx(undefined); // eslint-disable-line react-hooks/set-state-in-effect -- a new place: drop the old one's weather
+    fetch(`/api/weather?lat=${shownPlace.lat.toFixed(3)}&lon=${shownPlace.lon.toFixed(3)}`)
+      .then(r => (r.ok ? r.json() : null)).then((w: ViewingWeather | null) => { if (live) setWx(w); }).catch(() => { if (live) setWx(null); });
+    return () => { live = false; };
+  }, [shownPlace?.lat, shownPlace?.lon]); // eslint-disable-line react-hooks/exhaustive-deps -- the place's coordinates
+
+  const tz = wx?.timeZone ?? cond?.cloud?.timeZone ?? undefined;
+  const clock = (x: number) => new Date(x).toLocaleTimeString(INTL_TAG[i18n.locale], { hour: '2-digit', minute: '2-digit', ...(tz ? { timeZone: tz } : {}) });
+
+  // Sun: darkness window and the altitude curve over the next 24 hours.
+  const sun = useMemo(() => {
+    if (!shownPlace || now === null) return null;
+    const { lat, lon } = shownPlace;
+    const alt = sunAltitude(now, lat, lon);
+    const dark = alt <= DARK_ALT;
+    const darkStart = dark ? null : crossing(lat, lon, now, DARK_ALT, true);
+    const darkEnd = crossing(lat, lon, darkStart ?? now, DARK_ALT, false);
+    const sunset = crossing(lat, lon, now, SUNRISE_ALT, true);
+    const sunrise = crossing(lat, lon, now, SUNRISE_ALT, false);
+    const curve = Array.from({ length: 49 }, (_, i) => sunAltitude(now + i * 18e5, lat, lon));
+    return { alt, dark, darkStart, darkEnd, sunset, sunrise, curve };
+  }, [shownPlace, now]);
+
+  const m = shownPlace && now !== null ? moon(now, shownPlace.lat, shownPlace.lon) : null;
+
+  const pill = { fontSize: 14, padding: '11px 18px', whiteSpace: 'nowrap' as const };
+  const header = (
+    <div className={s.head}>
+      <div className={s.headText}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 id="viewing-conditions" className="display" style={{ fontSize: 'var(--h-section)', lineHeight: 1, margin: 0 }}>{headLead(t('vc.h2a'))}<span className="hl">{t('vc.h2b')}</span></h2>
+          <InfoButton title={headText(t('vc.h2a'), t('vc.h2b'))} content={skyInfo(t)} />
+        </div>
+        {shownPlace && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <span style={{ fontWeight: 700, fontSize: 18 }}>{shownPlace.name}</span>
+            <span className={s.tag} style={{ borderColor: shownPlace.isHome ? C.green : C.line2, color: shownPlace.isHome ? C.green : C.muted }}>
+              {shownPlace.isHome ? t('sky.tag.home') : t('sky.tag.notSaved')}
+            </span>
+          </div>
+        )}
+      </div>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        {viewPlace && home && <button type="button" className="btn pill pill-ghost" style={pill} onClick={() => setViewPlace(null)}>{t('sky.backHome')}</button>}
+        <button type="button" className="btn pill pill-primary" style={pill} onClick={() => setPicking(true)}>{shownPlace ? t('sky.change') : t('sky.set')}</button>
+      </div>
+    </div>
+  );
+
+  if (!shownPlace) return (
+    <section className={s.root} aria-labelledby="viewing-conditions">
+      {header}
+      {picking && <PlacePicker onClose={() => setPicking(false)} />}
+      <span style={{ fontSize: 16, color: 'var(--soft)' }}>{t('sky.empty')}</span>
+    </section>
+  );
+
+  // Verdict: current Kp against what this place needs, then darkness, cloud, the oval model and the Moon.
+  const need = cond?.kpNeeded ?? null;
+  const darkNow = cond?.sun.dark ?? null;
+  const cloudPct = cond?.cloud?.aurora ?? null;
+  const look = shownPlace.lat < 0 ? 'south' : 'north';
+  const aur = cond?.aurora?.nearby ?? null;
+  const sat = cond?.satellite?.pct ?? null;
+  let verdict = '', vcol: string = C.muted;
+  if (kp !== null && need !== null) {
+    const v = { kp: num(kp, 1), need };
+    if (kp >= need) {
+      const marginal = kp < need + 1 || kp < 2;
+      const lead = t(kp < need + 1 ? 'sky.v.marginal' : kp < 2 ? 'sky.v.low' : 'sky.v.enough', v);
+      const mode = marginal ? 'and' : 'but';
+      if (darkNow === false) { verdict = t(`sky.v.${mode}.notDark`, { lead }); vcol = C.amber; }
+      else if (cloudPct !== null && cloudPct >= 60) { verdict = t(`sky.v.${mode}.cloud`, { lead, cloud: cloudPct }); vcol = C.amber; }
+      else if (aur !== null && aur < 10) { verdict = t('sky.v.ovationLow', { lead, pct: aur }); vcol = C.amber; }
+      else if (m && m.up && m.illumination >= 0.6) { verdict = t(`sky.v.${mode}.moon.${look}`, { lead, pct: Math.round(m.illumination * 100) }); vcol = C.amber; }
+      else if (marginal) { verdict = t(`sky.v.faint.${look}`, { lead }); vcol = C.amber; }
+      else { verdict = t(`sky.v.good.${look}`, { lead }); vcol = C.green; }
+    } else verdict = t('sky.v.below', v);
+  }
+
+  // Cloud
+  const cloud = cond?.cloud ?? null;
+  const cloudWord = cloud === null ? '' : t(cloud.aurora < 20 ? 'vc.cloud.clear' : cloud.aurora < 50 ? 'vc.cloud.partly' : cloud.aurora < 80 ? 'vc.cloud.mostly' : 'vc.cloud.overcast');
+  const best = cloud?.next12h.length ? cloud.next12h.reduce((a, b) => (b.pct < a.pct ? b : a)) : null;
+
+  // Darkness curve (x: next 24 h; y: altitude −60…+60°).
+  const W = 200, H = 64, yOf = (a: number) => H / 2 - (Math.max(-60, Math.min(60, a)) / 60) * (H / 2 - 4);
+  const curvePath = sun ? sun.curve.map((a, i) => `${i ? 'L' : 'M'}${((i / 48) * W).toFixed(1)} ${yOf(a).toFixed(1)}`).join('') : '';
+
+  // Moon: days to the next new and full moon from the phase (0 new, 0.5 full).
+  const toNew = m ? Math.round(((1 - m.phase) % 1) * SYNODIC) : null;
+  const toFull = m ? Math.round((((0.5 - m.phase) % 1 + 1) % 1) * SYNODIC) : null;
+
+  // Weather
+  const f = (c: number) => Math.round(c * 9 / 5 + 32);
+  const mph = (k: number) => Math.round(k * 0.621371);
+  const visKm = wx?.visibility != null ? wx.visibility / 1000 : null;
+  const dewSpread = wx ? wx.temp - wx.dewPoint : null;
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
+  const loading = wx === undefined;
+  const dash = <span className={s.big}>—</span>;
+
+  return (
+    <section className={s.root} aria-labelledby="viewing-conditions">
+      {header}
+      {picking && <PlacePicker onClose={() => setPicking(false)} />}
+      {verdict && <p className={s.verdict} style={{ borderColor: vcol }}><span style={{ color: vcol }}>●</span> {verdict}</p>}
+      <div className={s.grid}>
+        <Tile icon={I.aurora} label={t('info.sky.m.aurora')}>
+          {aur !== null ? <><span className={s.big}>{aur}<small>%</small></span><span className={s.word}>{t('vc.aurora.word')}</span></> : dash}
+          <p className={s.note} style={{ color: aur !== null && aur >= 10 ? C.green : undefined }}>{aur === null ? (condLoading ? t('sky.checking') : t('common.noData')) : t(`sky.auroraNote.${look}`)}</p>
+        </Tile>
+
+        <Tile icon={I.gauge} label={t('info.sky.m.needs')}>
+          {need !== null ? <><span className={s.big}>Kp {need}</span><span className={s.word}>{t('vc.kp.now', { kp: kp === null ? '—' : num(kp, 1) })}</span></> : dash}
+          <p className={s.note}>{cond ? t('sky.magLat', { lat: num(cond.magLat, 1) }) : t('sky.approx')}</p>
+        </Tile>
+
+        <Tile icon={I.cloud} label={t('vc.cloud')}>
+          {cloud ? <><span className={s.big}>{cloud.aurora}<small>%</small></span><span className={s.word}>{cloudWord}</span></> : dash}
+          {cloud && (
+            <div className={s.layers} aria-label={t('sky.cloud.layers', { ...cloud.layers })}>
+              {(['low', 'mid', 'high'] as const).map(k => (
+                <span key={k} className={s.layer}><span>{t(`vc.cloud.${k}`)}</span><i><b style={{ width: `${cloud.layers[k]}%` }} /></i><em>{cloud.layers[k]}%</em></span>
+              ))}
+            </div>
+          )}
+          <p className={s.note}>{best && cloud && best.pct + 10 < cloud.aurora ? t('vc.cloud.best', { time: clock(best.t), pct: best.pct }) : cloud ? t('vc.cloud.steady') : t('common.noData')}
+            {sat !== null && <><br /><span className={s.sub}>{t(sat < 20 ? 'sky.sat.clear' : sat < 60 ? 'sky.sat.some' : 'sky.sat.cloudy', { pct: sat })}</span></>}</p>
+        </Tile>
+
+        <Tile icon={I.dark} label={t('vc.dark')}>
+          {sun ? <span className={s.big}>{sun.dark ? t('vc.dark.now') : sun.darkStart ? clock(sun.darkStart) : t('vc.dark.none')}</span> : dash}
+          {sun && (
+            <svg viewBox={`0 0 ${W} ${H}`} className={s.curve} aria-hidden="true">
+              <rect x="0" y={yOf(DARK_ALT)} width={W} height={H - yOf(DARK_ALT)} fill="rgba(2,6,18,.55)" />
+              <line x1="0" x2={W} y1={yOf(0)} y2={yOf(0)} stroke="#3A403C" />
+              <line x1="0" x2={W} y1={yOf(DARK_ALT)} y2={yOf(DARK_ALT)} stroke="#2A302C" strokeDasharray="3 3" />
+              <path d={curvePath} fill="none" stroke="#C9D0CB" strokeWidth="1.6" />
+              <circle cx="0" cy={yOf(sun.alt)} r="4" fill={sun.dark ? '#6CFF2B' : '#E6B800'} />
+            </svg>
+          )}
+          <p className={s.note}>
+            {!sun ? '' : sun.dark ? (sun.darkEnd ? t('vc.dark.until', { time: clock(sun.darkEnd) }) : t('vc.dark.allDay'))
+              : sun.darkStart ? (sun.darkEnd ? t('vc.dark.window', { from: clock(sun.darkStart), to: clock(sun.darkEnd) }) : t('vc.dark.from', { time: clock(sun.darkStart) }))
+              : t('vc.dark.noneNote')}
+            {sun && (sun.sunset || sun.sunrise) ? <><br /><span className={s.sub}>{sun.sunset ? t('vc.sunset', { time: clock(sun.sunset) }) : ''}{sun.sunset && sun.sunrise ? ' · ' : ''}{sun.sunrise ? t('vc.sunrise', { time: clock(sun.sunrise) }) : ''}</span></> : null}
+          </p>
+        </Tile>
+
+        <Tile icon={I.dark} label={m ? t(`moon.${m.name}`) : t('moon.label')} wide>
+          {m ? (
+            <div className={s.moon}>
+              <dl className={s.rows}>
+                <div><dt>{t('vc.moon.illumination')}</dt><dd>{Math.round(m.illumination * 100)}%</dd></div>
+                <div><dt>{m.up ? t('vc.moon.set') : t('vc.moon.rise')}</dt><dd>{m.next ? clock(m.next.t) : t('vc.moon.notToday')}</dd></div>
+                <div><dt>{t('vc.moon.new')}</dt><dd>{toNew === 0 ? t('vc.moon.today') : tn('vc.days', toNew ?? 0)}</dd></div>
+                <div><dt>{t('vc.moon.full')}</dt><dd>{toFull === 0 ? t('vc.moon.today') : tn('vc.days', toFull ?? 0)}</dd></div>
+              </dl>
+              <MoonDisc m={m} south={shownPlace.lat < 0} size={96} />
+            </div>
+          ) : dash}
+          {m && <p className={s.note}>{!m.up ? t('moon.effect.none') : m.illumination < 0.25 ? t('moon.effect.faint') : m.illumination < 0.6 ? t('moon.effect.hides') : t('moon.effect.bright')}</p>}
+        </Tile>
+
+        <Tile icon={I.temp} label={t('vc.temp')}>
+          {wx ? <><span className={s.big}>{num(Math.round(wx.temp))}°<small>C</small></span><span className={s.word}>{num(f(wx.temp))}°F · {t('vc.feels', { c: num(Math.round(wx.feelsLike)), f: num(f(wx.feelsLike)) })}</span></> : dash}
+          <p className={s.note}>{wx ? t(wx.feelsLike <= -25 ? 'vc.temp.severe' : wx.feelsLike <= -10 ? 'vc.temp.cold' : wx.feelsLike <= 0 ? 'vc.temp.cool' : 'vc.temp.mild') : loading ? t('sky.checking') : t('common.noData')}</p>
+        </Tile>
+
+        <Tile icon={I.wind} label={t('vc.wind')}>
+          {wx ? (
+            <>
+              <span className={s.big}>{num(Math.round(wx.wind))}<small>km/h</small>
+                <svg viewBox="0 0 24 24" width="22" height="22" className={s.arrow} style={{ transform: `rotate(${wx.windDir + 180}deg)` }} aria-label={t('vc.wind.from', { dir: t(`sky.dir.${dirs[Math.round(wx.windDir / 45) % 8]}`) })}><path d="M12 4v16M6 10l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
+              <span className={s.word}>{num(mph(wx.wind))} mph · {t('vc.gusts', { kmh: num(Math.round(wx.gusts)), mph: num(mph(wx.gusts)) })}</span>
+            </>
+          ) : dash}
+          <p className={s.note}>{wx ? t(wx.gusts >= 50 ? 'vc.wind.strong' : wx.wind >= 20 ? 'vc.wind.breezy' : 'vc.wind.calm') : ''}</p>
+        </Tile>
+
+        <Tile icon={I.rain} label={t('vc.precip')}>
+          {wx ? <><span className={s.big}>{wx.precipProbMax ?? 0}<small>%</small></span><span className={s.word}>{t('vc.precip.chance')}</span></> : dash}
+          <p className={s.note}>{wx ? (wx.precipNext12h >= 0.2 ? t(wx.snow ? 'vc.precip.snow' : 'vc.precip.rain', { mm: num(wx.precipNext12h, 1) }) : t('vc.precip.dry')) : ''}</p>
+        </Tile>
+
+        <Tile icon={I.eye} label={t('vc.visibility')}>
+          {visKm !== null ? <><span className={s.big}>{num(visKm >= 10 ? Math.round(visKm) : visKm, visKm >= 10 ? 0 : 1)}<small>km</small></span><span className={s.word}>{num(Math.round(visKm * 0.621371))} mi</span></> : dash}
+          <p className={s.note}>{visKm === null ? (loading ? '' : t('common.noData')) : t(visKm >= 20 ? 'vc.vis.excellent' : visKm >= 10 ? 'vc.vis.good' : visKm >= 4 ? 'vc.vis.haze' : visKm >= 1 ? 'vc.vis.mist' : 'vc.vis.fog')}</p>
+        </Tile>
+
+        <Tile icon={I.dew} label={t('vc.dew')} wide>
+          {dewSpread !== null && wx ? <><span className={s.big}>{t(dewSpread < 2 ? 'vc.dew.high' : dewSpread < 4 ? 'vc.dew.some' : 'vc.dew.low')}</span><span className={s.word}>{t('vc.dew.detail', { rh: wx.humidity, dp: num(Math.round(wx.dewPoint)) })}</span></> : dash}
+          <p className={s.note}>{dewSpread !== null ? t(dewSpread < 2 ? 'vc.dew.highNote' : dewSpread < 4 ? 'vc.dew.someNote' : 'vc.dew.lowNote') : ''}</p>
+        </Tile>
+      </div>
+      <p className={s.source}>{t('vc.source')}</p>
+    </section>
+  );
+}
