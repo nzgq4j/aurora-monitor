@@ -1207,9 +1207,19 @@ html.launching body { overflow: hidden; }
 .learn-body ul, .learn-body ol { padding-left: 22px; }
 .learn-body li { margin-bottom: 8px; }
 .learn-body strong { color: #fff; }
-.learn-body a { color: var(--green); text-decoration: underline; text-decoration-color: rgba(108, 255, 43, .35); text-underline-offset: 3px; }
-.learn-body a:hover { text-decoration-color: var(--green); }
-.learn-body a.learn-term { color: #fff; text-decoration-style: dotted; text-decoration-color: var(--green); }
+.learn-body a { color: var(--green); font-weight: 600; text-decoration: none; border-radius: 4px; transition: background .15s; }
+.learn-body a:hover, .learn-body a:focus-visible { background: rgba(108, 255, 43, .12); }
+/* Glossary terms: white on a faint green wash, so they read as terms rather than links away. */
+.learn-body a.learn-term { color: #fff; background: rgba(108, 255, 43, .1); padding: 0 3px; box-shadow: inset 0 -1px 0 rgba(108, 255, 43, .5); }
+.learn-body a.learn-term:hover, .learn-body a.learn-term:focus-visible { background: rgba(108, 255, 43, .22); }
+/* Link preview cards (components/learn/LinkPreviews). */
+.learn-pop { position: fixed; z-index: 2000; width: min(320px, calc(100vw - 24px)); transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; border-radius: 16px; background: #0b0f0c; border: 1px solid rgba(108, 255, 43, .45); box-shadow: 0 18px 48px rgba(0, 0, 0, .65); animation: learn-pop .14s ease-out; }
+@keyframes learn-pop { from { opacity: 0; transform: translateX(-50%) translateY(4px); } to { opacity: 1; transform: translateX(-50%); } }
+.learn-pop-kind { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
+.learn-pop-title { font: 800 17px/1.25 var(--f-display); color: #fff; }
+.learn-pop-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--soft); }
+.learn-pop-cta { align-self: flex-start; margin-top: 4px; padding: 7px 12px; border-radius: 999px; background: var(--green); color: #000; font-weight: 700; font-size: 13px; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .learn-pop { animation: none; } }
 .learn-body blockquote { margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--line-3); color: var(--soft); }
 .learn-box { margin: 28px 0; padding: 20px 22px; border-radius: 18px; background: #070b08; border: 1px solid rgba(108, 255, 43, .45); box-shadow: inset 0 0 0 1px rgba(108, 255, 43, .06); }
 .learn-box-title { margin: 0 0 10px !important; font: 800 18px var(--f-display); color: var(--green); }

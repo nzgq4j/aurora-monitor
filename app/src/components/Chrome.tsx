@@ -113,8 +113,10 @@ export function TabBar() {
   const { screen, go } = useStore();
   const { t } = useI18n();
   const ref = useStickToBottom();
+  // Learn pages sit under You on phones, like Help.
+  const learn = /\/learn(\/|$)/.test(usePathname() ?? '');
   // You holds the account, plans, sign-in, badges, alerts, settings and help.
-  const you = screen === 'account' || screen === 'plans' || screen === 'checkout' || screen === 'signin' || screen === 'badges' || screen === 'alerts' || screen === 'support' || screen === 'social';
+  const you = learn || screen === 'account' || screen === 'plans' || screen === 'checkout' || screen === 'signin' || screen === 'badges' || screen === 'alerts' || screen === 'support' || screen === 'social';
   const tab = (id: string, label: string, on: boolean, onClick: () => void) => (
     <button key={id} type="button" className={`btn tabbar-item tab-${id}` + (on ? ' on' : '')} aria-current={on ? 'page' : undefined} onClick={onClick}>
       <Icon id={id} /><span>{label}</span>
@@ -122,7 +124,7 @@ export function TabBar() {
   );
   return (
     <nav ref={ref} className="tabbar" aria-label={t('nav.main')}>
-      {tab('now', t('nav.now'), screen === 'home', () => go('home'))}
+      {tab('now', t('nav.now'), screen === 'home' && !learn, () => go('home'))}
       {tab('map', t('nav.map'), screen === 'map', () => go('map'))}
       {tab('gallery', t('nav.gallery'), screen === 'gallery', () => go('gallery'))}
       {tab('sun', t('nav.sun'), screen === 'sun', () => go('sun'))}
