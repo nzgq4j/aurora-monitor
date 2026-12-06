@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getI18n, routeLocale } from '../../../../i18n/server';
-import { PARTS, byNumber, learnArticle, learnArticles, segments } from '../../../../lib/learn';
+import { PARTS, byNumber, glossary, learnArticle, learnArticles, segments } from '../../../../lib/learn';
+import { LinkPreviews, type Preview } from '../../../../components/learn/LinkPreviews';
 import { Figure } from '../../../../components/learn/Figure';
 import { SITE } from '../../../../lib/site';
 import { JsonLd, LearnCard, ROMAN, crumbs, publisher } from '../../../../components/LearnParts';
@@ -34,6 +35,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: { card: 'summary_large_image', title: a.seoTitle, description: a.description, images: [image.url] },
   };
+}
+
+/** What the app views linked from articles show, for their preview cards. */
+const APP_VIEWS: Record<string, Omit<Preview, 'cta'>> = {
+  '/map': { kind: 'Polar Lights app', title: 'Aurora Map', text: 'The live aurora probability oval on a map or 3D globe, with clouds, night shading, city lights and a 12-hour outlook for any place.' },
+  '/': { kind: 'Polar Lights app', title: 'Now', text: 'Current Kp and conditions for your place, and whether tonight is worth watching.' },
+  '/sun': { kind: 'Polar Lights app', title: 'Sun', text: 'The latest images of the Sun from NASA SDO and the SOHO coronagraph.' },
+  '/dashboard': { kind: 'Polar Lights app', title: 'Dashboard', text: 'Your alerts, saved places and live readings.' },
+  '/gallery': { kind: 'Polar Lights app', title: 'Gallery', text: 'Aurora photographs from other Polar Lights viewers.' },
+};
+
+/** Preview cards for every cross-link in an article: other articles, glossary terms and app views. */
+function previewsFor(html: string): Record<string, Preview> {
+  const out: Record<string, Preview> = {};
+  const terms = glossary()?.entries ?? [];
+  const clip = (t: string) => (t.length > 210 ? `${t.slice(0, 200).replace(/\s+\S*$/, '')}…` : t);
+  for (const [, href] of html.matchAll(/href="(\/[^"]*)"/g)) {
+    if (out[href]) continue;
+    const g = href.match(/^\/learn\/glossary#([a-z0-9-]+)$/);
+    if (g) {
+      const e = terms.find(x => x.id === g[1]);
+      if (e) out[href] = { kind: 'Glossary', title: e.term, text: clip(e.text.replace(/\s*See also:.*$/, '')), cta: 'Open in the glossary' };
+      continue;
+    }
+    const m = href.match(/^\/learn\/([a-z0-9-]+)$/);
+    const a = m ? learnArticle(m[1]) : null;
+    if (a) { out[href] = { kind: `Article ${a.number} · ${a.minutes} min read`, title: a.title, text: a.description, cta: 'Read the article' }; continue; }
+    if (APP_VIEWS[href]) out[href] = { ...APP_VIEWS[href], cta: `Open ${APP_VIEWS[href].title}` };
+  }
+  return out;
 }
 
 const dateFmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -93,6 +124,7 @@ export default async function Page({ params }: Props) {
             <ol>{a.headings.map(h => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
           </nav>
         )}
+        <LinkPreviews previews={previewsFor(a.html)} />
         <div className="learn-body">
           {segments(a.html).map((s, i) => 'viz' in s
             ? <Figure key={i} id={s.viz} alt={s.alt} caption={s.caption} />
