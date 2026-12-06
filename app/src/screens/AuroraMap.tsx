@@ -497,14 +497,35 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
       )}
     </>
   );
+  // Website header: the app's layer list (icon, name, switch) in a menu under a "Map layers" button.
+  const [layersOpen, setLayersOpen] = useState(false);
+  const layersMenu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!layersOpen) return;
+    const away = (e: Event) => { if (!layersMenu.current?.contains(e.target as Node)) setLayersOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setLayersOpen(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [layersOpen]);
   const layerRow = (
-    <div className="map-toggles" role="group" aria-label={t('map.layers')}>
-      {ORDER.filter(id => id !== 'globe').map(id => (
-        // The label hides on narrower screens (icon only), so the name is also the button's accessible name and tooltip.
-        <button key={id} type="button" className="btn map-toggle" aria-pressed={pressed(id)} onClick={() => press(id)} aria-label={t(LABEL[id])} title={t(LABEL[id])}>
-          {icon(id, 15)}<span className="map-toggle-label">{t(LABEL[id])}</span>
-        </button>
-      ))}
+    <div className="map-layers" ref={layersMenu}>
+      <button type="button" className="btn map-layers-btn" aria-haspopup="true" aria-expanded={layersOpen} onClick={() => setLayersOpen(o => !o)}>
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5L12 3ZM2.5 12.5 12 17.5l9.5-5M2.5 16.5 12 21.5l9.5-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
+        <span>{t('map.layers')}</span>
+        <span className="map-layers-count mono">{onNames.length}</span>
+        <svg className="map-layers-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      {layersOpen && (
+        <div className="map-layers-menu you-group-rows" role="group" aria-label={t('map.layers')}>
+          {ORDER.filter(id => id !== 'globe').map(id => (
+            <button key={id} type="button" className="btn you-row map-layer-row" role="switch" aria-checked={!!pressed(id)} onClick={() => press(id)}>
+              {icon(id, 20)}<span className="you-row-label">{t(LABEL[id])}</span>
+              <span className={'switch' + (pressed(id) ? ' on' : '')} aria-hidden="true"><span className="switch-knob" /></span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 
@@ -570,7 +591,7 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
   return (
     <main data-screen-label="Aurora map" style={{ display: 'flex', flexDirection: 'column' }}>
       {/* On phones this row is hidden (the title stays for screen readers) and the layers menu on the map takes over. */}
-      {/* Two slim rows: the title, 2D/3D and the time slider, then the layers. */}
+      {/* One slim row: the title, 2D/3D, the layers menu and the time slider. */}
       <div className="wrap map-head">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 'none' }}>
           <h1 className="display" style={{ fontSize: 28, lineHeight: 1 }}>{headLead(t('map.h1a'))}<span className="hl">{t('map.h1b')}</span></h1>
@@ -582,9 +603,9 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
               </button>
             ))}
           </div>
+          {layerRow}
         </div>
         {frames.length > 0 && <div className="map-head-time">{timeSlider}</div>}
-        {layerRow}
       </div>
       <div style={{ position: 'relative' }}>
         {/* Phones have no header, so the map (and globe) carries the logo. */}

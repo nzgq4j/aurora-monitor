@@ -247,7 +247,7 @@ button.pill-ghost { border: 1px solid var(--line-2); }
 @media (prefers-reduced-motion: reduce) { .map-pulse { animation: none; } }
 
 /* ---- Aurora map ---- */
-.aurora-map { height: clamp(420px, calc(100svh - 72px - 100px), 1000px); width: 100%; background: #000; }
+.aurora-map { height: clamp(420px, calc(100svh - 72px - 56px), 1000px); width: 100%; background: #000; }
 .aurora-map.leaflet-container { background: #000; font-family: var(--f-body); }
 .aurora-map .leaflet-control-zoom a { background: #111; color: #fff; border-color: var(--line-2); }
 .aurora-map .leaflet-control-zoom a:hover { background: #1d211e; }
@@ -268,15 +268,6 @@ button.pill-ghost { border: 1px solid var(--line-2); }
 .map-saved b { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #000; border: 2px solid var(--green); box-sizing: border-box; cursor: pointer; }
 .map-saved span { position: absolute; left: 10px; top: -9px; white-space: nowrap; color: var(--soft); font: 600 12px var(--f-body); text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; cursor: pointer; }
 /* Layer toggles above the map: a row of their own under the title, on one line; icons only when narrow. */
-.map-toggles { display: flex; flex-wrap: nowrap; gap: 6px; flex: 1 1 100%; min-width: 0; }
-/* 860 px: the longest labels (Spanish) need about 800 px of row at the header's compact size. */
-@media (max-width: 860px) {
-  .map-toggle-label { display: none; }
-  .map-toggle { padding: 9px 11px; }
-}
-.map-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: #111; color: var(--soft); font-size: 13px; font-weight: 700; white-space: nowrap; }
-.map-toggle[aria-pressed="true"] { border-color: var(--green); background: rgba(108, 255, 43, .1); color: #fff; }
-.map-toggle[aria-pressed="true"] svg { color: var(--green); }
 .map-best { position: relative; }
 .map-best b { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #7fd4ff; box-shadow: 0 0 6px rgba(127, 212, 255, .8); cursor: pointer; }
 .map-best span { position: absolute; left: 9px; top: -9px; white-space: nowrap; color: #bfe8ff; font: 700 12px var(--f-body); text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; cursor: pointer; }
@@ -327,7 +318,16 @@ button.pill-ghost { border: 1px solid var(--line-2); }
 .map-head .map-time-play svg { width: 15px; height: 15px; }
 .map-head .map-time input[type="range"] { height: 24px; }
 .map-head .map-time-label { flex-direction: row; align-items: baseline; gap: 8px; min-width: 0; }
-.map-head .map-toggle { padding: 6px 11px; font-size: 12.5px; }
+.map-layers { position: relative; }
+.map-layers-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: #111; color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.map-layers-btn > svg:first-child { color: var(--green); }
+.map-layers-btn[aria-expanded="true"] { border-color: var(--green); }
+.map-layers-count { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: rgba(108, 255, 43, .15); color: var(--green); font-size: 11px; text-align: center; }
+.map-layers-caret { color: var(--soft); transition: transform .15s; }
+.map-layers-btn[aria-expanded="true"] .map-layers-caret { transform: rotate(180deg); }
+/* The app's layer list (icon, name, switch), as a menu under the button. */
+.map-layers-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 1200; width: 280px; box-shadow: 0 16px 40px rgba(0, 0, 0, .6); }
+.map-layers-menu .you-row { min-height: 46px; font-size: 15px; }
 .map-layer-row > svg { color: var(--soft); }
 .map-layer-row[aria-checked="true"] > svg, .map-layer-row[aria-pressed="true"] > svg { color: var(--green); }
 @media (prefers-reduced-motion: reduce) { .map-sheet { transition: none; } }
