@@ -6,7 +6,7 @@ import { useStore } from '../store';
 import { useAuth } from '../lib/auth';
 import { useI18n } from '../i18n/I18n';
 import { headLead } from '../i18n/core';
-import { CancelSection, RestorePurchase } from '../components/Payment';
+import { RestorePurchase } from '../components/Payment';
 
 /** Annual saving on the paid plan versus paying monthly, e.g. 17%. */
 
@@ -147,7 +147,6 @@ export function Plans({ embedded = false }: { embedded?: boolean }) {
           </div>
         )}
         <p className="plans-foot">{foot}</p>
-        {embedded && <CancelSection />}
         {embedded && <RestorePurchase />}
       </div>
     </Wrapper>
