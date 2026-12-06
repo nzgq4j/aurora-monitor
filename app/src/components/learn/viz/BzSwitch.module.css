@@ -1,0 +1,39 @@
+.root { padding: 14px 14px 14px; font-family: var(--f-body); color: var(--soft); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; background: #0b0d0c; }
+.seg button { border: 0; background: transparent; color: var(--soft); font: 600 14px var(--f-body); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--green); color: #000; }
+.seg button:focus-visible, .strength input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.strength { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 4px; }
+.strength label { font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.strength label b { color: #fff; }
+.strength input { width: 100%; margin: 0; accent-color: var(--green); }
+
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.panel { margin: 0; border: 1px solid var(--line-2); border-radius: 14px; padding: 8px; background: #030403; }
+.panel svg { display: block; width: 100%; height: auto; }
+.panel figcaption { margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--muted); text-align: center; }
+
+.grid { fill: none; stroke: #fff; stroke-opacity: .1; stroke-dasharray: 3 5; }
+.ring { transition: r .6s ease, cy .6s ease, stroke-width .6s ease; }
+.lab { font: 600 14px var(--f-body); fill: var(--soft); }
+.tiny { font: 500 11px var(--f-mono); fill: var(--muted); }
+
+.imf { stroke: #9fd3ff; stroke-width: 2.5; }
+.imfNear { stroke: #9fd3ff; stroke-width: 3; }
+.mp { fill: none; stroke: var(--line-3); stroke-width: 2; stroke-dasharray: 6 6; }
+.earthField { fill: none; stroke: var(--soft); stroke-width: 2; stroke-opacity: .7; }
+.earthArrow { stroke: var(--soft); stroke-width: 3; }
+.linked { fill: none; stroke: var(--green); stroke-width: 2.5; }
+.x { fill: #fff195; fill-opacity: .25; stroke: #fff195; stroke-width: 2; }
+.callout { font: 700 14px var(--f-body); fill: #fff195; }
+.calloutDim { font: 600 14px var(--f-body); fill: var(--soft); }
+
+.note { margin: 12px 2px 0; font-size: 15px; line-height: 1.5; min-height: 4.5em; }
+.fine { margin: 6px 2px 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .panels { grid-template-columns: 1fr; }
+  .lab, .callout, .calloutDim { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .ring { transition: none; } }

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+<radialGradient id="bg" cx="62%" cy="55%" r="75%"><stop offset="0" stop-color="#0a110c"/><stop offset="1" stop-color="#000"/></radialGradient>
+<filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="blur20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="blur40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9AA39D"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6CFF2B"/></marker>
+<radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff7c8"/><stop offset=".6" stop-color="#fff195"/><stop offset="1" stop-color="#e8c860"/></radialGradient>
+<radialGradient id="cloud" cx="45%" cy="50%" r="55%"><stop offset="0" stop-color="#6CFF2B" stop-opacity=".22"/><stop offset="1" stop-color="#6CFF2B" stop-opacity="0"/></radialGradient>
+<radialGradient id="earth" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#3d6f9a"/><stop offset="1" stop-color="#13283c"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="60" cy="520" r="200" fill="#fff195" opacity=".25" filter="url(#blur40)"/>
+<circle cx="40" cy="520" r="150" fill="url(#sun)"/>
+<path d="M180 450 C 330 380, 520 300, 740 300" fill="none" stroke="#6CFF2B" stroke-opacity=".45" stroke-width="3"/>
+<path d="M180 590 C 330 660, 520 720, 740 700" fill="none" stroke="#6CFF2B" stroke-opacity=".45" stroke-width="3"/>
+<path d="M800 270 L1010 222 Q 1290 500 1010 778 L800 730 Q 1030 500 800 270z" fill="#fff195" opacity=".10"/>
+<path d="M934 297 q 12 -10 25 0 t 25 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M949 312 q 13 -10 25 0 t 25 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1026 337 q 12 -10 24 0 t 24 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1013 345 q 11 -10 21 0 t 21 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M991 360 q 10 -10 20 0 t 20 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1062 385 q 12 -10 25 0 t 25 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1018 400 q 11 -10 23 0 t 23 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1068 414 q 14 -10 29 0 t 29 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1019 433 q 15 -10 30 0 t 30 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1059 446 q 10 -10 19 0 t 19 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1025 460 q 19 -10 38 0 t 38 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1068 480 q 11 -10 23 0 t 23 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1071 497 q 18 -10 36 0 t 36 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1065 512 q 13 -10 25 0 t 25 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1057 525 q 10 -10 19 0 t 19 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1090 538 q 8 -10 16 0 t 16 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1071 551 q 11 -10 21 0 t 21 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1051 572 q 12 -10 24 0 t 24 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1020 594 q 13 -10 25 0 t 25 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1054 600 q 10 -10 21 0 t 21 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1053 618 q 10 -10 20 0 t 20 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M1054 637 q 8 -10 16 0 t 16 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M996 647 q 17 -10 34 0 t 34 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M979 669 q 12 -10 23 0 t 23 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M986 680 q 8 -10 16 0 t 16 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<path d="M995 702 q 12 -10 24 0 t 24 0" fill="none" stroke="#fff195" stroke-opacity=".55" stroke-width="2.5"/>
+<ellipse cx="800" cy="500" rx="210" ry="230" fill="url(#cloud)"/>
+<ellipse cx="800" cy="500" rx="200" ry="225" fill="none" stroke="#6CFF2B" stroke-opacity="0.9" stroke-width="4"/>
+<ellipse cx="800" cy="500" rx="160" ry="185" fill="none" stroke="#6CFF2B" stroke-opacity="0.7" stroke-width="3"/>
+<ellipse cx="800" cy="500" rx="118" ry="140" fill="none" stroke="#6CFF2B" stroke-opacity="0.55" stroke-width="3"/>
+<ellipse cx="800" cy="500" rx="76" ry="95" fill="none" stroke="#6CFF2B" stroke-opacity="0.45" stroke-width="3"/>
+<ellipse cx="800" cy="500" rx="36" ry="50" fill="none" stroke="#6CFF2B" stroke-opacity="0.4" stroke-width="3"/>
+<circle cx="800" cy="500" r="10" fill="#6CFF2B"/>
+<path d="M950 350 A 200 225 0 0 1 996 460" fill="none" stroke="#6CFF2B" stroke-width="4" marker-end="url(#ahg)"/>
+<path d="M1000 210 Q 1290 500 1000 790" fill="none" stroke="#ff9595" stroke-width="12" opacity=".35" filter="url(#blur8)"/>
+<path d="M1000 210 Q 1290 500 1000 790" fill="none" stroke="#ff9595" stroke-width="5"/>
+<path d="M1530 350 Q 1380 380 1380 500 Q 1380 620 1530 650" fill="none" stroke="#6f8aa3" stroke-width="3" stroke-dasharray="8 8"/>
+<circle cx="1470" cy="500" r="42" fill="url(#earth)" stroke="#6f8aa3" stroke-width="2"/>
+<text x="1470" y="590" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">Earth</text>
+<text x="40" y="760" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">Sun</text>
+<line x1="700" y1="120" x2="1380" y2="120" stroke="#9AA39D" stroke-width="3" marker-end="url(#ah)"/>
+<text x="700" y="96" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">travel to Earth: ~1–4 days</text>
+<line x1="800" y1="732" x2="800" y2="790" stroke="#2A302C" stroke-width="2"/>
+<line x1="1110" y1="560" x2="1110" y2="790" stroke="#2A302C" stroke-width="2"/>
+<line x1="1150" y1="420" x2="1360" y2="300" stroke="#2A302C" stroke-width="2"/>
+<rect x="620" y="770" width="360" height="64" rx="20" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/><text x="644" y="812" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#6CFF2B">3</text><text x="684" y="812" font-family="Archivo" font-weight="800" font-size="28" fill="#C9D0CB">Magnetic cloud</text>
+<rect x="1010" y="770" width="240" height="64" rx="20" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/><text x="1034" y="812" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#6CFF2B">2</text><text x="1074" y="812" font-family="Archivo" font-weight="800" font-size="28" fill="#C9D0CB">Sheath</text>
+<rect x="1250" y="236" width="300" height="64" rx="20" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/><text x="1274" y="278" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#6CFF2B">1</text><text x="1314" y="278" font-family="Archivo" font-weight="800" font-size="28" fill="#C9D0CB">Shock front</text>
+<text x="1560" y="872" text-anchor="end" font-family="Barlow" font-size="22" fill="#9AA39D">Simplified illustration · not to scale</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2124" role="img" aria-labelledby="t d">
+<title id="t">Which forecast to use</title><desc id="d">Flowchart: planning a trip weeks to days out uses the 27-day outlook and solar cycle; planning an evening uses the 3-day Kp forecast, CME watches and the cloud forecast; deciding to step outside uses live solar wind, the short-range aurora map and the sky itself.</desc>
+<rect width="1200" height="2124" fill="#030504"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6CFF2B"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9AA39D"/></marker></defs>
+<path d="M110,286 V1416" stroke="#6CFF2B" stroke-width="4" fill="none"/>
+<text x="60" y="92" font-family="Archivo" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="start">Which forecast should you check?</text>
+<text x="60" y="140" font-family="Barlow" font-size="30" font-weight="400" fill="#9AA39D" text-anchor="start">Start with the decision you are making.</text>
+<rect x="60" y="190" width="1080" height="96" rx="48" fill="#0B0F0C" stroke="#6CFF2B" stroke-width="3"/>
+<text x="600" y="251" font-family="Archivo" font-size="38" font-weight="800" fill="#FFFFFF" text-anchor="middle">What are you deciding?</text>
+<rect x="170" y="346" width="970" height="394" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<path d="M110,416 H164" stroke="#6CFF2B" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<rect x="204" y="376" width="337.5" height="46" rx="23" fill="none" stroke="#6CFF2B" stroke-width="2"/>
+<text x="372.75" y="408" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#6CFF2B" text-anchor="middle">WEEKS TO DAYS OUT</text>
+<text x="204" y="474" font-family="Archivo" font-size="42" font-weight="800" fill="#FFFFFF" text-anchor="start">Planning a trip</text>
+<rect x="204" y="506" width="902" height="96" rx="16" fill="#111712" stroke="#2A302C" stroke-width="2"/>
+<circle cx="236" cy="540" r="9" fill="#6CFF2B"/>
+<text x="260" y="551" font-family="Barlow" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start">27-day outlook</text>
+<text x="260" y="586" font-family="Barlow" font-size="27" font-weight="400" fill="#9AA39D" text-anchor="start">Points to promising windows, not nights</text>
+<rect x="204" y="618" width="902" height="96" rx="16" fill="#111712" stroke="#2A302C" stroke-width="2"/>
+<circle cx="236" cy="652" r="9" fill="#6CFF2B"/>
+<text x="260" y="663" font-family="Barlow" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start">Solar cycle phase</text>
+<text x="260" y="698" font-family="Barlow" font-size="27" font-weight="400" fill="#9AA39D" text-anchor="start">How active the year is likely to be</text>
+<rect x="170" y="790" width="970" height="506" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<path d="M110,860 H164" stroke="#6CFF2B" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<rect x="204" y="820" width="512.5" height="46" rx="23" fill="none" stroke="#6CFF2B" stroke-width="2"/>
+<text x="460.25" y="852" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#6CFF2B" text-anchor="middle">1-3 DAYS, THEN THE SAME DAY</text>
+<text x="204" y="918" font-family="Archivo" font-size="42" font-weight="800" fill="#FFFFFF" text-anchor="start">Planning an evening</text>
+<rect x="204" y="950" width="902" height="96" rx="16" fill="#111712" stroke="#2A302C" stroke-width="2"/>
+<circle cx="236" cy="984" r="9" fill="#6CFF2B"/>
+<text x="260" y="995" font-family="Barlow" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start">3-day Kp forecast</text>
+<text x="260" y="1030" font-family="Barlow" font-size="27" font-weight="400" fill="#9AA39D" text-anchor="start">Three-hour blocks in UT: convert to local</text>
+<rect x="204" y="1062" width="902" height="96" rx="16" fill="#111712" stroke="#2A302C" stroke-width="2"/>
+<circle cx="236" cy="1096" r="9" fill="#6CFF2B"/>
+<text x="260" y="1107" font-family="Barlow" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start">CME watches</text>
+<text x="260" y="1142" font-family="Barlow" font-size="27" font-weight="400" fill="#9AA39D" text-anchor="start">G-scale storm watches; timing can shift hours</text>
+<rect x="204" y="1174" width="902" height="96" rx="16" fill="#111712" stroke="#2A302C" stroke-width="2"/>
+<circle cx="236" cy="1208" r="9" fill="#6CFF2B"/>
+<text x="260" y="1219" font-family="Barlow" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start">Cloud forecast</text>
+<text x="260" y="1254" font-family="Barlow" font-size="27" font-weight="400" fill="#9AA39D" text-anchor="start">Clear skies matter as much as activity</text>
+<rect x="170" y="1346" width="970" height="506" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<path d="M110,1416 H164" stroke="#6CFF2B" stroke-width="4" fill="none" marker-end="url(#ah)"/>
+<rect x="204" y="1376" width="92.5" height="46" rx="23" fill="none" stroke="#6CFF2B" stroke-width="2"/>
+<text x="250.25" y="1408" font-family="JetBrains Mono" font-size="26" font-weight="600" fill="#6CFF2B" text-anchor="middle">NOW</text>
+<text x="204" y="1474" font-family="Archivo" font-size="42" font-weight="800" fill="#FFFFFF" text-anchor="start">Deciding to step outside</text>
+<rect x="204" y="1506" width="902" height="96" rx="16" fill="#111712" stroke="#2A302C" stroke-width="2"/>
+<circle cx="236" cy="1540" r="9" fill="#6CFF2B"/>
+<text x="260" y="1551" font-family="Barlow" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start">Live solar wind</text>
+<text x="260" y="1586" font-family="Barlow" font-size="27" font-weight="400" fill="#9AA39D" text-anchor="start">Bz south and speed up, held for 30+ min</text>
+<rect x="204" y="1618" width="902" height="96" rx="16" fill="#111712" stroke="#2A302C" stroke-width="2"/>
+<circle cx="236" cy="1652" r="9" fill="#6CFF2B"/>
+<text x="260" y="1663" font-family="Barlow" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start">Short-range aurora map</text>
+<text x="260" y="1698" font-family="Barlow" font-size="27" font-weight="400" fill="#9AA39D" text-anchor="start">OVATION, about 30-90 minutes ahead</text>
+<rect x="204" y="1730" width="902" height="96" rx="16" fill="#111712" stroke="#2A302C" stroke-width="2"/>
+<circle cx="236" cy="1764" r="9" fill="#6CFF2B"/>
+<text x="260" y="1775" font-family="Barlow" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="start">The sky itself</text>
+<text x="260" y="1810" font-family="Barlow" font-size="27" font-weight="400" fill="#9AA39D" text-anchor="start">Look toward the pole; check with a camera</text>
+<rect x="60" y="1902" width="1080" height="132" rx="22" fill="#0B0F0C" stroke="#6CFF2B" stroke-width="2"/>
+<text x="100" y="1958" font-family="Archivo" font-size="34" font-weight="800" fill="#FFFFFF" text-anchor="start">Closer to the moment, more certainty.</text>
+<text x="100" y="2002" font-family="Barlow" font-size="30" font-weight="400" fill="#C9D0CB" text-anchor="start">Plan on forecasts; decide on live data.</text>
+<text x="60" y="2090" font-family="Barlow" font-size="26" font-weight="400" fill="#9AA39D" text-anchor="start">Simplified illustration</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1774" role="img" aria-labelledby="t d">
+<title id="t">Reading thresholds</title><desc id="d">Reference card of rule-of-thumb solar wind ranges. Bz: quiet positive or near 0 nT, promising -5 to -10 nT, strong below -10 nT and below -20 nT in major storms. Bt: quiet 3 to 8 nT, promising 10 to 15 nT, strong above 20 nT. Speed: quiet 300 to 450 km/s, promising 500 to 700 km/s, strong above 700 km/s. Density: quiet 1 to 10 per cubic centimeter, promising 10 to 20, strong above 20, especially with a sudden jump. Sustained conditions over 30 minutes or more matter most.</desc>
+<rect width="1200" height="1774" fill="#030504"/>
+<text x="60" y="88" font-family="Archivo" font-size="50" font-weight="800" fill="#FFFFFF" text-anchor="start">Reading the solar wind</text>
+<text x="60" y="136" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="start">Rule-of-thumb ranges for mid- and high-latitude viewers</text>
+<text x="80" y="214" font-family="JetBrains Mono" font-size="27" font-weight="600" fill="#9AA39D" text-anchor="start">● QUIET</text>
+<text x="440" y="214" font-family="JetBrains Mono" font-size="27" font-weight="600" fill="#a1ff85" text-anchor="start">▲ PROMISING</text>
+<text x="800" y="214" font-family="JetBrains Mono" font-size="27" font-weight="600" fill="#ff9595" text-anchor="start">■ STRONG*</text>
+<rect x="40" y="250" width="1120" height="296" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<text x="80" y="314" font-family="Archivo" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="start">Bz</text>
+<text x="1124" y="312" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="end">North-south field direction</text>
+<rect x="64" y="346" width="340" height="128" rx="16" fill="#111712" stroke="#9AA39D" stroke-opacity=".55" stroke-width="2"/>
+<rect x="64" y="346" width="8" height="128" rx="4" fill="#9AA39D"/>
+<text x="90" y="398" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">Positive or</text>
+<text x="90" y="442" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">near 0 nT</text>
+<rect x="424" y="346" width="340" height="128" rx="16" fill="#111712" stroke="#a1ff85" stroke-opacity=".55" stroke-width="2"/>
+<rect x="424" y="346" width="8" height="128" rx="4" fill="#a1ff85"/>
+<text x="450" y="421" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">−5 to −10 nT</text>
+<rect x="784" y="346" width="340" height="128" rx="16" fill="#111712" stroke="#ff9595" stroke-opacity=".55" stroke-width="2"/>
+<rect x="784" y="346" width="8" height="128" rx="4" fill="#ff9595"/>
+<text x="810" y="421" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">Below −10 nT</text>
+<text x="1124" y="514" font-family="Barlow" font-size="27" font-weight="500" fill="#ff9595" text-anchor="end">■ Strong: below −20 nT in major storms</text>
+<rect x="40" y="572" width="1120" height="250" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<text x="80" y="636" font-family="Archivo" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="start">Bt</text>
+<text x="1124" y="634" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="end">Total field strength</text>
+<rect x="64" y="668" width="340" height="128" rx="16" fill="#111712" stroke="#9AA39D" stroke-opacity=".55" stroke-width="2"/>
+<rect x="64" y="668" width="8" height="128" rx="4" fill="#9AA39D"/>
+<text x="90" y="743" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">3 to 8 nT</text>
+<rect x="424" y="668" width="340" height="128" rx="16" fill="#111712" stroke="#a1ff85" stroke-opacity=".55" stroke-width="2"/>
+<rect x="424" y="668" width="8" height="128" rx="4" fill="#a1ff85"/>
+<text x="450" y="743" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">10 to 15 nT</text>
+<rect x="784" y="668" width="340" height="128" rx="16" fill="#111712" stroke="#ff9595" stroke-opacity=".55" stroke-width="2"/>
+<rect x="784" y="668" width="8" height="128" rx="4" fill="#ff9595"/>
+<text x="810" y="743" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">Above 20 nT</text>
+<rect x="40" y="848" width="1120" height="250" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<text x="80" y="912" font-family="Archivo" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="start">Speed</text>
+<text x="1124" y="910" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="end">How fast the wind moves</text>
+<rect x="64" y="944" width="340" height="128" rx="16" fill="#111712" stroke="#9AA39D" stroke-opacity=".55" stroke-width="2"/>
+<rect x="64" y="944" width="8" height="128" rx="4" fill="#9AA39D"/>
+<text x="90" y="996" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">300 to</text>
+<text x="90" y="1040" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">450 km/s</text>
+<rect x="424" y="944" width="340" height="128" rx="16" fill="#111712" stroke="#a1ff85" stroke-opacity=".55" stroke-width="2"/>
+<rect x="424" y="944" width="8" height="128" rx="4" fill="#a1ff85"/>
+<text x="450" y="996" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">500 to</text>
+<text x="450" y="1040" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">700 km/s</text>
+<rect x="784" y="944" width="340" height="128" rx="16" fill="#111712" stroke="#ff9595" stroke-opacity=".55" stroke-width="2"/>
+<rect x="784" y="944" width="8" height="128" rx="4" fill="#ff9595"/>
+<text x="810" y="996" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">Above</text>
+<text x="810" y="1040" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">700 km/s</text>
+<rect x="40" y="1124" width="1120" height="296" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<text x="80" y="1188" font-family="Archivo" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="start">Density</text>
+<text x="1124" y="1186" font-family="Barlow" font-size="28" font-weight="400" fill="#9AA39D" text-anchor="end">Particles per cubic centimeter</text>
+<rect x="64" y="1220" width="340" height="128" rx="16" fill="#111712" stroke="#9AA39D" stroke-opacity=".55" stroke-width="2"/>
+<rect x="64" y="1220" width="8" height="128" rx="4" fill="#9AA39D"/>
+<text x="90" y="1272" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">1 to 10</text>
+<text x="90" y="1316" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">per cm³</text>
+<rect x="424" y="1220" width="340" height="128" rx="16" fill="#111712" stroke="#a1ff85" stroke-opacity=".55" stroke-width="2"/>
+<rect x="424" y="1220" width="8" height="128" rx="4" fill="#a1ff85"/>
+<text x="450" y="1272" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">10 to 20</text>
+<text x="450" y="1316" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">per cm³</text>
+<rect x="784" y="1220" width="340" height="128" rx="16" fill="#111712" stroke="#ff9595" stroke-opacity=".55" stroke-width="2"/>
+<rect x="784" y="1220" width="8" height="128" rx="4" fill="#ff9595"/>
+<text x="810" y="1272" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">Above 20</text>
+<text x="810" y="1316" font-family="JetBrains Mono" font-size="32" font-weight="600" fill="#FFFFFF" text-anchor="start">per cm³</text>
+<text x="1124" y="1388" font-family="Barlow" font-size="27" font-weight="500" fill="#ff9595" text-anchor="end">■ Strong: especially with a sudden jump</text>
+<rect x="40" y="1446" width="1120" height="236" rx="22" fill="#0B0F0C" stroke="#6CFF2B" stroke-width="3"/>
+<text x="80" y="1508" font-family="Archivo" font-size="36" font-weight="800" fill="#6CFF2B" text-anchor="start">Sustained conditions matter most</text>
+<text x="80" y="1558" font-family="Barlow" font-size="29" font-weight="400" fill="#C9D0CB" text-anchor="start">A reading held for 30 minutes or more counts for</text>
+<text x="80" y="1598" font-family="Barlow" font-size="29" font-weight="400" fill="#C9D0CB" text-anchor="start">more than a brief spike. *Strong only if sustained.</text>
+<text x="80" y="1638" font-family="Barlow" font-size="29" font-weight="400" fill="#C9D0CB" text-anchor="start">Add 30-60 min for the wind to travel from L1 to Earth.</text>
+<text x="60" y="1738" font-family="Barlow" font-size="24" font-weight="400" fill="#9AA39D" text-anchor="start">Rough guidance only; ranges vary between sources and events. Source: NOAA SWPC guidance.</text>
+</svg>

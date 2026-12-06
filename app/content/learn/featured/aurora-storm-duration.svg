@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050806"/><stop offset="1" stop-color="#000"/></linearGradient>
+<radialGradient id="halo" cx="0.62" cy="0.55" r="0.6"><stop offset="0" stop-color="#6CFF2B" stop-opacity="0.07"/><stop offset="1" stop-color="#6CFF2B" stop-opacity="0"/></radialGradient>
+<linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6CFF2B" stop-opacity="0.28"/><stop offset="1" stop-color="#6CFF2B" stop-opacity="0.02"/></linearGradient>
+<linearGradient id="cmef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9595" stop-opacity="0.22"/><stop offset="0.5" stop-color="#fff195" stop-opacity="0.08"/><stop offset="1" stop-color="#a1ff85" stop-opacity="0.02"/></linearGradient>
+<filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect width="1600" height="900" fill="url(#halo)"/>
+<line x1="200" y1="790.0" x2="1500" y2="790.0" stroke="#2A302C" stroke-width="2"/>
+<line x1="200" y1="734.4" x2="1500" y2="734.4" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<line x1="200" y1="678.9" x2="1500" y2="678.9" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<line x1="200" y1="623.3" x2="1500" y2="623.3" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<line x1="200" y1="567.8" x2="1500" y2="567.8" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<line x1="200" y1="512.2" x2="1500" y2="512.2" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<line x1="200" y1="456.7" x2="1500" y2="456.7" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<line x1="200" y1="401.1" x2="1500" y2="401.1" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<line x1="200" y1="345.6" x2="1500" y2="345.6" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<line x1="200" y1="290.0" x2="1500" y2="290.0" stroke="#2A302C" stroke-width="1.5" stroke-dasharray="4 8"/>
+<text x="178" y="799.0" text-anchor="end" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">0</text>
+<text x="178" y="632.3" text-anchor="end" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">3</text>
+<text x="178" y="521.2" text-anchor="end" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">5</text>
+<text x="178" y="410.1" text-anchor="end" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">7</text>
+<text x="178" y="299.0" text-anchor="end" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">9</text>
+<text x="178" y="256.0" text-anchor="end" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#C9D0CB">Kp</text>
+<line x1="200.0" y1="790" x2="200.0" y2="802" stroke="#2A302C" stroke-width="2"/>
+<text x="200.0" y="838" text-anchor="middle" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">0 h</text>
+<line x1="633.3" y1="790" x2="633.3" y2="802" stroke="#2A302C" stroke-width="2"/>
+<text x="633.3" y="838" text-anchor="middle" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">24 h</text>
+<line x1="1066.7" y1="790" x2="1066.7" y2="802" stroke="#2A302C" stroke-width="2"/>
+<text x="1066.7" y="838" text-anchor="middle" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">48 h</text>
+<line x1="1500.0" y1="790" x2="1500.0" y2="802" stroke="#2A302C" stroke-width="2"/>
+<text x="1500.0" y="838" text-anchor="middle" font-family="JetBrains Mono" font-size="26" fill="#9AA39D">72 h</text>
+<path d="M200.0,734.4 H254.2 V734.4 H308.3 V734.4 H362.5 V678.9 H416.7 V678.9 H470.8 V401.1 H525.0 V345.6 H579.2 V345.6 H633.3 V401.1 H687.5 V456.7 H741.7 V456.7 H795.8 V512.2 H850.0 V512.2 H904.2 V567.8 H958.3 V567.8 H1012.5 V623.3 H1066.7 V567.8 H1120.8 V623.3 H1175.0 V623.3 H1229.2 V623.3 H1283.3 V678.9 H1337.5 V678.9 H1391.7 V678.9 H1445.8 V678.9 H1500.0 V790 H200 Z" fill="url(#cmef)"/>
+<path d="M200.0,678.9 H254.2 V678.9 H308.3 V623.3 H362.5 V623.3 H416.7 V567.8 H470.8 V567.8 H525.0 V512.2 H579.2 V567.8 H633.3 V567.8 H687.5 V567.8 H741.7 V512.2 H795.8 V567.8 H850.0 V623.3 H904.2 V567.8 H958.3 V567.8 H1012.5 V623.3 H1066.7 V623.3 H1120.8 V623.3 H1175.0 V623.3 H1229.2 V678.9 H1283.3 V623.3 H1337.5 V678.9 H1391.7 V678.9 H1445.8 V678.9 H1500.0 V790 H200 Z" fill="url(#chf)"/>
+<path d="M200.0,678.9 H254.2 V678.9 H308.3 V623.3 H362.5 V623.3 H416.7 V567.8 H470.8 V567.8 H525.0 V512.2 H579.2 V567.8 H633.3 V567.8 H687.5 V567.8 H741.7 V512.2 H795.8 V567.8 H850.0 V623.3 H904.2 V567.8 H958.3 V567.8 H1012.5 V623.3 H1066.7 V623.3 H1120.8 V623.3 H1175.0 V623.3 H1229.2 V678.9 H1283.3 V623.3 H1337.5 V678.9 H1391.7 V678.9 H1445.8 V678.9 H1500.0" fill="none" stroke="#6CFF2B" stroke-width="10" opacity="0.5" filter="url(#glow)"/>
+<path d="M200.0,678.9 H254.2 V678.9 H308.3 V623.3 H362.5 V623.3 H416.7 V567.8 H470.8 V567.8 H525.0 V512.2 H579.2 V567.8 H633.3 V567.8 H687.5 V567.8 H741.7 V512.2 H795.8 V567.8 H850.0 V623.3 H904.2 V567.8 H958.3 V567.8 H1012.5 V623.3 H1066.7 V623.3 H1120.8 V623.3 H1175.0 V623.3 H1229.2 V678.9 H1283.3 V623.3 H1337.5 V678.9 H1391.7 V678.9 H1445.8 V678.9 H1500.0" fill="none" stroke="#6CFF2B" stroke-width="5" stroke-linejoin="round"/>
+<path d="M200.0,734.4 H254.2 V734.4 H308.3 V734.4 H362.5 V678.9 H416.7 V678.9 H470.8 V401.1 H525.0 V345.6 H579.2 V345.6 H633.3 V401.1 H687.5 V456.7 H741.7 V456.7 H795.8 V512.2 H850.0 V512.2 H904.2 V567.8 H958.3 V567.8 H1012.5 V623.3 H1066.7 V567.8 H1120.8 V623.3 H1175.0 V623.3 H1229.2 V623.3 H1283.3 V678.9 H1337.5 V678.9 H1391.7 V678.9 H1445.8 V678.9 H1500.0" fill="none" stroke="#ff9595" stroke-width="10" opacity="0.45" filter="url(#glow)"/>
+<path d="M200.0,734.4 H254.2 V734.4 H308.3 V734.4 H362.5 V678.9 H416.7 V678.9 H470.8 V401.1 H525.0 V345.6 H579.2 V345.6 H633.3 V401.1 H687.5 V456.7 H741.7 V456.7 H795.8 V512.2 H850.0 V512.2 H904.2 V567.8 H958.3 V567.8 H1012.5 V623.3 H1066.7 V567.8 H1120.8 V623.3 H1175.0 V623.3 H1229.2 V623.3 H1283.3 V678.9 H1337.5 V678.9 H1391.7 V678.9 H1445.8 V678.9 H1500.0" fill="none" stroke="#ff9595" stroke-width="5" stroke-linejoin="round"/>
+<line x1="470.8" y1="335.6" x2="470.8" y2="295.6" stroke="#9AA39D" stroke-width="2"/>
+<text x="460.8" y="283.6" text-anchor="end" font-family="Barlow" font-size="27" fill="#C9D0CB">Sudden onset</text>
+<line x1="606.2" y1="335.6" x2="606.2" y2="295.6" stroke="#9AA39D" stroke-width="2"/>
+<text x="606.2" y="283.6" text-anchor="middle" font-family="Barlow" font-size="27" fill="#C9D0CB">Main phase</text>
+<line x1="1012.5" y1="502.2" x2="1012.5" y2="462.2" stroke="#9AA39D" stroke-width="2"/>
+<text x="1012.5" y="450.2" text-anchor="middle" font-family="Barlow" font-size="27" fill="#C9D0CB">Recovery</text>
+<rect x="1020" y="56" width="500" height="150" rx="22" fill="#0B0F0C" stroke="#2A302C" stroke-width="2"/>
+<line x1="1056" y1="106" x2="1116" y2="106" stroke="#ff9595" stroke-width="6" stroke-linecap="round"/>
+<text x="1136" y="115" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">CME storm</text>
+<line x1="1056" y1="158" x2="1116" y2="158" stroke="#6CFF2B" stroke-width="6" stroke-linecap="round"/>
+<text x="1136" y="167" font-family="Archivo" font-weight="800" font-size="30" fill="#C9D0CB">Coronal-hole event</text>
+<text x="1560" y="872" text-anchor="end" font-family="Barlow" font-size="24" fill="#9AA39D">Simplified illustration</text>
+<text x="200" y="872" font-family="Barlow" font-size="24" fill="#9AA39D">Kp in 3-hour blocks over 72 hours</text>
+</svg>

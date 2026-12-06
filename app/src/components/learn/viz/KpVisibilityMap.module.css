@@ -1,0 +1,32 @@
+.root { padding: 14px; font-family: var(--f-body); color: var(--soft); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.k { font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-right: 6px; }
+.kps { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.kps button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-2); background: #0b0d0c; color: var(--soft); font: 700 15px var(--f-mono); cursor: pointer; }
+.kps button:hover { border-color: var(--green); }
+.kps button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #000; }
+.kps button:focus-visible, .region select:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.region { display: flex; align-items: center; }
+.region select { background: #0b0d0c; color: #fff; border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px; font: 600 14px var(--f-body); }
+
+.mapWrap { margin-top: 12px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); }
+.map { display: block; width: 100%; height: auto; }
+.sea { fill: #050b10; }
+.land { fill: #16231b; stroke: #2f4236; stroke-width: .8; }
+.grid { stroke: #fff; stroke-opacity: .07; stroke-width: 1; stroke-dasharray: 3 5; }
+.eq { stroke: #fff; stroke-opacity: .16; stroke-width: 1; }
+.band { fill: #a1ff85; fill-opacity: .22; }
+.edge { fill: none; stroke: #a1ff85; stroke-width: 2.2; }
+.view { fill: none; stroke: #fff195; stroke-width: 2.2; stroke-dasharray: 7 5; }
+.dot { fill: #fff; stroke: #000; stroke-width: .6; }
+.lbl { font-family: var(--f-body); font-weight: 600; fill: #fff; paint-order: stroke; stroke: #000; stroke-linejoin: round; }
+
+.legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.4; }
+.legend li { display: flex; align-items: flex-start; gap: 8px; }
+.swBand, .swView { flex: none; width: 26px; height: 12px; margin-top: 4px; border-radius: 3px; }
+.swBand { background: rgba(161, 255, 133, .3); border-bottom: 2.5px solid #a1ff85; }
+.swView { border-top: 2.5px dashed #fff195; height: 0; margin-top: 10px; }
+
+.note { margin: 10px 2px 0; font-size: 15px; line-height: 1.5; }
+.note b { color: #fff; }
+.fine { margin: 6px 2px 0; font-size: 13px; line-height: 1.45; color: var(--muted); }

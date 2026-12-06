@@ -1,0 +1,4 @@
+.root { padding: 12px 12px 14px; }
+.svg { display: block; width: 100%; height: auto; }
+.axis { font: 600 15px var(--f-mono); fill: var(--muted); }
+.note { margin: 8px 4px 0; font-size: 14px; line-height: 1.45; color: var(--soft); }

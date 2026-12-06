@@ -26,6 +26,7 @@ export const fi: Messages = {
   'nav.alerts': "Hälytykset",
   'nav.sun': "Aurinko",
   'nav.help': "Ohje",
+  'nav.learn': "Opi",
   'support.title': "Ohjeet ja tuki",
   'support.h1a': "Ohjeet ja",
   'support.h1b': "tuki",

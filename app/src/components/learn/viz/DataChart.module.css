@@ -1,0 +1,59 @@
+/* Shared styles for the Learn data charts (v2-1, v2-3, v3-3, v6-3, v7-1, v7-2, v9-3, v10-1, v10-3, v12-1). */
+.root { padding: 14px 14px 12px; font-family: var(--f-body); color: var(--soft); container-type: inline-size; }
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Server charts render a desktop (wide) and a phone (narrow) layout; the column width picks one. */
+.narrow { display: none; }
+@container (max-width: 540px) {
+  .wide { display: none; }
+  .narrow { display: block; }
+}
+
+/* SVG text: family and weight here, size per layout (attribute), so text stays readable on phones. */
+.tick { font-family: var(--f-mono); font-weight: 500; fill: var(--muted); }
+.tickHi { font-family: var(--f-mono); font-weight: 600; fill: var(--soft); }
+.lab { font-family: var(--f-body); font-weight: 600; fill: var(--soft); }
+.labHi { font-family: var(--f-body); font-weight: 700; fill: #fff; }
+.val { font-family: var(--f-mono); font-weight: 600; fill: #fff; }
+.halo { paint-order: stroke; stroke: #000; stroke-width: 4px; stroke-linejoin: round; }
+.grid { stroke: #fff; stroke-opacity: .08; stroke-width: 1; }
+.axis { stroke: var(--line-3); stroke-width: 1.5; }
+.zero { stroke: var(--soft); stroke-opacity: .55; stroke-width: 1; stroke-dasharray: 4 4; }
+
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
+.k { font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-2); border-radius: 22px; padding: 3px; background: #0b0d0c; }
+.seg button { border: 0; background: transparent; color: var(--soft); font: 600 14px var(--f-body); padding: 7px 13px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--green); color: #000; }
+.btn { border: 1px solid var(--line-2); background: #0b0d0c; color: var(--soft); border-radius: 999px; padding: 7px 14px; font: 600 14px var(--f-body); cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--green); color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn[aria-pressed="true"] { border-color: var(--green); color: #fff; }
+.seg button:focus-visible, .btn:focus-visible, .range:focus-visible, .focusable:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.focusable { outline: none; cursor: pointer; }
+.range { width: 100%; margin: 0; accent-color: var(--green); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 2px 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.sw { display: inline-block; width: 22px; height: 0; border-top: 3px solid currentColor; flex: none; }
+.swDash { display: inline-block; width: 22px; height: 0; border-top: 3px dashed currentColor; flex: none; }
+.swBox { display: inline-block; width: 14px; height: 14px; border-radius: 3px; flex: none; }
+
+.panel { margin-top: 10px; border: 1px solid var(--line-2); border-radius: 14px; padding: 10px 12px; background: #050605; }
+.panel h3, .panel h4 { margin: 0 0 4px; font: 700 16px var(--f-display); color: #fff; letter-spacing: .01em; }
+.panel p { margin: 0; font-size: 15px; line-height: 1.5; }
+.panel p + p { margin-top: 6px; }
+.view { color: var(--soft); }
+.view b { color: var(--green); font-weight: 600; }
+
+.note { margin: 10px 2px 0; font-size: 15px; line-height: 1.5; }
+.fine { margin: 6px 2px 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+.defs { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 14px; line-height: 1.45; }
+.defs dt { font: 600 13px var(--f-mono); white-space: nowrap; }
+.defs dd { margin: 0; color: var(--soft); }
+.panel .read, .read { font: 500 13px/1.5 var(--f-mono); color: var(--muted); margin-bottom: 6px; }
+.when { font: 700 17px var(--f-display); color: #fff; }
+.statusGrid { display: grid; grid-template-columns: 1fr; }
+@container (min-width: 560px) { .statusGrid { grid-template-columns: 1.1fr 1fr; align-items: center; } }

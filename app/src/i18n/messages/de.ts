@@ -26,6 +26,7 @@ export const de: Messages = {
   'nav.alerts': 'Alarme',
   'nav.sun': "Sonne",
   'nav.help': "Hilfe",
+  'nav.learn': "Wissen",
   'support.title': "Hilfe & Support",
   'support.h1a': "Hilfe &",
   'support.h1b': "Support",

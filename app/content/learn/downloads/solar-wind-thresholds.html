@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Wind Reference Card | Polar Lights</title>
+<style>
+  @page { margin: 12mm; }
+  * { box-sizing: border-box; }
+  html, body { background: #ffffff; color: #111111; margin: 0; }
+  body { font-family: "Barlow", "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.35; max-width: 180mm; margin: 0 auto; padding: 0; }
+  h1 { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 22pt; margin: 0 0 2mm; letter-spacing: -0.01em; }
+  .sub { color: #444; margin: 0 0 6mm; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 6mm; }
+  th, td { border: 1px solid #999; padding: 2.6mm 3mm; text-align: left; vertical-align: top; }
+  thead th { background: #eeeeee; font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+  tbody th { width: 24%; }
+  tbody th span { display: block; font-weight: 400; color: #444; font-size: 9.5pt; }
+  td { font-family: "JetBrains Mono", "Consolas", monospace; font-size: 10.5pt; }
+  .mark { font-family: Arial, sans-serif; margin-right: 1.5mm; }
+  .key { border: 2px solid #111; border-radius: 3mm; padding: 4mm 5mm; margin: 0 0 6mm; }
+  .key h2 { font-family: "Archivo", Arial, sans-serif; font-size: 13pt; margin: 0 0 1.5mm; }
+  .key p { margin: 0; }
+  h2.tips { font-family: "Archivo", Arial, sans-serif; font-size: 13pt; margin: 0 0 2mm; }
+  ul { margin: 0 0 6mm; padding-left: 5mm; }
+  li { margin: 0 0 1.5mm; }
+  footer { border-top: 1px solid #999; padding-top: 3mm; color: #444; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+  <h1>Reading the solar wind</h1>
+  <p class="sub">Rule-of-thumb ranges for mid- and high-latitude aurora viewers. Readings come from spacecraft at the L1 point, about 1.5 million km (930,000 miles) sunward of Earth.</p>
+
+  <table>
+    <thead>
+      <tr><th>Reading</th><th><span class="mark">&#9679;</span>Quiet</th><th><span class="mark">&#9650;</span>Promising</th><th><span class="mark">&#9632;</span>Strong (if sustained)</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>Bz<span>North-south direction of the field; negative (south) favors aurora</span></th><td>Positive or near 0&nbsp;nT</td><td>&minus;5 to &minus;10&nbsp;nT</td><td>Below &minus;10&nbsp;nT; below &minus;20&nbsp;nT in major storms</td></tr>
+      <tr><th>Bt<span>Total field strength; the ceiling for Bz</span></th><td>3 to 8&nbsp;nT</td><td>10 to 15&nbsp;nT</td><td>Above 20&nbsp;nT</td></tr>
+      <tr><th>Speed<span>How fast the solar wind is moving</span></th><td>300 to 450&nbsp;km/s</td><td>500 to 700&nbsp;km/s</td><td>Above 700&nbsp;km/s</td></tr>
+      <tr><th>Density<span>Particles per cubic centimeter</span></th><td>1 to 10 per&nbsp;cm&sup3;</td><td>10 to 20 per&nbsp;cm&sup3;</td><td>Above 20 per&nbsp;cm&sup3;, especially with a sudden jump</td></tr>
+    </tbody>
+  </table>
+
+  <div class="key">
+    <h2>Sustained conditions matter most</h2>
+    <p>A reading held for 30 minutes or more counts for more than a brief spike. A moderate negative Bz that holds for an hour is usually a better sign than a deep dip that lasts five minutes. Treat these ranges as starting points, not thresholds: your latitude, darkness and cloud cover still decide what you see.</p>
+  </div>
+
+  <h2 class="tips">Habits that help</h2>
+  <ul>
+    <li><strong>Add the travel time.</strong> The data shows conditions at L1. Expect the sky to respond roughly 30 to 60 minutes later.</li>
+    <li><strong>Check the time axis.</strong> Graphs are in UT. For example, 03:00 UT is 10 p.m. Eastern Standard Time or 4 a.m. Central European Time in winter.</li>
+    <li><strong>Look at a two- or three-hour window.</strong> Trends tell you more than the latest point.</li>
+    <li><strong>Watch for a step in every line.</strong> Speed, density and Bt jumping together usually means a shock, often a CME arriving. Then watch Bz.</li>
+    <li><strong>Expect gaps.</strong> A single wild point is often a data glitch.</li>
+  </ul>
+
+  <footer>Rough guidance only; ranges vary between sources and events. Compiled from NOAA Space Weather Prediction Center guidance. Live readings: polarlights.io/dashboard &middot; Guide: polarlights.io/learn/read-solar-wind-data</footer>
+</body>
+</html>
