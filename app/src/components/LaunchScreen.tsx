@@ -43,7 +43,7 @@ export function LaunchScreen() {
           <path d="M0 60V46l40-7 36 6 44-8 40 7 52-6 38 7 46-7 44 5 60-6V60Z" fill="#000" />
         </svg>
         <div className="launch-brand">
-          <svg viewBox="70 112 372 288" width="132" height="102">
+          <svg className="launch-ring" viewBox="70 112 372 288" width="186" height="144">
             <defs>
               <linearGradient id="lring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#B6FF94" /><stop offset=".5" stopColor="#6CFF2B" /><stop offset="1" stopColor="#2FA84A" /></linearGradient>
               <radialGradient id="ldot"><stop offset="0" stopColor="#fff" /><stop offset=".45" stopColor="#B6FF94" /><stop offset="1" stopColor="#6CFF2B" stopOpacity="0" /></radialGradient>

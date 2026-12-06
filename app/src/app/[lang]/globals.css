@@ -1165,7 +1165,10 @@ html.launching body { overflow: hidden; }
 .launch-stars::after { content: ''; transform: translate(3%, 5%) scale(1.3); opacity: .5; animation: launch-twinkle 3.2s ease-in-out infinite alternate; }
 .launch-aurora { position: absolute; left: 0; top: 0; width: 100%; height: 86%; filter: blur(1.5px); }
 .launch-land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 20%; }
-.launch-brand { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 8vh; }
+/* The ring sits at the centre of the screen at the size of the app's native launch icon
+   (mobile/android/.../drawable/splash_icon.xml), so the native launch screen hands over without a jump. */
+.launch-brand { position: absolute; left: 0; right: 0; top: 50%; margin-top: -72px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.launch-ring { display: block; }
 .launch-halo { animation: launch-pulse 2.4s ease-in-out infinite alternate; transform-origin: 256px 256px; }
 @keyframes launch-pulse { from { opacity: .7; } to { opacity: 1; } }
 .launch-name { font: 900 28px/1 var(--f-display); letter-spacing: .06em; color: #fff; }

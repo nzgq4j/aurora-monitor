@@ -14,8 +14,8 @@ push notifications, Google Play Billing).
 
 ### Launch screen
 
-- **Android 12 and later:** the system launch screen shows the app icon's mark on black.
-- **Android 7 to 11:** the full splash image shows instead: the mark with a soft aurora glow and the POLAR LIGHTS wordmark (`assets/splash.png`, made into the `drawable*/splash.png` set by the command above).
+- **Android 12 and later:** the system launch screen draws the ring in on the night-sky colour of the website's loading screen: the bright centre swells in and the ring traces itself around it (`res/drawable/splash_icon.xml`, animated by `splash_icon_animated.xml` and `res/animator/splash_*.xml`; background `splash_background` in `res/values/splash.xml`). The website's loading screen (`app/src/components/LaunchScreen.tsx`) puts its ring at the same place and size, so the hand-over doesn't jump: the aurora, stars and name then appear around it.
+- **Android 7 to 11:** a full-screen still of the website's loading screen shows instead (`drawable*/splash.png`, and `assets/splash.png` / `splash-dark.png`). They are screenshots of `/en?launch=hold` with reduced motion at each image's size, so regenerate them the same way if the loading screen changes (not with the `@capacitor/assets` command above, which would replace them with a plain icon on black).
 - **How long it stays:** until the website has drawn its first screen. The site calls `SplashScreen.hide()` from `app/src/components/NativeSplash.tsx`, and `www/offline.html` does the same when there's no connection. If neither reports in, the splash hides after 3 seconds and fades out over 0.25 seconds (`launchShowDuration` and `launchFadeOutDuration` in `capacitor.config.ts`).
 
 ## First run (Windows)
