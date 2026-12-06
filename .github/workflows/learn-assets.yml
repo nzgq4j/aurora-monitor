@@ -29,6 +29,13 @@ jobs:
         if: hashFiles('app/content/learn/data/aacgm-grid.json') == ''
         run: pip install aacgmv2 >/dev/null && mkdir -p content/learn/data && python scripts/learn-aacgm.py
         continue-on-error: true
+      - name: Links
+        if: hashFiles('app/scripts/learn-urls.txt') != ''
+        run: |
+          while read -r u; do
+            c=$(curl -s -o /dev/null -L -m 25 -A "Mozilla/5.0 (link check)" -w '%{http_code} %{url_effective}' "$u"); echo "LINK $c <- $u"
+          done < scripts/learn-urls.txt
+        continue-on-error: true
       - name: Data
         if: hashFiles('app/scripts/learn-data.py') != ''
         run: python scripts/learn-data.py
@@ -38,7 +45,7 @@ jobs:
         env: { PW_ROOT: /tmp/tools/node_modules, NODE_PATH: /tmp/tools/node_modules, RAW_DIR: /tmp/raw }
         run: |
           ln -s /tmp/tools/node_modules node_modules 2>/dev/null || true
-          node scripts/learn-captures.mjs v13-4
+          node scripts/learn-captures.mjs none
         continue-on-error: true
       - name: Commit
         run: |
