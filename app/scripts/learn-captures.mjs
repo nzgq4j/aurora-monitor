@@ -533,12 +533,15 @@ const JOBS = {
           const p = at(lat + dy, lon + dx);
           if (!inside(p, clip, 50)) continue;
           const l = lumAt(img, p.x, p.y, DSF, 10);
-          if (!best || l < best.l) best = { ...p, l };
+          // Lakes are near-black (Lake Superior is right beside both places): only dark land counts.
+          if (l < 12 || lumAt(img, p.x, p.y, DSF, 28) < 12) continue;
+          const d = Math.hypot(dx, dy);
+          if (!best || l + 6 * d < best.l + 6 * best.d) best = { ...p, l, d };
         }
         return best;
       };
       const chi = at(41.88, -87.63), msp = at(44.98, -93.27);
-      const nw = darkest(46.0, -89.7), bw = darkest(47.9, -91.4);
+      const nw = darkest(45.9, -89.9), bw = darkest(47.95, -91.9);
       log(`  luminance: Chicago ${lumAt(img, chi.x, chi.y, DSF).toFixed(0)}, Twin Cities ${lumAt(img, msp.x, msp.y, DSF).toFixed(0)}, Northwoods ${nw?.l.toFixed(0)}, Boundary Waters ${bw?.l.toFixed(0)}`);
       const callouts = [
         inside(chi, clip, 30) && { label: 'Chicago: bright city glow', x: chi.x, y: chi.y, at: [120, 90] },
