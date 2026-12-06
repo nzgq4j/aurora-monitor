@@ -16,6 +16,7 @@ import { MoonDisc } from './MoonDisc';
 import { BottomSheet } from './BottomSheet';
 import { SunDayChart, sunDay } from './SunDay';
 import { CloudDayChart, bestWindow, darkHours } from './CloudDay';
+import { MoonDayChart, MoonWeek, moonDay, nextPhases } from './MoonDay';
 import s from './ViewingConditions.module.css';
 
 /**
@@ -73,6 +74,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
   const [picking, setPicking] = useState(false);
   const [sunOpen, setSunOpen] = useState(false);
   const [cloudOpen, setCloudOpen] = useState(false);
+  const [moonOpen, setMoonOpen] = useState(false);
   useEffect(() => { load(); }, [load]);
   const home = locations.find(l => l.isHome) ?? null;
   const { data: cond, loading: condLoading } = useConditions(shownPlace?.lat, shownPlace?.lon);
@@ -230,7 +232,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
           </p>
         </Tile>
 
-        <Tile icon={I.dark} label={m ? t(`moon.${m.name}`) : t('moon.label')} wide>
+        <Tile icon={I.dark} label={m ? t(`moon.${m.name}`) : t('moon.label')} wide onOpen={() => setMoonOpen(true)} openLabel={t('vc.moonSheet.open')}>
           {m ? (
             <div className={s.moon}>
               <dl className={s.rows}>
@@ -278,6 +280,36 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
         </Tile>
       </div>
       <p className={s.source}>{t('vc.source')}</p>
+      {moonOpen && m && now !== null && (() => {
+        const md = moonDay(shownPlace.lat, shownPlace.lon, now, m.illumination, tz);
+        const dateOf = (x: number) => new Date(x).toLocaleDateString(INTL_TAG[i18n.locale], { weekday: 'short', day: 'numeric', month: 'short', ...(tz ? { timeZone: tz } : {}) });
+        const allDay = Math.min(...md.curve) > 0 ? t('moon.up.allDay') : Math.max(...md.curve) < 0 ? t('moon.down.allDay') : '—';
+        return (
+          <BottomSheet title={t('moon.label')} onClose={() => setMoonOpen(false)}>
+            <div className={s.sheet}>
+              <div className={s.moonHead}>
+                <div>
+                  <span className={s.sheetBig}>{t(`moon.${m.name}`)}</span>
+                  <span className={s.sheetSub}>{t('moon.lit', { pct: Math.round(m.illumination * 100) })} · {!m.up ? t('moon.effect.none') : m.illumination < 0.25 ? t('moon.effect.faint') : m.illumination < 0.6 ? t('moon.effect.hides') : t('moon.effect.bright')}</span>
+                </div>
+                <MoonDisc m={m} south={shownPlace.lat < 0} size={88} />
+              </div>
+              <span className={s.legendTitle}>{t('vc.moonSheet.today')}</span>
+              <MoonDayChart d={md} now={now} />
+              <span className={s.legend}><i className={s.lgHorizon} />{t('vc.sun.horizon')}<i className={s.lgDarkBox} />{t('vc.cloudSheet.legendDark')}</span>
+              <dl className={s.rows}>
+                <div><dt>{t('vc.moon.rise')}</dt><dd>{md.rise ? clock(md.rise) : allDay}</dd></div>
+                <div><dt>{t('vc.moon.set')}</dt><dd>{md.set ? clock(md.set) : allDay}</dd></div>
+                <div><dt>{t('vc.moonSheet.moonFree')}</dt><dd>{hm(md.moonFree)}</dd></div>
+                {nextPhases(now, m.phase).map(p => <div key={p.name}><dt>{t(`moon.${p.name}`)}</dt><dd>{dateOf(p.t)}</dd></div>)}
+              </dl>
+              <span className={s.legendTitle}>{t('vc.moonSheet.week')}</span>
+              <MoonWeek lat={shownPlace.lat} lon={shownPlace.lon} from={now} tz={tz} />
+              <p className={s.note}>{t('vc.moonSheet.explain')}</p>
+            </div>
+          </BottomSheet>
+        );
+      })()}
       {cloudOpen && (() => {
         const hours = wx?.cloudHours ?? [];
         const dk = darkHours(hours, shownPlace.lat, shownPlace.lon);
