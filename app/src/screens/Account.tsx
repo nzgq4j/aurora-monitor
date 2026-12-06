@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { PAYMENTS, initials, useAuth } from '../lib/auth';
+import { initials, useAuth } from '../lib/auth';
 import { C, CHANNEL_DEFS, TECH_TRIGGERS, TIERS, TRIGGER_DEFS, f, kpBarColor, kpColor } from '../data';
 import { G_SCALE, kpNeeded, moon } from '../lib/astro';
 import { xrayClass } from '../lib/storm';
@@ -20,8 +20,6 @@ import { ALERT_LEVELS, levelKp, type AlertKind, type AlertLevel, type AlertRules
 import { supabase } from '../lib/supabase';
 import { PHONE_QUERY, usePhone } from '../lib/usePhone';
 import { disablePush } from '../lib/push';
-import { inApp } from '../lib/native';
-import { PLAY_MANAGE_URL } from '../lib/playBilling';
 import { PushRow, ToggleRow } from '../components/AlertControls';
 import { useStore, type Tab } from '../store';
 import { Field } from '../components/Field';
@@ -700,18 +698,12 @@ function Language() {
   );
 }
 
+/** Plan & billing: the current plan. Payment (and cancelling) is at the bottom of the plans page (components/Payment). */
 export function Billing({ bare = false }: { bare?: boolean }) {
-  const { plan, planIndex, go, cancelPlan, openBilling, live } = useStore();
-  const { profile } = useAuth();
-  const { t, money } = useI18n();
-  const [opening, setOpening] = useState(false);
+  const { plan, planIndex, go } = useStore();
+  const { t } = useI18n();
   const planName = t(`tier.${plan.id}`);
   const planLine = usePlanLine();
-  // Google Play subscriptions are managed in Play; in the app, a Stripe subscription is managed on the website.
-  const playBilled = live && profile?.billingSource === 'play' && !!profile.playPurchaseToken;
-  const stripeCustomer = live && PAYMENTS && !!profile?.hasBilling && !playBilled;
-  const [appView, setAppView] = useState(false);
-  useEffect(() => setAppView(inApp()), []);
   return (
     <section aria-labelledby="billing-h" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <h2 id="billing-h" className={bare ? 'sr-only' : 'display'} style={bare ? undefined : h2}>{t('dash.billing')}</h2>
@@ -724,64 +716,8 @@ export function Billing({ bare = false }: { bare?: boolean }) {
             {planIndex === TIERS.length - 1 ? t('dash.changePlan') : t('dash.upgrade')} →
           </button>
         </div>
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 22 }}>
-          <span className="label">{t('billing.payment')}</span>
-          {playBilled ? (
-            <PlayBilling />
-          ) : stripeCustomer && appView ? (
-            <>
-              <span style={{ fontWeight: 700, fontSize: 18 }}>{t('billing.stripe')}</span>
-              <span style={{ fontSize: 14, color: 'var(--soft)' }}>{t('billing.webOnly')}</span>
-            </>
-          ) : stripeCustomer ? (
-            <>
-              <span style={{ fontWeight: 700, fontSize: 18 }}>{t('billing.stripe')}</span>
-              {profile?.subscriptionStatus === 'past_due' && <span role="status" style={{ fontSize: 14, fontWeight: 600, color: C.amber }}>{t('billing.pastDue')}</span>}
-              <span style={{ fontSize: 14, color: 'var(--soft)' }}>{t('billing.manageBody')}</span>
-              <button type="button" className="btn" disabled={opening} onClick={async () => { setOpening(true); await openBilling(); setOpening(false); }}
-                style={{ fontWeight: 700, fontSize: 14, color: 'var(--green)', marginTop: 6, alignSelf: 'flex-start', opacity: opening ? .6 : 1 }}>
-                {opening ? t('common.oneMoment') : `${t('billing.manage')} →`}
-              </button>
-            </>
-          ) : (
-            <>
-              <span style={{ fontWeight: 700, fontSize: 18 }}>{t('billing.noMethod')}</span>
-              <span style={{ fontSize: 14, color: 'var(--soft)' }}>
-                {!planIndex ? t('billing.freeNever')
-                  : live && PAYMENTS ? t('billing.noCardNeeded')
-                  : t('billing.after', { plan: planName, price: t('billing.aYear', { price: money(plan.y) }) })}
-              </span>
-            </>
-          )}
-        </div>
       </div>
-      {planIndex > 0 && !(appView && stripeCustomer) && !playBilled && (
-        <button type="button" className="btn" onClick={cancelPlan} style={{ alignSelf: 'flex-start', fontWeight: 600, fontSize: 14, color: C.red }}>{t('billing.cancel')}</button>
-      )}
     </section>
-  );
-}
-
-/**
- * The payment card for a Google Play membership. Cancelling (stopping renewal) is at the bottom of the
- * plans page (components/PlayCancel); turning renewal back on and changing the payment method can only be
- * done in Google Play, so those open Play's page for this subscription.
- */
-function PlayBilling() {
-  const { profile } = useAuth();
-  const { t, date } = useI18n();
-  const off = !!profile?.cancelAtPeriodEnd;
-  const until = profile?.currentPeriodEnd ? date(profile.currentPeriodEnd, { month: 'long', day: 'numeric', year: 'numeric' }) : null;
-  const openPlay = () => window.open(PLAY_MANAGE_URL, '_blank', 'noopener');
-  const link = { fontWeight: 700, fontSize: 14, color: 'var(--green)', alignSelf: 'flex-start' } as const;
-  return (
-    <>
-      <span style={{ fontWeight: 700, fontSize: 18 }}>{t('billing.play')}</span>
-      {profile?.subscriptionStatus === 'past_due' && <span role="status" style={{ fontSize: 14, fontWeight: 600, color: C.amber }}>{t('billing.playPastDue')}</span>}
-      {off && <span role="status" style={{ fontSize: 14, color: 'var(--soft)' }}>{until ? t('billing.playOff', { date: until }) : t('billing.playOffNoDate')}</span>}
-      {off && <button type="button" className="btn" onClick={openPlay} style={{ ...link, marginTop: 6 }}>{`${t('billing.playResume')} →`}</button>}
-      <button type="button" className="btn" onClick={openPlay} style={{ ...link, fontWeight: 600, color: 'var(--soft)' }}>{`${t('billing.playPayment')} →`}</button>
-    </>
   );
 }
 
