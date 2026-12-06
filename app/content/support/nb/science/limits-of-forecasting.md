@@ -23,7 +23,7 @@ Bz kan svinge mellom nord og sør i løpet av minutter, og substormer slipper l�
 
 ## Lokale forhold
 
-Selv et perfekt romværvarsel kan bli ødelagt av skyer, måneskinn, lysforurensning eller skumring. Polar Lights kombinerer disse med nordlysvarselet i scoren i **I natt**, men skyvarsler har sine egne feil; satellittkontrollen i **Din himmel** hjelper deg å fange dem opp.
+Selv et perfekt romværvarsel kan bli ødelagt av skyer, måneskinn, lysforurensning eller skumring. Polar Lights kombinerer disse med nordlysvarselet i scoren i **I natt**, men skyvarsler har sine egne feil; satellittkontrollen i **Observasjonsforhold** hjelper deg å fange dem opp.
 
 ## Få mest mulig ut av det
 

@@ -27,18 +27,11 @@ La carte **Ce soir** donne le verdict pour votre Domicile. Elle combine quatre �
 
 Les heures affichées sur la carte sont les heures locales du lieu.
 
-## Votre ciel
+## Conditions d’observation
 
-**Votre ciel** présente les quatre valeurs sur lesquelles repose le verdict, pour le moment présent :
+**Conditions d’observation** montre ce qui détermine si vous verrez l’aurore depuis votre lieu : l’aurore au-dessus de vous, le Kp requis pour votre lieu, la nébulosité, l’obscurité et la Lune, ainsi que la température, le vent, les précipitations, la visibilité et la buée sur l’objectif. Touchez une vignette pour afficher ses détails, avec un graphique sur 24 heures. Consultez [Conditions d’observation](/support/start/viewing-conditions).
 
-- **Aurore :** la chance d’aurore au-dessus de vous ou juste un peu plus près du pôle.
-- **Nuages :** la couverture nuageuse prévue pour l’heure qui vient, vérifiée à l’aide d’images satellite.
-- **Nuit :** si le Soleil est assez bas sous l’horizon, et jusqu’à quand.
-- **Requis :** le Kp dont votre lieu a généralement besoin pour qu’on y voie l’aurore.
-
-Touchez le **i** dans le coin d’une carte pour une explication courte et simple de tout ce qu’elle affiche.
-
-![Votre ciel : l’aurore, les nuages, l’obscurité et le Kp requis pour votre lieu](screen:your-sky)
+![Conditions d’observation : l’aurore, le Kp nécessaire, la nébulosité, l’obscurité, la Lune et la météo](screen:viewing-conditions)
 
 ## Les prochains jours
 

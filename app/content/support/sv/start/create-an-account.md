@@ -17,13 +17,13 @@ Kontot är gratis. Chaser är en valfri uppgradering; se [Planer: Gratis och Cha
 2. Ange ditt namn, din e-postadress och ett lösenord på minst 8 tecken, och tryck sedan på **Skapa konto**.
 3. Öppna bekräftelselänken som vi skickar till din e-post för att slutföra.
 
-Du kan också trycka på **Google** för att använda ditt Google-konto i stället för ett lösenord.
+Du kan också trycka på **Fortsätt med Google** för att använda ditt Google-konto i stället för ett lösenord.
 
-![Formuläret Skapa konto, med Google-knappen under](screen:signin)
+![Formuläret Skapa konto, med Fortsätt med Google under](screen:signin)
 
 ## Logga in på en annan enhet
 
-Välj **Logga in** och använd samma e-postadress och lösenord, eller **Google**. Platser som du sparade på den enheten innan du loggade in läggs till i ditt konto, upp till gränsen för din plan.
+Välj **Logga in** och använd samma e-postadress och lösenord, eller **Fortsätt med Google**. Platser som du sparade på den enheten innan du loggade in läggs till i ditt konto, upp till gränsen för din plan.
 
 ## Glömt lösenordet?
 

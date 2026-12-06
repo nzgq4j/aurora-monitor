@@ -16,7 +16,7 @@ Valitse lopuksi **Tallenna kodiksi**. Myös hälytyksesi koskevat tätä paikkaa
 
 ## Vaihda paikkojen välillä
 
-Napauta paikan nimeä **Tänä yönä** -kortin yläosassa. **Tallennetut sijainnit** luettelee paikkasi; napauttamalla paikkaa näet sen tämän yön ennusteen. Alempana oleva **Oma taivas** näyttää aina saman paikan, ja sen **Vaihda sijainti** -painike avaa saman luettelon.
+Napauta paikan nimeä **Tänä yönä** -kortin yläosassa. **Tallennetut sijainnit** luettelee paikkasi; napauttamalla paikkaa näet sen tämän yön ennusteen. Alempana oleva **Havainto-olosuhteet** näyttää aina saman paikan, ja sen **Vaihda sijainti** -painike avaa saman luettelon.
 
 ![Paikkaluettelo: tallennetut paikat, Muu paikka… ja Hallitse tallennettuja sijainteja](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Napauta paikan nimeä **Tänä yönä** -kortin yläosassa. **Tallennetut sijain
 
 Napauta luettelossa **Muu paikka…** ja hae paikka samalla tavalla. Valitse sitten:
 
-- **Näytä tämä paikka**, niin näet sen ennusteen heti tallentamatta sitä. **Oma taivas** -osion **Takaisin kotiin** palauttaa näkymän kotiin.
+- **Näytä tämä paikka**, niin näet sen ennusteen heti tallentamatta sitä. **Havainto-olosuhteet** -osion **Takaisin kotiin** palauttaa näkymän kotiin.
 - **Tallenna kodiksi**, niin paikasta tulee kotisi. Ilmaisessa tilauksessa se korvaa nykyisen kotisi.
 
 ## Hallitse paikkojasi

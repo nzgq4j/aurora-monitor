@@ -23,7 +23,7 @@ Bz kann innerhalb von Minuten zwischen Nord und Süd wechseln, und Teilstürme s
 
 ## Örtliche Bedingungen
 
-Selbst eine perfekte Weltraumwettervorhersage kann durch Wolken, Mondlicht, Lichtverschmutzung oder Dämmerung zunichtegemacht werden. Polar Lights verbindet diese Faktoren in der Einschätzung **Heute Nacht** mit der Polarlicht-Vorhersage, doch auch Wolkenvorhersagen haben ihre eigenen Fehler; der Abgleich mit Satellitenbildern in **Ihr Himmel** hilft, sie zu erkennen.
+Selbst eine perfekte Weltraumwettervorhersage kann durch Wolken, Mondlicht, Lichtverschmutzung oder Dämmerung zunichtegemacht werden. Polar Lights verbindet diese Faktoren in der Einschätzung **Heute Nacht** mit der Polarlicht-Vorhersage, doch auch Wolkenvorhersagen haben ihre eigenen Fehler; der Abgleich mit Satellitenbildern in **Beobachtungsbedingungen** hilft, sie zu erkennen.
 
 ## Das Beste daraus machen
 

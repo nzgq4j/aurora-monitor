@@ -23,7 +23,7 @@ Bz can swing between north and south within minutes, and substorms release energ
 
 ## Local conditions
 
-Even a perfect space forecast can be spoiled by cloud, moonlight, light pollution or twilight. Polar Lights combines these with the aurora forecast in the **Tonight** score, but cloud forecasts carry their own errors; the satellite check in **Your sky** helps catch them.
+Even a perfect space forecast can be spoiled by cloud, moonlight, light pollution or twilight. Polar Lights combines these with the aurora forecast in the **Tonight** score, but cloud forecasts carry their own errors; the satellite check in **Viewing conditions** helps catch them.
 
 ## Making the most of it
 

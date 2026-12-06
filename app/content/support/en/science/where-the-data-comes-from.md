@@ -11,7 +11,7 @@ NOAA's **DSCOVR** and NASA's **ACE** spacecraft sit at the L1 point, about **1.5
 
 ## The aurora: NOAA's OVATION model
 
-The **OVATION** model turns the solar wind measured at L1 into a map of the chance of aurora overhead around each pole, for roughly the next 30 to 90 minutes. It updates every few minutes. It drives the **Auroral oval** map, the map's Aurora layer, the **Aurora** number in **Your sky** and the first hours of the **Tonight** score.
+The **OVATION** model turns the solar wind measured at L1 into a map of the chance of aurora overhead around each pole, for roughly the next 30 to 90 minutes. It updates every few minutes. It drives the **Auroral oval** map, the map's Aurora layer, the **Aurora** tile in **Viewing conditions** and the first hours of the **Tonight** score.
 
 ## Kp
 
@@ -26,7 +26,7 @@ The **Kp** index comes from GFZ Potsdam's network of ground magnetometers and NO
 
 ## Weather and darkness
 
-- **Cloud forecasts** come from Open-Meteo; the **satellite cloud check** from EUMETSAT's infrared images.
+- **Cloud and weather forecasts** come from Open-Meteo: cloud, temperature, wind, precipitation, visibility and humidity, hour by hour for your place. The **satellite cloud check** comes from EUMETSAT's infrared images.
 - **Darkness and the Moon** are calculated in the app from your position and the time.
 - **City lights** on the map come from NASA's Black Marble.
 

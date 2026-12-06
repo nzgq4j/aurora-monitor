@@ -31,6 +31,7 @@ order: 130
 
 ## Meer weten
 
+- [Leren](/learn): de eigen wetenschapsartikelen van Polar Lights, met grafieken en diagrammen
 - [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/)
 - [NASA: The Sun and space weather](https://science.nasa.gov/sun/)
 - [ESA: Space Weather Office](https://www.esa.int/Space_Safety/Space_weather/Space_Weather_Office)

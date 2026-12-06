@@ -13,7 +13,7 @@ Norrskensovalen är centrerad kring jordens **magnetiska** pol, inte den geograf
 
 ## Så använder Polar Lights den
 
-Kortet **Din himmel** visar din magnetiska latitud (**Magn. lat**) och, under **Kräver**, det Kp där norrsken brukar synas från din plats. Platser rakt under norrskenszonen kan se norrsken även vid Kp 0. Längre från polen lägger varje 2° magnetisk latitud till ungefär ett steg på Kp-skalan.
+Rutan **Kräver** i **Observationsförhållanden** visar din magnetiska latitud (**Magn. lat**) och det Kp där norrsken brukar synas från din plats. Platser rakt under norrskenszonen kan se norrsken även vid Kp 0. Längre från polen lägger varje 2° magnetisk latitud till ungefär ett steg på Kp-skalan. Tryck på rutan för att se om Kp är tillräckligt högt just nu.
 
 ## Den förändras
 

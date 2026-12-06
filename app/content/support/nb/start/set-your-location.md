@@ -16,7 +16,7 @@ Velg så **Lagre som Hjem**. Varslene dine gjelder også for dette stedet.
 
 ## Bytt mellom steder
 
-Trykk på stedsnavnet øverst på **I natt**-kortet. **Lagrede steder** viser stedene dine; trykk på et for å se varselet for i natt der. **Din himmel**, lenger ned, viser alltid det samme stedet, og knappen **Bytt sted** der åpner den samme listen.
+Trykk på stedsnavnet øverst på **I natt**-kortet. **Lagrede steder** viser stedene dine; trykk på et for å se varselet for i natt der. **Observasjonsforhold**, lenger ned, viser alltid det samme stedet, og knappen **Bytt sted** der åpner den samme listen.
 
 ![Stedslisten: lagrede steder, Et annet sted… og Administrer lagrede steder](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Trykk på stedsnavnet øverst på **I natt**-kortet. **Lagrede steder** viser st
 
 Trykk på **Et annet sted…** i listen, og finn stedet på samme måte. Velg deretter:
 
-- **Vis dette stedet** for å se varselet der nå uten å lagre det. **Tilbake til Hjem** i **Din himmel** tar deg tilbake til Hjem.
+- **Vis dette stedet** for å se varselet der nå uten å lagre det. **Tilbake til Hjem** i **Observasjonsforhold** tar deg tilbake til Hjem.
 - **Lagre som Hjem** for å gjøre det til Hjem. Med Gratis-planen erstatter dette Hjem-stedet du har nå.
 
 ## Administrer stedene dine

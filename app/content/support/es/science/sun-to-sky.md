@@ -21,7 +21,7 @@ El mapa **Óvalo auroral** de la página Ahora muestra este anillo tal como lo p
 
 ## Por qué puedes verla desde fuera del óvalo
 
-La aurora está alta, a 100 km o más. Desde unos cientos de kilómetros fuera del óvalo aún puedes ver su parte superior, baja sobre el horizonte en dirección al polo. Por eso la tarjeta **Tu cielo** busca aurora entre tu lugar y unos 6° de latitud hacia el polo.
+La aurora está alta, a 100 km o más. Desde unos cientos de kilómetros fuera del óvalo aún puedes ver su parte superior, baja sobre el horizonte en dirección al polo. Por eso el recuadro **Aurora** de **Condiciones de observación** busca aurora entre tu lugar y unos 6° de latitud hacia el polo.
 
 ## Fuentes
 

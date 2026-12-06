@@ -11,7 +11,7 @@ De ruimtesondes **DSCOVR** van de NOAA en **ACE** van NASA bevinden zich bij het
 
 ## Het poollicht: het OVATION-model van de NOAA
 
-Het **OVATION**-model zet de zonnewind die bij L1 is gemeten om in een kaart van de kans op poollicht recht boven je rond elke pool, voor ongeveer de komende 30 tot 90 minuten. Het wordt om de paar minuten bijgewerkt. Het levert de gegevens voor het kaartje **Poollichtovaal**, de laag Poollicht van de kaart, het getal **Aurora** in **Jouw hemel** en de eerste uren van de score in **Vannacht**.
+Het **OVATION**-model zet de zonnewind die bij L1 is gemeten om in een kaart van de kans op poollicht recht boven je rond elke pool, voor ongeveer de komende 30 tot 90 minuten. Het wordt om de paar minuten bijgewerkt. Het levert de gegevens voor het kaartje **Poollichtovaal**, de laag Poollicht van de kaart, de tegel **Aurora** in **Waarneemomstandigheden** en de eerste uren van de score in **Vannacht**.
 
 ## Kp
 
@@ -26,7 +26,7 @@ De **Kp**-index komt van het netwerk van grondmagnetometers van GFZ Potsdam en v
 
 ## Weer en duisternis
 
-- **Bewolkingsverwachtingen** komen van Open-Meteo; de **satellietcontrole van de bewolking** van infraroodbeelden van EUMETSAT.
+- **Bewolkings- en weersverwachtingen** komen van Open-Meteo: bewolking, temperatuur, wind, neerslag, zicht en luchtvochtigheid, per uur voor je plek. De **satellietcontrole van de bewolking** komt van infraroodbeelden van EUMETSAT.
 - **Duisternis en de maan** worden in de app berekend uit je positie en de tijd.
 - **Stadslicht** op de kaart komt van Black Marble van NASA.
 

@@ -21,7 +21,7 @@ Kartan **Norrskensoval** på sidan Nu visar den här ringen så som NOAA föruts
 
 ## Varför du kan se det utanför ovalen
 
-Norrskenet ligger högt, 100 km och mer. Från några hundra kilometer utanför ovalen kan du fortfarande se dess övre del, lågt över horisonten mot polen. Därför letar kortet **Din himmel** efter norrsken mellan din plats och ungefär 6 breddgrader mot polen.
+Norrskenet ligger högt, 100 km och mer. Från några hundra kilometer utanför ovalen kan du fortfarande se dess övre del, lågt över horisonten mot polen. Därför letar rutan **Norrsken** i **Observationsförhållanden** efter norrsken mellan din plats och ungefär 6 breddgrader mot polen.
 
 ## Källor
 

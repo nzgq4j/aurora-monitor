@@ -16,7 +16,7 @@ Kies vervolgens **Opslaan als thuis**. Je meldingen gelden ook voor deze plek.
 
 ## Wisselen tussen plekken
 
-Tik op de naam van de plek bovenaan de kaart **Vannacht**. Onder **Opgeslagen locaties** staan je plekken; tik op een plek om de verwachting voor vannacht daar te zien. **Jouw hemel**, verder naar beneden, toont altijd dezelfde plek, en de knop **Locatie wijzigen** daar opent dezelfde lijst.
+Tik op de naam van de plek bovenaan de kaart **Vannacht**. Onder **Opgeslagen locaties** staan je plekken; tik op een plek om de verwachting voor vannacht daar te zien. **Waarneemomstandigheden**, verder naar beneden, toont altijd dezelfde plek, en de knop **Locatie wijzigen** daar opent dezelfde lijst.
 
 ![De lijst met plekken: opgeslagen plekken, Andere plaats… en Opgeslagen locaties beheren](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Tik op de naam van de plek bovenaan de kaart **Vannacht**. Onder **Opgeslagen lo
 
 Tik in de lijst op **Andere plaats…** en zoek de plek op dezelfde manier. Kies daarna:
 
-- **Deze plek tonen** om nu de verwachting te zien zonder de plek op te slaan. Met **Terug naar thuislocatie** in **Jouw hemel** ga je terug naar je thuislocatie.
+- **Deze plek tonen** om nu de verwachting te zien zonder de plek op te slaan. Met **Terug naar thuislocatie** in **Waarneemomstandigheden** ga je terug naar je thuislocatie.
 - **Opslaan als thuis** om er je thuislocatie van te maken. Met het abonnement Gratis vervangt die je huidige thuislocatie.
 
 ## Je plekken beheren

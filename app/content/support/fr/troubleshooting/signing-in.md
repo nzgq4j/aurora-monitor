@@ -7,7 +7,7 @@ order: 70
 
 | Message | Que faire |
 | --- | --- |
-| **Cet e-mail et ce mot de passe ne correspondent à aucun compte.** | Vérifiez qu’il n’y a pas de faute de frappe dans l’adresse e-mail. Si vous avez oublié le mot de passe, réinitialisez-le (voir ci-dessous). Si vous avez créé le compte avec Google, touchez plutôt **Google**. |
+| **Cet e-mail et ce mot de passe ne correspondent à aucun compte.** | Vérifiez qu’il n’y a pas de faute de frappe dans l’adresse e-mail. Si vous avez oublié le mot de passe, réinitialisez-le (voir ci-dessous). Si vous avez créé le compte avec Google, touchez plutôt **Continuer avec Google**. |
 | **Confirmez d’abord votre e-mail. Le lien se trouve dans votre boîte de réception.** | Ouvrez le lien de l’e-mail que nous vous avons envoyé lors de la création du compte. Vérifiez vos spams s’il n’est pas dans votre boîte de réception. |
 | **Un compte existe déjà avec cet e-mail. Connectez-vous plutôt.** | Vous avez déjà un compte. Choisissez **Connexion**, ou réinitialisez le mot de passe. |
 | **Trop de tentatives. Patientez quelques minutes et réessayez.** | Patientez quelques minutes avant de réessayer ou de demander un nouvel e-mail. |

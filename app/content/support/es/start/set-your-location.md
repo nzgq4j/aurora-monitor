@@ -16,7 +16,7 @@ Luego elige **Guardar como principal**. Tus alertas también son para este lugar
 
 ## Cambia de lugar
 
-Toca el nombre del lugar en la parte superior de la tarjeta **Esta noche**. **Ubicaciones guardadas** muestra tus lugares; toca uno para ver la previsión de esta noche allí. **Tu cielo**, más abajo, siempre muestra el mismo lugar, y su botón **Cambiar ubicación** abre la misma lista.
+Toca el nombre del lugar en la parte superior de la tarjeta **Esta noche**. **Ubicaciones guardadas** muestra tus lugares; toca uno para ver la previsión de esta noche allí. **Condiciones de observación**, más abajo, siempre muestra el mismo lugar, y su botón **Cambiar ubicación** abre la misma lista.
 
 ![La lista de lugares: lugares guardados, Otro lugar… y Gestionar ubicaciones guardadas](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Toca el nombre del lugar en la parte superior de la tarjeta **Esta noche**. **Ub
 
 En la lista, toca **Otro lugar…** y búscalo de la misma forma. Después elige:
 
-- **Mostrar este lugar** para ver ahora su previsión sin guardarlo. **Volver a la principal**, en **Tu cielo**, te devuelve a tu ubicación principal.
+- **Mostrar este lugar** para ver ahora su previsión sin guardarlo. **Volver a la principal**, en **Condiciones de observación**, te devuelve a tu ubicación principal.
 - **Guardar como principal** para convertirlo en tu ubicación principal. En el plan Gratis, sustituye a tu ubicación principal actual.
 
 ## Gestiona tus lugares

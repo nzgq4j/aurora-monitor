@@ -29,6 +29,8 @@ Ziehen Sie den Bereich nach oben oder tippen Sie auf **Mehr anzeigen** und dann 
 
 ![Die Kartenebenen: Polarlicht, Wolken, Nacht, beste Orte, Sichtungen, meine Orte und Stadtlichter](screen:map-layers)
 
+Am Computer öffnet die Schaltfläche **Kartenebenen** oben auf der Karte dieselbe Liste und zeigt, wie viele Ebenen eingeschaltet sind. Änderungen gelten sofort; klicken Sie außerhalb der Liste oder drücken Sie Esc, um sie zu schließen.
+
 **Kartenansicht** wechselt zwischen **Flache Karte** und **3D-Globus**. Der Globus zeigt das ganze Oval mit der Nachtseite und den Stadtlichtern.
 
 ## Der letzte Tag

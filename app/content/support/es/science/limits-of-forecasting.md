@@ -23,7 +23,7 @@ El Bz puede pasar de norte a sur en cuestión de minutos, y las subtormentas lib
 
 ## Condiciones locales
 
-Incluso una previsión espacial perfecta puede estropearse por las nubes, la luz de la Luna, la contaminación lumínica o el crepúsculo. Polar Lights combina estos factores con la previsión de auroras en la valoración de **Esta noche**, pero las previsiones de nubes tienen sus propios errores; la comprobación por satélite de **Tu cielo** ayuda a detectarlos.
+Incluso una previsión espacial perfecta puede estropearse por las nubes, la luz de la Luna, la contaminación lumínica o el crepúsculo. Polar Lights combina estos factores con la previsión de auroras en la valoración de **Esta noche**, pero las previsiones de nubes tienen sus propios errores; la comprobación por satélite de **Condiciones de observación** ayuda a detectarlos.
 
 ## Cómo sacarle el máximo partido
 

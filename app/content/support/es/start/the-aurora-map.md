@@ -29,6 +29,8 @@ Arrastra el panel hacia arriba o toca **Mostrar más**, y después toca **Capas 
 
 ![Las capas del mapa: aurora, nubes, noche, mejores zonas, avistamientos, mis lugares y luces urbanas](screen:map-layers)
 
+En el ordenador, el botón **Capas del mapa** de la parte superior del mapa abre la misma lista e indica cuántas capas están activadas. Los cambios se aplican al instante; haz clic fuera de la lista o pulsa Escape para cerrarla.
+
 **Vista del mapa** cambia entre el **Mapa plano** y el **Globo 3D**. El globo muestra el óvalo completo, con el lado nocturno y las luces urbanas.
 
 ## El último día

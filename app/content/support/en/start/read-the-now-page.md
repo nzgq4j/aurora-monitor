@@ -27,18 +27,11 @@ The **Tonight** card is the verdict for your Home. It combines four things: how 
 
 Times on the card are local to the place.
 
-## Your sky
+## Viewing conditions
 
-**Your sky** shows the four numbers behind the verdict, for right now:
+**Viewing conditions** shows what decides whether you'll see the aurora at your place: the aurora overhead, the Kp your place needs, cloud cover, darkness and the Moon, plus the temperature, wind, precipitation, visibility and lens dew. Tap any tile for its details, with a 24-hour chart. See [Viewing conditions](/support/start/viewing-conditions).
 
-- **Aurora:** the chance of aurora overhead or just poleward of you.
-- **Cloud:** forecast cloud for the next hour, with a check from satellite images.
-- **Dark:** whether the Sun is far enough below the horizon, and until when.
-- **Needs:** the Kp your place usually needs before aurora is seen there.
-
-Tap the **i** in a card's corner for a short, simple explanation of everything on it.
-
-![Your sky: aurora, cloud, darkness and the Kp your place needs](screen:your-sky)
+![Viewing conditions: aurora, the Kp needed, cloud cover, darkness, the Moon and the weather](screen:viewing-conditions)
 
 ## The days ahead
 

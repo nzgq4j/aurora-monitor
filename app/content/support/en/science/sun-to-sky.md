@@ -21,7 +21,7 @@ The **Auroral oval** map on the Now page shows this ring as NOAA forecasts it fo
 
 ## Why you can see it from outside the oval
 
-Aurora is high, 100 km and more. From a few hundred kilometres outside the oval you can still see its top, low over the horizon towards the pole. That's why the **Your sky** card looks for aurora between your place and about 6° of latitude towards the pole.
+Aurora is high, 100 km and more. From a few hundred kilometres outside the oval you can still see its top, low over the horizon towards the pole. That's why the **Aurora** tile in **Viewing conditions** looks for aurora between your place and about 6° of latitude towards the pole.
 
 ## Sources
 

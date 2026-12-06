@@ -21,7 +21,7 @@ Kortet **Nordlysoval** på siden Nu viser denne ring, som NOAA forudsiger den fo
 
 ## Hvorfor du kan se det uden for ovalen
 
-Nordlyset er højt oppe, 100 km og mere. Fra et par hundrede kilometer uden for ovalen kan du stadig se toppen af det, lavt over horisonten i retning mod polen. Derfor leder **Din himmel** efter nordlys mellem dit sted og ca. 6° breddegrad i retning mod polen.
+Nordlyset er højt oppe, 100 km og mere. Fra et par hundrede kilometer uden for ovalen kan du stadig se toppen af det, lavt over horisonten i retning mod polen. Derfor leder feltet **Nordlys** i **Observationsforhold** efter nordlys mellem dit sted og ca. 6° breddegrad i retning mod polen.
 
 ## Kilder
 

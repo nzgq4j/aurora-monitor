@@ -16,7 +16,7 @@ Choisissez ensuite **Définir comme domicile**. Vos alertes portent aussi sur ce
 
 ## Passer d’un lieu à l’autre
 
-Touchez le nom du lieu en haut de la carte **Ce soir**. **Lieux enregistrés** liste vos lieux ; touchez-en un pour voir la prévision de ce soir à cet endroit. **Votre ciel**, plus bas, affiche toujours le même lieu, et son bouton **Changer de lieu** ouvre la même liste.
+Touchez le nom du lieu en haut de la carte **Ce soir**. **Lieux enregistrés** liste vos lieux ; touchez-en un pour voir la prévision de ce soir à cet endroit. **Conditions d’observation**, plus bas, affiche toujours le même lieu, et son bouton **Changer de lieu** ouvre la même liste.
 
 ![La liste des lieux : lieux enregistrés, Un autre lieu… et Gérer les lieux enregistrés](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Touchez le nom du lieu en haut de la carte **Ce soir**. **Lieux enregistrés** l
 
 Dans la liste, touchez **Un autre lieu…** et trouvez-le de la même façon. Choisissez ensuite :
 
-- **Afficher ce lieu** pour voir sa prévision dès maintenant sans l’enregistrer. **Retour au domicile**, dans **Votre ciel**, vous ramène à votre Domicile.
+- **Afficher ce lieu** pour voir sa prévision dès maintenant sans l’enregistrer. **Retour au domicile**, dans **Conditions d’observation**, vous ramène à votre Domicile.
 - **Définir comme domicile** pour en faire votre Domicile. Avec l’offre Gratuit, il remplace votre Domicile actuel.
 
 ## Gérer vos lieux

@@ -29,6 +29,8 @@ Dra upp panelen eller tryck på **Visa mer**, och tryck sedan på **Kartlager** 
 
 ![Kartlagren: norrsken, moln, natt, bästa platserna, observationer, sparade platser och stadsljus](screen:map-layers)
 
+På en dator öppnar knappen **Kartlager** högst upp på kartan samma lista och visar hur många lager som är på. Valen gäller direkt; klicka utanför listan eller tryck på Esc för att stänga den.
+
 **Kartvy** växlar mellan **Platt karta** och **3D-glob**. Globen visar hela ovalen, med nattsidan och stadsljusen.
 
 ## Det senaste dygnet

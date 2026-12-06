@@ -17,13 +17,13 @@ The account is free. Chaser is an optional upgrade; see [Plans: Free and Chaser]
 2. Enter your name, email address and a password of at least 8 characters, then tap **Create account**.
 3. Open the confirmation link we email you to finish.
 
-Or tap **Google** to use your Google account instead of a password.
+Or tap **Continue with Google** to use your Google account instead of a password.
 
-![The Create account form, with the Google button below it](screen:signin)
+![The Create account form, with Continue with Google below it](screen:signin)
 
 ## Sign in on another device
 
-Choose **Sign in** and use the same email and password, or **Google**. Places you saved on that device before signing in are added to your account, up to your plan's limit.
+Choose **Sign in** and use the same email and password, or **Continue with Google**. Places you saved on that device before signing in are added to your account, up to your plan's limit.
 
 ## Forgot your password?
 

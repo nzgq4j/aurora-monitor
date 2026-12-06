@@ -21,7 +21,7 @@ Die Karte **Polarlichtoval** auf der Seite Jetzt zeigt diesen Ring so, wie die N
 
 ## Warum Sie es auch außerhalb des Ovals sehen können
 
-Polarlicht leuchtet hoch oben, in 100 km Höhe und mehr. Noch aus einigen hundert Kilometern außerhalb des Ovals können Sie seinen oberen Teil sehen, tief über dem Horizont in Richtung Pol. Deshalb sucht die Karte **Ihr Himmel** nach Polarlicht zwischen Ihrem Ort und etwa 6 Breitengraden in Richtung Pol.
+Polarlicht leuchtet hoch oben, in 100 km Höhe und mehr. Noch aus einigen hundert Kilometern außerhalb des Ovals können Sie seinen oberen Teil sehen, tief über dem Horizont in Richtung Pol. Deshalb sucht die Kachel **Aurora** in **Beobachtungsbedingungen** nach Polarlicht zwischen Ihrem Ort und etwa 6 Breitengraden in Richtung Pol.
 
 ## Quellen
 

@@ -17,13 +17,13 @@ Das Konto ist kostenlos. Chaser ist ein optionales Upgrade; siehe [Tarife: Koste
 2. Geben Sie Ihren Namen, Ihre E-Mail-Adresse und ein Passwort mit mindestens 8 Zeichen ein und tippen Sie dann auf **Konto erstellen**.
 3. Öffnen Sie den Bestätigungslink, den wir Ihnen per E-Mail senden, um den Vorgang abzuschließen.
 
-Oder tippen Sie auf **Google**, um statt eines Passworts Ihr Google-Konto zu verwenden.
+Oder tippen Sie auf **Weiter mit Google**, um statt eines Passworts Ihr Google-Konto zu verwenden.
 
-![Das Formular „Konto erstellen“ mit der Google-Schaltfläche darunter](screen:signin)
+![Das Formular „Konto erstellen“ mit „Weiter mit Google“ darunter](screen:signin)
 
 ## Auf einem anderen Gerät anmelden
 
-Wählen Sie **Anmelden** und verwenden Sie dieselbe E-Mail-Adresse und dasselbe Passwort oder **Google**. Orte, die Sie vor der Anmeldung auf diesem Gerät gespeichert haben, werden Ihrem Konto hinzugefügt, bis zum Limit Ihres Tarifs.
+Wählen Sie **Anmelden** und verwenden Sie dieselbe E-Mail-Adresse und dasselbe Passwort oder **Weiter mit Google**. Orte, die Sie vor der Anmeldung auf diesem Gerät gespeichert haben, werden Ihrem Konto hinzugefügt, bis zum Limit Ihres Tarifs.
 
 ## Passwort vergessen?
 

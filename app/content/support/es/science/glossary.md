@@ -31,6 +31,7 @@ order: 130
 
 ## Para saber más
 
+- [Aprende](/learn): los artículos científicos de Polar Lights, con gráficos y diagramas
 - [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/)
 - [NASA: el Sol y el clima espacial](https://science.nasa.gov/sun/)
 - [ESA: Space Weather Office](https://www.esa.int/Space_Safety/Space_weather/Space_Weather_Office)

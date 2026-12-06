@@ -29,6 +29,8 @@ Drag the panel up, or tap **Show more**, then tap **Map layers** to choose what 
 
 ![The map layers: aurora, clouds, night, best spots, sightings, saved spots and city lights](screen:map-layers)
 
+On a computer, the **Map layers** button at the top of the map opens the same list and shows how many layers are on. Choices apply straight away; click outside the list or press Escape to close it.
+
 **Map view** switches between the **Flat map** and the **3D globe**. The globe shows the whole oval, with the night side and city lights.
 
 ## The last day

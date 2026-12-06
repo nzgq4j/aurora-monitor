@@ -29,6 +29,8 @@ Faites glisser le panneau vers le haut, ou touchez **Afficher plus**, puis touch
 
 ![Les calques de la carte : aurore, nuages, nuit, meilleurs coins, observations, mes lieux et lumières](screen:map-layers)
 
+Sur ordinateur, le bouton **Calques de la carte**, en haut de la carte, ouvre la même liste et indique combien de calques sont activés. Vos choix s’appliquent immédiatement ; cliquez en dehors de la liste ou appuyez sur Échap pour la fermer.
+
 **Vue de la carte** permet de passer de la **Carte plane** au **Globe 3D**. Le globe montre l’ovale en entier, avec la face nocturne et les lumières des villes.
 
 ## Les dernières 24 heures

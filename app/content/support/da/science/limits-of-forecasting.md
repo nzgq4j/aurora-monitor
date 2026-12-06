@@ -23,7 +23,7 @@ Bz kan svinge mellem nord og syd på få minutter, og substorme frigiver energi 
 
 ## Lokale forhold
 
-Selv en perfekt rumvejrsprognose kan blive ødelagt af skyer, måneskin, lysforurening eller tusmørke. Polar Lights kombinerer dem med nordlysprognosen i chancescoren på **I nat**-kortet, men skyprognoser har deres egne fejl; satellittjekket i **Din himmel** hjælper med at fange dem.
+Selv en perfekt rumvejrsprognose kan blive ødelagt af skyer, måneskin, lysforurening eller tusmørke. Polar Lights kombinerer dem med nordlysprognosen i chancescoren på **I nat**-kortet, men skyprognoser har deres egne fejl; satellittjekket i **Observationsforhold** hjælper med at fange dem.
 
 ## Få mest muligt ud af det
 

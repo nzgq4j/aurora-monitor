@@ -23,7 +23,7 @@ Bz voi heilahdella pohjoisen ja etelän välillä minuuteissa, ja alimyrskyt vap
 
 ## Paikalliset olosuhteet
 
-Täydellisenkin avaruussääennusteen voivat pilata pilvet, kuunvalo, valosaaste tai hämärä. Polar Lights yhdistää nämä revontuliennusteeseen **Tänä yönä** -arviossa, mutta pilviennusteissa on omat virheensä; **Oma taivas** -kortin satelliittitarkistus auttaa huomaamaan ne.
+Täydellisenkin avaruussääennusteen voivat pilata pilvet, kuunvalo, valosaaste tai hämärä. Polar Lights yhdistää nämä revontuliennusteeseen **Tänä yönä** -arviossa, mutta pilviennusteissa on omat virheensä; **Havainto-olosuhteet** -kortin satelliittitarkistus auttaa huomaamaan ne.
 
 ## Ota siitä kaikki irti
 

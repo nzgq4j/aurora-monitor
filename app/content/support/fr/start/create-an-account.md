@@ -17,13 +17,13 @@ Le compte est gratuit. Chaser est une offre supérieure facultative ; consultez 
 2. Saisissez votre nom, votre adresse e-mail et un mot de passe d’au moins 8 caractères, puis touchez **Créer un compte**.
 3. Ouvrez le lien de confirmation que nous vous envoyons par e-mail pour terminer.
 
-Vous pouvez aussi toucher **Google** pour utiliser votre compte Google au lieu d’un mot de passe.
+Vous pouvez aussi toucher **Continuer avec Google** pour utiliser votre compte Google au lieu d’un mot de passe.
 
-![Le formulaire Créer un compte, avec le bouton Google en dessous](screen:signin)
+![Le formulaire Créer un compte, avec Continuer avec Google en dessous](screen:signin)
 
 ## Se connecter sur un autre appareil
 
-Choisissez **Connexion** et utilisez la même adresse e-mail et le même mot de passe, ou **Google**. Les lieux que vous aviez enregistrés sur cet appareil avant de vous connecter sont ajoutés à votre compte, dans la limite de votre offre.
+Choisissez **Connexion** et utilisez la même adresse e-mail et le même mot de passe, ou **Continuer avec Google**. Les lieux que vous aviez enregistrés sur cet appareil avant de vous connecter sont ajoutés à votre compte, dans la limite de votre offre.
 
 ## Mot de passe oublié ?
 

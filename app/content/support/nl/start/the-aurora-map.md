@@ -29,6 +29,8 @@ Sleep het paneel omhoog of tik op **Meer tonen**, en tik daarna op **Kaartlagen*
 
 ![De kaartlagen: poollicht, wolken, nacht, beste plekken, waarnemingen, mijn plekken en stadslicht](screen:map-layers)
 
+Op een computer opent de knop **Kaartlagen** bovenaan de kaart dezelfde lijst en zie je hoeveel lagen er aanstaan. Je keuzes gelden meteen; klik buiten de lijst of druk op Escape om hem te sluiten.
+
 Met **Kaartweergave** wissel je tussen de **Platte kaart** en de **3D-globe**. De globe toont het hele ovaal, met de nachtzijde en het stadslicht.
 
 ## De afgelopen dag

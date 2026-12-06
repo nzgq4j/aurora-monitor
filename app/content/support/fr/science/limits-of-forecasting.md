@@ -23,7 +23,7 @@ Le Bz peut basculer du nord au sud en quelques minutes, et les sous-orages libè
 
 ## Les conditions locales
 
-Même une prévision spatiale parfaite peut être gâchée par les nuages, le clair de lune, la pollution lumineuse ou le crépuscule. Polar Lights combine ces éléments avec la prévision d’aurore dans l’indice **Ce soir**, mais les prévisions de nuages ont leurs propres erreurs ; la vérification par satellite dans **Votre ciel** aide à les repérer.
+Même une prévision spatiale parfaite peut être gâchée par les nuages, le clair de lune, la pollution lumineuse ou le crépuscule. Polar Lights combine ces éléments avec la prévision d’aurore dans l’indice **Ce soir**, mais les prévisions de nuages ont leurs propres erreurs ; la vérification par satellite dans **Conditions d’observation** aide à les repérer.
 
 ## En tirer le meilleur parti
 

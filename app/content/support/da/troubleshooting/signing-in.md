@@ -7,7 +7,7 @@ order: 70
 
 | Besked | Hvad du skal gøre |
 | --- | --- |
-| **Den e-mail og adgangskode passer ikke til nogen konto.** | Tjek e-mailen for stavefejl. Har du glemt adgangskoden, så nulstil den (se nedenfor). Har du oprettet kontoen med Google, så tryk på **Google** i stedet. |
+| **Den e-mail og adgangskode passer ikke til nogen konto.** | Tjek e-mailen for stavefejl. Har du glemt adgangskoden, så nulstil den (se nedenfor). Har du oprettet kontoen med Google, så tryk på **Fortsæt med Google** i stedet. |
 | **Bekræft først din e-mail. Se efter linket i din indbakke.** | Åbn linket i den e-mail, vi sendte, da du oprettede kontoen. Tjek spam, hvis den ikke er i din indbakke. |
 | **Der findes allerede en konto med den e-mail. Log ind i stedet.** | Du har allerede en konto. Vælg **Log ind**, eller nulstil adgangskoden. |
 | **For mange forsøg. Vent et par minutter, og prøv igen.** | Vent et par minutter, før du prøver igen eller beder om en ny e-mail. |

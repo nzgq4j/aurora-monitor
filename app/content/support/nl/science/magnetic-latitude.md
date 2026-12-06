@@ -13,7 +13,7 @@ Het poollichtovaal ligt rond de **magnetische** pool van de aarde, niet rond de 
 
 ## Hoe Polar Lights het gebruikt
 
-De kaart **Jouw hemel** toont je magnetische breedte (**Magn. br.**) en, onder **Nodig**, de Kp waarbij poollicht meestal te zien is vanaf jouw plek. Plekken recht onder de poollichtzone kunnen zelfs bij Kp 0 poollicht zien. Verder van de pool komt er per 2° magnetische breedte ongeveer één punt Kp bij.
+De tegel **Nodig** in **Waarneemomstandigheden** toont je magnetische breedte (**Magn. br.**) en de Kp waarbij poollicht meestal te zien is vanaf jouw plek. Plekken recht onder de poollichtzone kunnen zelfs bij Kp 0 poollicht zien. Verder van de pool komt er per 2° magnetische breedte ongeveer één punt Kp bij. Tik op de tegel om te zien of de Kp op dit moment hoog genoeg is.
 
 ## Het verandert
 

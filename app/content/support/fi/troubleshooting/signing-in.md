@@ -7,7 +7,7 @@ order: 70
 
 | Ilmoitus | Mitä tehdä |
 | --- | --- |
-| **Sähköposti ja salasana eivät vastaa mitään tiliä.** | Tarkista, onko sähköpostiosoitteessa kirjoitusvirheitä. Jos olet unohtanut salasanan, nollaa se (ohjeet alla). Jos loit tilin Googlella, napauta sen sijaan **Google**. |
+| **Sähköposti ja salasana eivät vastaa mitään tiliä.** | Tarkista, onko sähköpostiosoitteessa kirjoitusvirheitä. Jos olet unohtanut salasanan, nollaa se (ohjeet alla). Jos loit tilin Googlella, napauta sen sijaan **Jatka Google-tilillä**. |
 | **Vahvista ensin sähköpostisi. Linkki on saapuneissa viesteissäsi.** | Avaa linkki sähköpostista, jonka lähetimme tiliä luodessasi. Tarkista roskaposti, jos viesti ei ole saapuneissa. |
 | **Tällä sähköpostilla on jo tili. Kirjaudu sisään.** | Sinulla on jo tili. Valitse **Kirjaudu** tai nollaa salasana. |
 | **Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.** | Odota muutama minuutti ennen kuin yrität uudelleen tai pyydät uuden sähköpostin. |

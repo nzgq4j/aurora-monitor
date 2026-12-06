@@ -16,7 +16,7 @@ Wählen Sie anschließend **Als Heimatort speichern**. Ihre Alarme gelten ebenfa
 
 ## Zwischen Orten wechseln
 
-Tippen Sie oben in der Karte **Heute Nacht** auf den Ortsnamen. Unter **Gespeicherte Orte** sind Ihre Orte aufgeführt; tippen Sie auf einen, um die Vorhersage für heute Nacht dort zu sehen. **Ihr Himmel** weiter unten zeigt immer denselben Ort, und die Schaltfläche **Ort ändern** dort öffnet dieselbe Liste.
+Tippen Sie oben in der Karte **Heute Nacht** auf den Ortsnamen. Unter **Gespeicherte Orte** sind Ihre Orte aufgeführt; tippen Sie auf einen, um die Vorhersage für heute Nacht dort zu sehen. **Beobachtungsbedingungen** weiter unten zeigt immer denselben Ort, und die Schaltfläche **Ort ändern** dort öffnet dieselbe Liste.
 
 ![Die Ortsliste: gespeicherte Orte, Anderer Ort… und Gespeicherte Orte verwalten](screen:tonight-places)
 
@@ -24,7 +24,7 @@ Tippen Sie oben in der Karte **Heute Nacht** auf den Ortsnamen. Unter **Gespeich
 
 Tippen Sie in der Liste auf **Anderer Ort…** und suchen Sie ihn auf dieselbe Weise. Wählen Sie dann:
 
-- **Diesen Ort anzeigen**, um seine Vorhersage sofort zu sehen, ohne ihn zu speichern. Mit **Zurück zum Heimatort** in **Ihr Himmel** kehren Sie zum Heimatort zurück.
+- **Diesen Ort anzeigen**, um seine Vorhersage sofort zu sehen, ohne ihn zu speichern. Mit **Zurück zum Heimatort** in **Beobachtungsbedingungen** kehren Sie zum Heimatort zurück.
 - **Als Heimatort speichern**, um ihn zu Ihrem Heimatort zu machen. Im Tarif Kostenlos ersetzt er Ihren bisherigen Heimatort.
 
 ## Orte verwalten

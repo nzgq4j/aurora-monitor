@@ -27,18 +27,11 @@ Sivun yläosa kuvaa revontulitilannetta maailmanlaajuisesti muutamalla sanalla, 
 
 Kortin ajat ovat paikan paikallista aikaa.
 
-## Oma taivas
+## Havainto-olosuhteet
 
-**Oma taivas** näyttää arvion taustalla olevat neljä lukua juuri nyt:
+**Havainto-olosuhteet** näyttää, mikä ratkaisee, näetkö revontulia paikassasi: revontulet yläpuolella, paikkasi tarvitseman Kp:n, pilvisyyden, pimeyden ja Kuun sekä lämpötilan, tuulen, sateen, näkyvyyden ja linssin huurtumisen. Napauta mitä tahansa ruutua, niin näet sen tarkemmat tiedot ja 24 tunnin kaavion. Katso [Havainto-olosuhteet](/support/start/viewing-conditions).
 
-- **Revontulet:** revontulten todennäköisyys yläpuolellasi tai hieman navan puolella sinusta.
-- **Pilvet:** seuraavan tunnin pilviennuste, joka tarkistetaan satelliittikuvista.
-- **Pimeä:** onko Aurinko riittävän syvällä horisontin alla, ja mihin asti.
-- **Tarvitsee:** Kp, jota paikkasi yleensä tarvitsee, ennen kuin siellä nähdään revontulia.
-
-Napauta kortin kulmassa olevaa **i**:tä, niin saat lyhyen ja selkeän selityksen kaikesta, mitä kortissa on.
-
-![Oma taivas: revontulet, pilvet, pimeys ja paikkasi tarvitsema Kp](screen:your-sky)
+![Havainto-olosuhteet: revontulet, tarvittava Kp, pilvisyys, pimeys, Kuu ja sää](screen:viewing-conditions)
 
 ## Tulevat päivät
 

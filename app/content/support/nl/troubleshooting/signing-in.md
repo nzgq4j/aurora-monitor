@@ -7,7 +7,7 @@ order: 70
 
 | Melding | Wat je kunt doen |
 | --- | --- |
-| **Dit e-mailadres en wachtwoord horen niet bij een account.** | Controleer het e-mailadres op typfouten. Ben je je wachtwoord vergeten, stel het dan opnieuw in (zie hieronder). Heb je het account met Google aangemaakt, tik dan in plaats daarvan op **Google**. |
+| **Dit e-mailadres en wachtwoord horen niet bij een account.** | Controleer het e-mailadres op typfouten. Ben je je wachtwoord vergeten, stel het dan opnieuw in (zie hieronder). Heb je het account met Google aangemaakt, tik dan in plaats daarvan op **Doorgaan met Google**. |
 | **Bevestig eerst je e-mailadres. Kijk in je inbox voor de link.** | Open de link in de e-mail die we stuurden toen je het account aanmaakte. Kijk in je spammap als hij niet in je inbox staat. |
 | **Er bestaat al een account met dit e-mailadres. Log in plaats daarvan in.** | Je hebt al een account. Kies **Inloggen**, of stel het wachtwoord opnieuw in. |
 | **Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.** | Wacht een paar minuten voordat je het opnieuw probeert of een nieuwe e-mail aanvraagt. |

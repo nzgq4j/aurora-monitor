@@ -21,7 +21,7 @@ Het kaartje **Poollichtovaal** op de pagina Nu toont deze ring zoals de NOAA hem
 
 ## Waarom je het ook buiten het ovaal kunt zien
 
-Poollicht zit hoog, op 100 km en meer. Van een paar honderd kilometer buiten het ovaal kun je de bovenkant nog zien, laag boven de horizon in de richting van de pool. Daarom zoekt de kaart **Jouw hemel** naar poollicht tussen jouw plek en ongeveer 6 breedtegraden in de richting van de pool.
+Poollicht zit hoog, op 100 km en meer. Van een paar honderd kilometer buiten het ovaal kun je de bovenkant nog zien, laag boven de horizon in de richting van de pool. Daarom zoekt de tegel **Aurora** in **Waarneemomstandigheden** naar poollicht tussen jouw plek en ongeveer 6 breedtegraden in de richting van de pool.
 
 ## Bronnen
 

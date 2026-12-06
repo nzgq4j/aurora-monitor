@@ -13,7 +13,7 @@ El óvalo auroral está centrado en el polo **magnético** de la Tierra, no en e
 
 ## Cómo la usa Polar Lights
 
-La tarjeta **Tu cielo** muestra tu latitud magnética (**Lat. mag.**) y, en **Requiere**, el Kp con el que normalmente se ve la aurora desde tu lugar. Los lugares situados justo bajo la zona auroral pueden ver la aurora incluso con Kp 0. Más lejos del polo, cada 2° de latitud magnética suman aproximadamente un punto de Kp.
+El recuadro **Requiere** de **Condiciones de observación** muestra tu latitud magnética (**Lat. mag.**) y el Kp con el que normalmente se ve la aurora desde tu lugar. Los lugares situados justo bajo la zona auroral pueden ver la aurora incluso con Kp 0. Más lejos del polo, cada 2° de latitud magnética suman aproximadamente un punto de Kp. Toca el recuadro para ver si el Kp es lo bastante alto ahora mismo.
 
 ## Va cambiando
 
