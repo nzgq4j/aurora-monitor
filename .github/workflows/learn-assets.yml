@@ -37,11 +37,11 @@ jobs:
         env: { PW_ROOT: /tmp/tools/node_modules, NODE_PATH: /tmp/tools/node_modules, RAW_DIR: /tmp/raw }
         run: |
           ln -s /tmp/tools/node_modules node_modules 2>/dev/null || true
-          node scripts/learn-captures.mjs
+          node scripts/learn-captures.mjs v8-2 v12-4 v13-4 v13-5
         continue-on-error: true
       - name: Commit
         run: |
           rm -f node_modules
           git config user.name "github-actions[bot]"; git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add -A content/learn/data public/learn/viz 2>/dev/null || true
+          for d in content/learn/data public/learn/viz; do [ -d "$d" ] && git add -A "$d"; done
           git commit -m "Learn assets [assets]" && git push || echo "nothing to commit"
