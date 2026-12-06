@@ -33,7 +33,7 @@ jobs:
         if: hashFiles('app/scripts/learn-urls.txt') != ''
         run: |
           while read -r u; do
-            c=$(curl -s -o /dev/null -L -m 25 -A "Mozilla/5.0 (link check)" -w '%{http_code} %{url_effective}' "$u"); echo "LINK $c <- $u"
+            c=$(curl -s -o /dev/null -L -m 25 -A "Mozilla/5.0 (link check)" -w "%{http_code} %{url_effective}" "$u" < /dev/null); echo "LINK $c <- $u"
           done < scripts/learn-urls.txt
         continue-on-error: true
       - name: Data
