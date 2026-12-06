@@ -127,7 +127,7 @@ Translations for Norwegian, Danish, Swedish, Finnish and Russian are in
 | Privacy policy | `https://www.polarlights.io/privacy` |
 
 **Graphics:** app icon 512×512 PNG, feature graphic 1024×500, and at least two phone screenshots
-(the store mockup set is 1080×1920).
+(the store mockup set is 1080×1920). Match the reference look in [marketing/README.md](marketing/README.md).
 
 ### Before publishing
 
