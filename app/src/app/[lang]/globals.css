@@ -756,6 +756,14 @@ button.you-danger-fill { background: var(--red); color: #000; }
 button.you-sheet-backdrop { transition: opacity .18s ease-out; }
 @keyframes you-up { from { transform: translateY(100%); } }
 @keyframes you-fade { from { opacity: 0; } }
+/* On wide screens a sheet is a centred panel of reading width, not a strip across the whole window. */
+@media (min-width: 760px) {
+  .you-sheet-wrap { justify-content: center; align-items: center; padding: 24px; }
+  .you-sheet { width: min(560px, 100%); max-height: min(86vh, 900px); border: 1px solid var(--line-2); border-radius: 24px;
+    padding: 12px 28px 28px; animation: you-pop .2s ease-out; }
+  .you-sheet-handle { display: none; }
+}
+@keyframes you-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .you-sheet, button.you-sheet-backdrop { animation: none; } }
 
 /* ---- Your season and Best nights ahead, at the end of the Now tab on phones (components/SeasonCards). ---- */
