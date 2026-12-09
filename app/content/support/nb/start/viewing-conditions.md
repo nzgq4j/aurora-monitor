@@ -18,7 +18,7 @@ Linjen under stedsnavnet oppsummerer forholdene akkurat nå. Trykk på **i** ved
 - **Nordlys:** sjansen for nordlys innenfor synsvidde akkurat nå, fra NOAAs OVATION-modell.
 - **Trenger:** Kp-en der nordlys vanligvis kan ses lavt over horisonten fra stedet ditt, og Kp-en nå.
 - **Skydekke:** skyene som betyr noe for nordlys, fordelt på lave, middels høye og høye skyer, og den klareste timen de neste 12 timene.
-- **Mørke:** om det er mørkt nok for nordlys, og dagens soltider i et lite diagram.
+- **Mørke:** **Mørkt nå**, eller klokkeslettet det blir mørkt nok for nordlys (for eksempel **Mørkt kl. 16:20**), og dagens soltider i et lite diagram. Den hvite prikken i diagrammet viser hvor sola står nå.
 - **Måne:** fasen, hvor mye av månen som er opplyst, måneoppgang eller månenedgang, og neste nymåne og fullmåne.
 - **Temperatur:** temperaturen og hvor kaldt det føles, med råd om hva du bør ha på deg.
 - **Vind:** vindstyrke, vindkast og vindretning, og om det er rolig nok for lange eksponeringer.

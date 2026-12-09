@@ -18,7 +18,7 @@ La ligne sous le nom du lieu résume les conditions du moment. Touchez le **i** 
 - **Aurore :** la chance d’aurore dans votre champ de vue en ce moment, d’après le modèle OVATION de la NOAA.
 - **Requis :** le Kp à partir duquel l’aurore est habituellement visible bas sur l’horizon depuis votre lieu, et le Kp actuel.
 - **Nébulosité :** les nuages qui comptent pour l’aurore, avec les nuages bas, moyens et hauts, et l’heure la plus dégagée des 12 prochaines heures.
-- **Obscurité :** s’il fait assez sombre pour l’aurore, et les horaires du soleil du jour sur un petit graphique.
+- **Obscurité :** **Il fait nuit**, ou l’heure à laquelle il fera assez sombre pour l’aurore (par exemple **Nuit à 16:20**), et les horaires du soleil du jour sur un petit graphique. Le point blanc du graphique indique la position actuelle du Soleil.
 - **Lune :** la phase, la part éclairée de la Lune, son lever ou son coucher, et les prochaines nouvelle lune et pleine lune.
 - **Température :** la température et le ressenti, avec des conseils pour vous habiller.
 - **Vent :** la vitesse, les rafales et la direction du vent, et s’il est assez calme pour des poses longues.

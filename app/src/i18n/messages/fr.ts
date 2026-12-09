@@ -227,6 +227,7 @@ export const fr: Messages = {
   'vc.d.dew.explain': "Quand l’air se refroidit près de son point de rosée, l’humidité se condense sur tout ce qui est plus froid, objectifs et pare-brise compris ; sous zéro, elle se transforme en givre. Une résistance chauffante ou des chauffe-mains fixés autour de l’objectif l’évitent, et un pare-soleil aide. Laissez votre matériel refroidir dehors avant de commencer.",
   'vc.dark': "Obscurité",
   'vc.dark.now': "Il fait nuit",
+  'vc.dark.at': "Nuit à {time}",
   'vc.dark.none': "Pas de nuit",
   'vc.dark.until': "Assez sombre pour les aurores jusqu’à {time}.",
   'vc.dark.allDay': "Nuit toute la journée.",

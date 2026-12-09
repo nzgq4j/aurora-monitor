@@ -224,7 +224,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
         </Tile>
 
         <Tile icon={I.dark} label={t('vc.dark')} onOpen={() => setSunOpen(true)} openLabel={t('vc.sun.open')}>
-          {sun ? <span className={s.big}>{sun.dark ? t('vc.dark.now') : sun.darkStart ? clock(sun.darkStart) : t('vc.dark.none')}</span> : dash}
+          {sun ? <span className={s.big}>{sun.dark ? t('vc.dark.now') : sun.darkStart ? t('vc.dark.at', { time: clock(sun.darkStart) }) : t('vc.dark.none')}</span> : dash}
           {day && now !== null && <SunDayChart d={day} now={now} />}
           <p className={s.note}>
             {!sun ? '' : sun.dark ? (sun.darkEnd ? t('vc.dark.until', { time: clock(sun.darkEnd) }) : t('vc.dark.allDay'))
@@ -356,7 +356,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
         <BottomSheet title={t('vc.dark')} onClose={() => setSunOpen(false)}>
           <div className={s.sheet}>
             <div>
-              <span className={s.sheetBig}>{sun.dark ? t('vc.dark.now') : sun.darkStart ? clock(sun.darkStart) : t('vc.dark.none')}</span>
+              <span className={s.sheetBig}>{sun.dark ? t('vc.dark.now') : sun.darkStart ? t('vc.dark.at', { time: clock(sun.darkStart) }) : t('vc.dark.none')}</span>
               <span className={s.sheetSub}>{sun.dark ? (sun.darkEnd ? t('vc.dark.until', { time: clock(sun.darkEnd) }) : t('vc.dark.allDay')) : sun.darkStart ? t('vc.sun.tonight') : t('vc.dark.noneNote')}</span>
             </div>
             <SunDayChart d={day} now={now} large />

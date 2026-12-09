@@ -18,7 +18,7 @@ Raden under platsens namn sammanfattar förhållandena just nu. Tryck på **i** 
 - **Norrsken:** chansen till norrsken inom synhåll just nu, enligt NOAA:s OVATION-modell.
 - **Kräver:** det Kp där norrsken brukar synas lågt vid horisonten från din plats, och Kp just nu.
 - **Molnighet:** de moln som spelar roll för norrsken, uppdelat på låga, medelhöga och höga moln, och den klaraste timmen de närmaste 12 timmarna.
-- **Mörker:** om det är tillräckligt mörkt för norrsken, och dagens soltider i ett litet diagram.
+- **Mörker:** **Mörkt nu**, eller klockslaget då det blir tillräckligt mörkt för norrsken (till exempel **Mörkt kl. 16:20**), och dagens soltider i ett litet diagram. Den vita pricken i diagrammet visar var solen står nu.
 - **Måne:** fasen, hur stor del av månen som är belyst, när månen går upp eller ned, och nästa nymåne och fullmåne.
 - **Temperatur:** temperaturen och hur kallt det känns, med råd om vad du ska ha på dig.
 - **Vind:** vindhastighet, byar och vindriktning, och om det är tillräckligt lugnt för långa exponeringar.

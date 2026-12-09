@@ -227,6 +227,7 @@ export const fi: Messages = {
   'vc.d.dew.explain': "Kun ilma viilenee lähelle kastepistettään, kosteus tiivistyy kaikkeen sitä kylmempään, myös linsseihin ja tuulilaseihin; pakkasella se jäätyy huurteeksi. Linssinlämmitinnauha tai linssin ympärille teipatut käsilämmittimet estävät sen, ja vastavalosuoja auttaa. Anna varusteiden jäähtyä ulkona ennen kuin aloitat.",
   'vc.dark': "Pimeys",
   'vc.dark.now': "Nyt pimeää",
+  'vc.dark.at': "Pimeää klo {time}",
   'vc.dark.none': "Ei yötä",
   'vc.dark.until': "Tarpeeksi pimeää revontulille klo {time} asti.",
   'vc.dark.allDay': "Pimeää koko päivän.",

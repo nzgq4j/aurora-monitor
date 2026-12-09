@@ -227,6 +227,7 @@ export const da: Messages = {
   'vc.d.dew.explain': "Når luften køler ned til tæt på dugpunktet, fortætter fugten på alt, der er koldere, også objektiver og forruder; under frysepunktet bliver den til rim. Et varmebånd til objektivet eller håndvarmere tapet rundt om objektivet forhindrer det, og en modlysblænde hjælper. Lad udstyret køle ned udenfor, før du går i gang.",
   'vc.dark': "Mørke",
   'vc.dark.now': "Mørkt nu",
+  'vc.dark.at': "Mørkt kl. {time}",
   'vc.dark.none': "Ingen nat",
   'vc.dark.until': "Mørkt nok til nordlys indtil {time}.",
   'vc.dark.allDay': "Mørkt hele dagen.",
