@@ -18,7 +18,7 @@ Paikan nimen alla oleva rivi tiivistää olosuhteet juuri nyt. Napauta otsikon v
 - **Revontulet:** todennäköisyys sille, että revontulia on näkyvissä juuri nyt, NOAA:n OVATION-mallin mukaan.
 - **Tarvitsee:** Kp, jolla revontulia yleensä nähdään matalalla horisontissa paikastasi, sekä nykyinen Kp.
 - **Pilvisyys:** revontulten kannalta merkitsevät pilvet jaoteltuina ala-, keski- ja yläpilviin sekä seuraavien 12 tunnin selkein tunti.
-- **Pimeys:** onko riittävän pimeää revontulille, ja tämän päivän auringon ajat pienessä kaaviossa.
+- **Pimeys:** **Nyt pimeää** tai kellonaika, jolloin on riittävän pimeää revontulille (esimerkiksi **Pimeää klo 16.20**), ja tämän päivän auringon ajat pienessä kaaviossa. Kaavion valkoinen piste näyttää, missä aurinko on nyt.
 - **Kuu:** vaihe, kuinka suuri osa Kuusta on valaistu, kuunnousu tai kuunlasku sekä seuraava uusikuu ja täysikuu.
 - **Lämpötila:** lämpötila ja se, kuinka kylmältä tuntuu, sekä vinkit pukeutumiseen.
 - **Tuuli:** tuulen nopeus, puuskat ja suunta sekä se, onko riittävän tyyntä pitkille valotuksille.

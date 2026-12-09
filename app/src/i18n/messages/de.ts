@@ -227,6 +227,7 @@ export const de: Messages = {
   'vc.d.dew.explain': "Kühlt die Luft fast bis zum Taupunkt ab, kondensiert Feuchtigkeit auf allem, was kälter ist, auch auf Objektiven und Windschutzscheiben; unter null gefriert sie zu Reif. Ein Heizband fürs Objektiv oder um das Objektiv geklebte Handwärmer verhindern das, und eine Gegenlichtblende hilft. Lassen Sie die Ausrüstung draußen abkühlen, bevor Sie beginnen.",
   'vc.dark': "Dunkelheit",
   'vc.dark.now': "Jetzt dunkel",
+  'vc.dark.at': "Dunkel um {time}",
   'vc.dark.none': "Keine Nacht",
   'vc.dark.until': "Dunkel genug für Polarlichter bis {time}.",
   'vc.dark.allDay': "Den ganzen Tag dunkel.",

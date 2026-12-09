@@ -18,7 +18,7 @@ De regel onder de naam van de plek vat de omstandigheden van dit moment samen. T
 - **Aurora:** de kans op poollicht binnen je gezichtsveld op dit moment, volgens het OVATION-model van de NOAA.
 - **Nodig:** de Kp waarbij poollicht vanaf je plek meestal laag aan de horizon te zien is, en de Kp van dit moment.
 - **Bewolking:** de bewolking die telt voor poollicht, uitgesplitst in lage, middelhoge en hoge bewolking, en het helderste uur in de komende 12 uur.
-- **Duisternis:** of het donker genoeg is voor poollicht, en de zonnetijden van vandaag in een kleine grafiek.
+- **Duisternis:** **Nu donker**, of het tijdstip waarop het donker genoeg wordt voor poollicht (bijvoorbeeld **Donker om 16:20**), en de zonnetijden van vandaag in een kleine grafiek. De witte stip in de grafiek is waar de zon nu staat.
 - **Maan:** de fase, hoeveel van de maan verlicht is, maanopkomst of maanondergang, en de volgende nieuwe en volle maan.
 - **Temperatuur:** de temperatuur en de gevoelstemperatuur, met advies over wat je het best kunt aantrekken.
 - **Wind:** windsnelheid, windstoten en windrichting, en of het rustig genoeg is voor lange belichtingstijden.

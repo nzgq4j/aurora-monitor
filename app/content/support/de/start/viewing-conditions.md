@@ -18,7 +18,7 @@ Die Zeile unter dem Ortsnamen fasst die Bedingungen im Moment zusammen. Tippen S
 - **Aurora:** die Chance auf Polarlicht im Blickfeld, genau jetzt, nach dem OVATION-Modell der NOAA.
 - **Nötig:** der Kp-Wert, ab dem Polarlicht von Ihrem Ort aus normalerweise tief am Horizont zu sehen ist, und der aktuelle Kp-Wert.
 - **Bewölkung:** die Wolken, auf die es beim Polarlicht ankommt, mit tiefen, mittelhohen und hohen Wolken, und die klarste Stunde der nächsten 12 Stunden.
-- **Dunkelheit:** ob es dunkel genug für Polarlicht ist, und die heutigen Sonnenzeiten in einem kleinen Diagramm.
+- **Dunkelheit:** **Jetzt dunkel** oder die Uhrzeit, ab der es dunkel genug für Polarlicht ist (zum Beispiel **Dunkel um 16:20**), und die heutigen Sonnenzeiten in einem kleinen Diagramm. Der weiße Punkt im Diagramm zeigt, wo die Sonne gerade steht.
 - **Mond:** die Mondphase, wie viel vom Mond beleuchtet ist, Mondaufgang oder Monduntergang und der nächste Neu- und Vollmond.
 - **Temperatur:** die Temperatur und die gefühlte Temperatur, mit Tipps zur passenden Kleidung.
 - **Wind:** Windgeschwindigkeit, Böen und Windrichtung, und ob es ruhig genug für Langzeitbelichtungen ist.

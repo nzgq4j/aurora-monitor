@@ -227,6 +227,7 @@ export const nl: Messages = {
   'vc.d.dew.explain': "Als de lucht afkoelt tot bijna het dauwpunt, condenseert vocht op alles wat kouder is, ook op lenzen en voorruiten; onder nul wordt het rijp. Een lensverwarmingsband of handwarmers die je om de lens tapet voorkomen dat, en een zonnekap helpt. Laat je spullen buiten afkoelen voordat je begint.",
   'vc.dark': "Duisternis",
   'vc.dark.now': "Nu donker",
+  'vc.dark.at': "Donker om {time}",
   'vc.dark.none': "Geen nacht",
   'vc.dark.until': "Donker genoeg voor noorderlicht tot {time}.",
   'vc.dark.allDay': "De hele dag donker.",

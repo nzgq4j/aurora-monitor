@@ -227,6 +227,7 @@ export const sv: Messages = {
   'vc.d.dew.explain': "När luften svalnar nära daggpunkten kondenserar fukt på allt som är kallare, även objektiv och vindrutor; under fryspunkten blir den frost. Ett värmeband för objektivet eller handvärmare tejpade runt objektivet förhindrar det, och ett motljusskydd hjälper. Låt utrustningen svalna ute innan du börjar.",
   'vc.dark': "Mörker",
   'vc.dark.now': "Mörkt nu",
+  'vc.dark.at': "Mörkt kl. {time}",
   'vc.dark.none': "Ingen natt",
   'vc.dark.until': "Mörkt nog för norrsken till {time}.",
   'vc.dark.allDay': "Mörkt hela dagen.",

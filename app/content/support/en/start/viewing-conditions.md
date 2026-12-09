@@ -18,7 +18,7 @@ The line under the place name sums up the conditions right now. Tap the **i** ne
 - **Aurora:** the chance of aurora within view right now, from NOAA's OVATION model.
 - **Needs:** the Kp at which aurora is usually seen low on the horizon from your place, and the Kp now.
 - **Cloud cover:** cloud that matters for aurora, with low, middle and high cloud, and the clearest hour in the next 12 hours.
-- **Darkness:** whether it's dark enough for aurora, and today's sun times on a small chart.
+- **Darkness:** **Dark now**, or the time it gets dark enough for aurora (such as **Dark at 04:20 PM**), and today's sun times on a small chart. The white dot on the chart is where the Sun is now.
 - **Moon:** the phase, how much of the Moon is lit, moonrise or moonset, and the next new and full moon.
 - **Temperature:** the temperature and how cold it feels, with advice on what to wear.
 - **Wind:** wind speed, gusts and direction, and whether it's calm enough for long exposures.

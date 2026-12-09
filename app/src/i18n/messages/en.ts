@@ -227,6 +227,7 @@ export const en = {
   'vc.d.dew.explain': "When the air cools to near its dew point, moisture condenses on anything colder, including lenses and windscreens; below freezing it turns to frost. A lens heater band or hand warmers taped around the lens prevent it, and a lens hood helps. Let gear cool down outside before you start.",
   'vc.dark': "Darkness",
   'vc.dark.now': "Dark now",
+  'vc.dark.at': "Dark at {time}",
   'vc.dark.none': "No night",
   'vc.dark.until': "Dark enough for aurora until {time}.",
   'vc.dark.allDay': "Dark all day.",

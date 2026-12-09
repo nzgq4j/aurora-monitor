@@ -227,6 +227,7 @@ export const nb: Messages = {
   'vc.d.dew.explain': "Når luften kjøles ned mot duggpunktet, kondenserer fuktighet på alt som er kaldere, også objektiver og frontruter; under frysepunktet blir den til rim. Et varmebånd for objektivet eller håndvarmere teipet rundt objektivet hindrer det, og en motlysblender hjelper. La utstyret kjøle seg ned ute før du begynner.",
   'vc.dark': "Mørke",
   'vc.dark.now': "Mørkt nå",
+  'vc.dark.at': "Mørkt kl. {time}",
   'vc.dark.none': "Ingen natt",
   'vc.dark.until': "Mørkt nok for nordlys til {time}.",
   'vc.dark.allDay': "Mørkt hele dagen.",

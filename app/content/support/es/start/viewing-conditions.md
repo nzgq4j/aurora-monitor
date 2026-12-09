@@ -18,7 +18,7 @@ La línea que hay bajo el nombre del lugar resume las condiciones de este moment
 - **Aurora:** la probabilidad de que haya aurora a la vista en este momento, según el modelo OVATION de la NOAA.
 - **Requiere:** el Kp con el que normalmente se ve la aurora baja sobre el horizonte desde tu lugar, y el Kp actual.
 - **Nubosidad:** las nubes que importan para la aurora, con las nubes bajas, medias y altas, y la hora más despejada de las próximas 12 horas.
-- **Oscuridad:** si está lo bastante oscuro para la aurora, y las horas del sol de hoy en un pequeño gráfico.
+- **Oscuridad:** **Ya es de noche**, o la hora a la que estará lo bastante oscuro para la aurora (por ejemplo, **Oscuro a las 16:20**), y las horas del sol de hoy en un pequeño gráfico. El punto blanco del gráfico es la posición actual del Sol.
 - **Luna:** la fase, qué parte de la Luna está iluminada, la salida o la puesta de la Luna, y la próxima luna nueva y llena.
 - **Temperatura:** la temperatura y la sensación térmica, con consejos sobre qué ponerte.
 - **Viento:** la velocidad, las rachas y la dirección del viento, y si hay suficiente calma para exposiciones largas.

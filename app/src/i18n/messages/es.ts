@@ -227,6 +227,7 @@ export const es: Messages = {
   'vc.d.dew.explain': "Cuando el aire se enfría cerca de su punto de rocío, la humedad se condensa sobre todo lo que esté más frío, incluidas lentes y parabrisas; bajo cero se convierte en escarcha. Una banda calefactora o calentadores de manos sujetos con cinta alrededor de la lente lo evitan, y un parasol ayuda. Deja que el equipo se enfríe fuera antes de empezar.",
   'vc.dark': "Oscuridad",
   'vc.dark.now': "Ya es de noche",
+  'vc.dark.at': "Oscuro a las {time}",
   'vc.dark.none': "Sin noche",
   'vc.dark.until': "Bastante oscuro para auroras hasta las {time}.",
   'vc.dark.allDay': "Oscuro todo el día.",
