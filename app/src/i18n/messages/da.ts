@@ -953,7 +953,7 @@ export const da: Messages = {
   'map.arcticCircle': "Polarcirklen",
   'map.placeHome': "{place} · Hjem",
   'map.layers': "Kortlag",
-  'map.elegant': "Elegant nordlys",
+  'map.elegant': "Elegant tilstand",
   'map.elegant.sub': "Eksperimentelt · 2D-kort",
   'map.elegant.legend': "Linjerne markerer 10, 30 og 50 %. De bevægelige streger er pynt og viser, hvor ovalen er.",
   'map.flat': "Fladt kort",

@@ -953,7 +953,7 @@ export const de: Messages = {
   'map.arcticCircle': 'Nördlicher Polarkreis',
   'map.placeHome': '{place} · Heimatort',
   'map.layers': 'Kartenebenen',
-  'map.elegant': "Elegantes Polarlicht",
+  'map.elegant': "Eleganter Modus",
   'map.elegant.sub': "Experimentell · 2D-Karte",
   'map.elegant.legend': "Linien markieren 10, 30 und 50 %. Die bewegten Striche sind Dekoration und zeigen, wo das Oval liegt.",
   'map.flat': 'Flache Karte',

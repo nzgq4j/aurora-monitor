@@ -953,7 +953,7 @@ export const en = {
   'map.arcticCircle': 'Arctic Circle',
   'map.placeHome': '{place} · Home',
   'map.layers': 'Map layers',
-  'map.elegant': "Elegant aurora",
+  'map.elegant': "Elegant Mode",
   'map.elegant.sub': "Experimental · 2D map",
   'map.elegant.legend': "Lines mark 10, 30 and 50%. The moving streaks are decoration and show where the oval is.",
   'map.flat': 'Flat map',
