@@ -955,7 +955,7 @@ export const nl: Messages = {
   'map.layers': 'Kaartlagen',
   'map.elegant': "Elegante modus",
   'map.elegant.sub': "Experimenteel · 2D-kaart",
-  'map.elegant.legend': "Lijnen markeren 10, 30 en 50%. De bewegende strepen zijn decoratief en tonen waar de ovaal ligt.",
+  'map.elegant.legend': "Lijnen markeren 10, 30 en 50%.",
   'map.flat': 'Platte kaart',
   'map.layersNone': 'Geen',
   'map.clouds': 'Wolken',

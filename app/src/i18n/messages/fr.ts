@@ -955,7 +955,7 @@ export const fr: Messages = {
   'map.layers': 'Calques de la carte',
   'map.elegant': "Mode élégant",
   'map.elegant.sub': "Expérimental · carte 2D",
-  'map.elegant.legend': "Les lignes marquent 10, 30 et 50 %. Les traînées animées sont décoratives et montrent où se trouve l’ovale.",
+  'map.elegant.legend': "Les lignes marquent 10, 30 et 50 %.",
   'map.flat': 'Carte plane',
   'map.layersNone': 'Aucune',
   'map.clouds': 'Nuages',

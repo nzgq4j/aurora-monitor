@@ -977,7 +977,7 @@ export const ru: Messages = {
   'map.layers': "Слои карты",
   'map.elegant': "Элегантный режим",
   'map.elegant.sub': "Эксперимент · 2D-карта",
-  'map.elegant.legend': "Линии отмечают 10, 30 и 50 %. Движущиеся штрихи — украшение и показывают, где находится овал.",
+  'map.elegant.legend': "Линии отмечают 10, 30 и 50 %.",
   'map.flat': "Плоская карта",
   'map.layersNone': "Нет",
   'map.clouds': "Облака",

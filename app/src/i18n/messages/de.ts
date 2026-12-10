@@ -955,7 +955,7 @@ export const de: Messages = {
   'map.layers': 'Kartenebenen',
   'map.elegant': "Eleganter Modus",
   'map.elegant.sub': "Experimentell · 2D-Karte",
-  'map.elegant.legend': "Linien markieren 10, 30 und 50 %. Die bewegten Striche sind Dekoration und zeigen, wo das Oval liegt.",
+  'map.elegant.legend': "Linien markieren 10, 30 und 50 %.",
   'map.flat': 'Flache Karte',
   'map.layersNone': 'Keine',
   'map.clouds': 'Wolken',

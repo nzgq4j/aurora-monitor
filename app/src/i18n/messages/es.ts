@@ -955,7 +955,7 @@ export const es: Messages = {
   'map.layers': 'Capas del mapa',
   'map.elegant': "Modo elegante",
   'map.elegant.sub': "Experimental · mapa 2D",
-  'map.elegant.legend': "Las líneas marcan el 10, 30 y 50 %. Los trazos en movimiento son decorativos y muestran dónde está el óvalo.",
+  'map.elegant.legend': "Las líneas marcan el 10, 30 y 50 %.",
   'map.flat': 'Mapa plano',
   'map.layersNone': 'Ninguna',
   'map.clouds': 'Nubes',
