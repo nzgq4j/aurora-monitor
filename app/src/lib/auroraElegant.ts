@@ -120,7 +120,7 @@ export function startStreaks(map: StreakMap, field: () => Float32Array | null): 
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const size = () => { const s = map.getSize(); canvas.width = s.x * dpr; canvas.height = s.y * dpr; canvas.style.width = `${s.x}px`; canvas.style.height = `${s.y}px`; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size();
-  const N = window.matchMedia('(max-width: 640px)').matches ? 220 : 420;
+  const N = window.matchMedia('(max-width: 640px)').matches ? 120 : 260;
   type P = { lat: number; lon: number; age: number; life: number; p: number };
   const ps: P[] = [];
   const spawn = (q: P | null): P | null => {
@@ -180,7 +180,8 @@ export function startStreaks(map: StreakMap, field: () => Float32Array | null): 
       ctx.strokeStyle = `rgba(${r},${g},${bl},${(0.15 + 0.5 * k).toFixed(3)})`;
       ctx.lineWidth = 0.7 + Math.min(1, q.p / 50);
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(bq.x, bq.y); ctx.stroke();
-      if (q.p < 4) q.age = q.life;
+      // A streak that leaves the oval or the screen ends there (and starts again elsewhere).
+      if (q.p < 4 || bq.x < -20 || bq.y < -20 || bq.x > canvas.width / dpr + 20 || bq.y > canvas.height / dpr + 20) q.age = q.life;
       if (q.age >= q.life) spawn(q);
     }
   };
