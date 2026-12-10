@@ -1,16 +1,15 @@
 'use client';
 
 import { useId } from 'react';
-import { C } from '../data';
 import { useI18n } from '../i18n/I18n';
 import { ticks, useWidth } from './Charts';
 import { ShareButton } from './ShareButton';
 import { dataCardBlob } from '../lib/shareCard';
 import { sharePost, shareStamp } from '../lib/share';
 import { SITE } from '../lib/site';
+import { usePalette } from '../lib/elegant';
 
 const f = (n: number) => Math.round(n * 10) / 10;
-const NOW = '#3d8bff';
 /** A gap longer than this breaks the line rather than joining across missing data. */
 const GAP = 12e5;
 
@@ -39,6 +38,7 @@ export function SpaceChart({ title, unit, decimals = 0, series, thresholds = [],
   title: string; unit: string; decimals?: number; series: Series[]; thresholds?: Threshold[]; zero?: boolean;
   legend: LegendItem[]; caption: string; now: number;
 }) {
+  const C = usePalette();
   const [ref, W] = useWidth<HTMLDivElement>();
   const i18n = useI18n();
   const { t, num } = i18n;
@@ -145,9 +145,9 @@ export function SpaceChart({ title, unit, decimals = 0, series, thresholds = [],
                 </g>
               );
             }))}
-            <line x1={f(nowX)} x2={f(nowX)} y1={TOP - 6} y2={BOT} stroke={NOW} strokeWidth="2.5" />
+            <line x1={f(nowX)} x2={f(nowX)} y1={TOP - 6} y2={BOT} stroke={C.now} strokeWidth="2.5" />
             <g transform={`translate(${f(Math.min(nowX, X1 - 22))} 0)`}>
-              <rect x="-24" y="2" width="48" height="20" rx="5" fill="#0e2340" />
+              <rect x="-24" y="2" width="48" height="20" rx="5" fill={C.nowBg} />
               <text x="0" y="16" textAnchor="middle" className="space-chart-now">{t('chart.now')}</text>
             </g>
           </svg>

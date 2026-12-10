@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useI18n } from '../i18n/I18n';
 import { auroraColor } from '../lib/auroraColor';
 import { C, kpBarColor, polar } from '../data';
+import { usePalette } from '../lib/elegant';
 
 const monoText = (size: number) => ({ fill: C.muted, font: `${size}px 'JetBrains Mono'` });
 
@@ -112,6 +113,7 @@ export interface KpBar { t: number; kp: number; past: boolean }
  * (3-hourly or daily); `minBar` is the narrowest bar in px before the chart scrolls sideways.
  */
 export function KpBarChart({ bars, unit, now, minBar = 0, label }: { bars: KpBar[]; unit: 'hour' | 'day'; now: number; minBar?: number; label: string }) {
+  const C = usePalette();
   const [ref, cw] = useWidth<HTMLDivElement>();
   const { t, num, date } = useI18n();
   const dayLabel = (d: number) => date(d, { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -164,7 +166,7 @@ export function KpBarChart({ bars, unit, now, minBar = 0, label }: { bars: KpBar
             const x = X0 + i * bw, h = Math.max(1.5, b.kp * U);
             return (
               <g key={b.t}>
-                <rect x={f(x + 2)} y={f(Y1 - h)} width={f(Math.max(1, bw - 4))} height={f(h)} rx="2" style={{ fill: kpBarColor(b.kp), opacity: b.past ? .62 : 1 }}>
+                <rect x={f(x + 2)} y={f(Y1 - h)} width={f(Math.max(1, bw - 4))} height={f(h)} rx="2" style={{ fill: kpBarColor(b.kp, C), opacity: b.past ? .62 : 1 }}>
                   <title>{`${new Date(b.t).toISOString().slice(0, 16).replace('T', ' ')} UT · Kp ${num(b.kp, 2)} · ${b.past ? t('chart.observed') : t('chart.forecast')}`}</title>
                 </rect>
                 <text x={f(x + bw / 2)} y={f(Y1 - h - 6)} style={{ fill: b.past ? C.soft : '#fff', font: `600 ${fs}px 'Barlow', 'Golos Text'`, textAnchor: 'middle' }}>{num(b.kp, 2)}</text>

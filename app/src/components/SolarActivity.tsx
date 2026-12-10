@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { C } from '../data';
 import type { SolarActivity as Data } from '../app/api/solar/route';
 import { SpaceChart } from './SpaceChart';
 import { useI18n } from '../i18n/I18n';
+import { usePalette } from '../lib/elegant';
 
 /** Last 24 hours of solar wind at L1 and OVATION hemispheric power, refreshed every two minutes. */
 // One request per two minutes, shared by the charts and the card summary on the Now page.
@@ -33,11 +33,11 @@ export function useSolarData(enabled = true) {
   return { data, failed };
 }
 
-const PURPLE = '#b06bdc', BLUE = '#5fb8ff', GREY = '#8a928d';
 const cap = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 
 /** The solar wind and hemispheric power charts: magnetic field, speed, density and power, last 24 hours. */
 export function SolarActivity() {
+  const C = usePalette();
   const { data, failed } = useSolarData();
   const { t } = useI18n();
 
@@ -49,8 +49,8 @@ export function SolarActivity() {
   return (
     <div className="space-charts">
       <SpaceChart title={t('solar.field')} unit="nT" decimals={1} zero now={now}
-        series={[{ points: wind('bz'), color: C.red, fillNegative: true, stops: [{ v: -10, color: C.green }, { v: -3, color: C.darkGreen }, { v: 0, color: GREY }, { v: 3, color: C.red }] }, { points: wind('bt'), color: PURPLE, dashed: true }]}
-        legend={[{ color: C.green, label: `${t('info.m.bz')} · ${t('home.bz.south')}` }, { color: C.red, label: `${t('info.m.bz')} · ${t('home.bz.north')}` }, { color: PURPLE, label: t('solar.bt'), dash: true }]}
+        series={[{ points: wind('bz'), color: C.red, fillNegative: true, stops: [{ v: -10, color: C.green }, { v: -3, color: C.darkGreen }, { v: 0, color: C.grey }, { v: 3, color: C.red }] }, { points: wind('bt'), color: C.purple, dashed: true }]}
+        legend={[{ color: C.green, label: `${t('info.m.bz')} · ${t('home.bz.south')}` }, { color: C.red, label: `${t('info.m.bz')} · ${t('home.bz.north')}` }, { color: C.purple, label: t('solar.bt'), dash: true }]}
         caption={t('solar.bzNote')} />
       <SpaceChart title={t('solar.speed')} unit="km/s" now={now}
         series={[{ points: wind('speed'), color: C.green, area: true, stops: [{ v: 380, color: C.green }, { v: 450, color: C.amber }, { v: 525, color: C.orange }, { v: 600, color: C.red }] }]}
@@ -58,9 +58,9 @@ export function SolarActivity() {
         legend={[{ color: C.green, label: `< 450 km/s · ${t('home.speed.slow')}` }, { color: C.orange, label: `450+ km/s · ${t('home.speed.elevated')}` }, { color: C.red, label: `600+ km/s · ${t('home.speed.fast')}` }]}
         caption={t('solar.speedNote')} />
       <SpaceChart title={t('solar.density')} unit="p/cm³" decimals={1} now={now}
-        series={[{ points: wind('density'), color: BLUE, area: true, stops: [{ v: 2, color: '#3a6f99' }, { v: 15, color: BLUE }, { v: 30, color: '#c6e8ff' }] }]}
+        series={[{ points: wind('density'), color: C.blue, area: true, stops: [{ v: 2, color: C.densityLo }, { v: 15, color: C.blue }, { v: 30, color: C.densityHi }] }]}
         thresholds={[{ v: 15, color: C.muted, label: t('home.density.dense') }]}
-        legend={[{ color: BLUE, label: `${t('info.m.density')} (p/cm³)` }, { color: C.muted, label: `15+ p/cm³ · ${t('home.density.dense')}`, dash: true }]}
+        legend={[{ color: C.blue, label: `${t('info.m.density')} (p/cm³)` }, { color: C.muted, label: `15+ p/cm³ · ${t('home.density.dense')}`, dash: true }]}
         caption={t('solar.densityNote')} />
       <SpaceChart title={t('solar.hemi')} unit="GW" now={now}
         series={[{ points: data.hemi.map(p => ({ t: p.t, v: p.north })), color: C.green, area: true, forecast: true, stops: [{ v: 10, color: C.green }, { v: 20, color: C.amber }, { v: 35, color: C.orange }, { v: 50, color: C.red }] }]}

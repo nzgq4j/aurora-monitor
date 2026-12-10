@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { C, ENTITLEMENTS, kpBarColor } from '../data';
+import { ENTITLEMENTS, kpBarColor } from '../data';
 import { KpBarChart, POLAR_MIN_LAT, PolarOval, type KpBar } from '../components/Charts';
 import { LivePolarPanel } from '../components/PolarPanel';
 import { Telemetry } from '../components/Telemetry';
-import { useElegant } from '../lib/elegant';
+import { useElegant, usePalette } from '../lib/elegant';
 import { Locked } from '../components/Locked';
 import { InfoButton } from '../components/InfoSheet';
 import { outlookInfo, ovalInfo, stormInfo } from '../lib/cardInfo';
@@ -74,6 +74,7 @@ function dailyPeaks(series: KpPoint[]): KpBar[] {
 type OutlookView = 'hour' | 'day' | 'month';
 
 function Outlook({ data }: { data: NowData }) {
+  const C = usePalette();
   const { planIndex } = useStore();
   const i18n = useI18n();
   const { t, date } = i18n;
@@ -99,7 +100,7 @@ function Outlook({ data }: { data: NowData }) {
   // The share picture: the daily peaks (the last week at most), observed days faded as on the card.
   const draw = () => dataCardBlob({
     kicker: shareStamp(i18n, data.fetchedAt), title: t('outlook.h2a'), title2: t('outlook.h2b'), line: sum, source: 'NOAA SWPC', site: SITE.domain,
-    body: { kind: 'bars', max: 9, bars: daily.slice(-8).map(b => ({ label: date(b.t, { weekday: 'short', timeZone: 'UTC' }), value: b.kp, text: i18n.num(b.kp, 1), color: kpBarColor(b.kp), dim: b.past })) },
+    body: { kind: 'bars', max: 9, bars: daily.slice(-8).map(b => ({ label: date(b.t, { weekday: 'short', timeZone: 'UTC' }), value: b.kp, text: i18n.num(b.kp, 1), color: kpBarColor(b.kp, C), dim: b.past })) },
   });
   return (
     <DetailCard id="outlook" title={<>{headLead(t('outlook.h2a'))}<span className="hl">{t('outlook.h2b')}</span></>}
@@ -117,7 +118,7 @@ function Outlook({ data }: { data: NowData }) {
         <span>{t(`outlook.note.${view}`)}</span>
         <span style={{ display: 'inline-flex', gap: 12 }}>
           {([[2, t('outlook.legend.below3')], [3, '3'], [4, '4'], [5, t('outlook.legend.5up')]] as const).map(([k, l]) => (
-            <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 10, height: 10, borderRadius: 2, background: kpBarColor(k) }} />{l}</span>
+            <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 10, height: 10, borderRadius: 2, background: kpBarColor(k, C) }} />{l}</span>
           ))}
         </span>
       </div>
@@ -161,6 +162,7 @@ function StormSection({ data }: { data: NowData }) {
 }
 
 export function Home({ data, season }: { data: NowData; season?: AccountData }) {
+  const C = usePalette();
   const { planIndex, go } = useStore();
   const { shownPlace } = useLocations();
   const elegant = useElegant().on;

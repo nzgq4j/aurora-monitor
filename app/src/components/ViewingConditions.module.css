@@ -56,3 +56,6 @@
 :global(html.elegant) .tile { background: var(--card); border-color: var(--line-2); border-radius: 14px; }
 :global(html.elegant) .label { color: var(--muted); text-shadow: none; font-weight: 600; }
 :global(html.elegant) .label svg { color: var(--green); filter: none; }
+:global(html.elegant) .lgDark { border-top-color: rgba(111, 227, 168, .6); }
+:global(html.elegant) .lgDarkBox { background: rgba(111, 227, 168, .1); border-color: rgba(111, 227, 168, .3); }
+:global(html.elegant) .lgBar { background: var(--green); }

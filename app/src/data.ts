@@ -46,13 +46,37 @@ export const C = {
   dash: '#4a504c',
 } as const;
 
+/**
+ * Colours for charts and data cards. `C` is the standard set; `CE` is Elegant Mode's (lib/elegant): the same
+ * roles in quieter, instrument-like tones. Components that follow the mode take one from usePalette().
+ */
+export const PALETTE = {
+  ...C,
+  blue: '#5fb8ff', purple: '#b06bdc', grey: '#8a928d', densityLo: '#3a6f99', densityHi: '#c6e8ff',
+  now: '#3d8bff', nowBg: '#0e2340', moderate: '#ff4f9a', strong: '#d65cff', moon: '#e8d27a',
+  /** Dark-enough hours on charts, the plot's background and grid, the bright and dim data lines. */
+  darkShade: 'rgba(108,255,43,.07)', plot: '#070908', plotAlt: '#0b0f14', grid: '#1d211e', gridDash: '#3A403C',
+  horizon: '#8a90a6', ink: '#F2F0E6', inkDim: '#5d636e', skyTop: '#26304a', skyBottom: '#141a28', twilight: '#121614', night: '#05070a',
+  cloudLow: 'rgba(95,184,255,', icon: '',
+};
+export type Palette = { [K in keyof typeof PALETTE]: string };
+export const CE: Palette = {
+  green: '#6fe3a8', darkGreen: '#2a9d6e', amber: '#d6b25e', orange: '#d98f5c', red: '#e08080',
+  muted: '#8a939b', soft: '#c3cad1', line: '#171b1f', line2: '#22272c', dash: '#3a4046',
+  blue: '#7fb2d9', purple: '#9d8cd6', grey: '#7c858d', densityLo: '#3d5f7a', densityHi: '#cfe3f2',
+  now: '#9fb4c8', nowBg: '#1a232c', moderate: '#d9789f', strong: '#b48ad6', moon: '#d9cf9e',
+  darkShade: 'rgba(111,227,168,.06)', plot: '#07090b', plotAlt: '#090c0f', grid: '#171b1f', gridDash: '#2e343a',
+  horizon: '#7d8894', ink: '#e8edf1', inkDim: '#4d555d', skyTop: '#1c2633', skyBottom: '#0f141b', twilight: '#0e1215', night: '#05070a',
+  cloudLow: 'rgba(127,178,217,', icon: '#9fb0bd',
+};
+
 export const f = (n: number) => +n.toFixed(1);
 
 export const kpColor = (k: number, observed = false) =>
   k >= 5 ? (observed ? '#C04F52' : C.red) : k >= 4 ? (observed ? '#B08F0C' : C.amber) : (observed ? '#1F6B33' : C.darkGreen);
 
 /** Bar colour for a Kp value: green below 3, yellow from 3, orange from 4, red from 5 (G1 storm). */
-export const kpBarColor = (k: number) => (k >= 5 ? C.red : k >= 4 ? C.orange : k >= 3 ? C.amber : C.darkGreen);
+export const kpBarColor = (k: number, P: { red: string; orange: string; amber: string; darkGreen: string } = C) => (k >= 5 ? P.red : k >= 4 ? P.orange : k >= 3 ? P.amber : P.darkGreen);
 
 // ---- Polar auroral-oval map ----
 const K = 4.2, CTR = 240;

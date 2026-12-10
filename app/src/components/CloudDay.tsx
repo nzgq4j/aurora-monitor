@@ -4,6 +4,7 @@ import { DARK_ALT, sunAltitude } from '../lib/astro';
 import { useI18n } from '../i18n/I18n';
 import type { CloudHour } from '../lib/weather';
 import s from './CloudDay.module.css';
+import { usePalette } from '../lib/elegant';
 
 /**
  * The cloud forecast for the next 24 hours at a place, hour by hour: bars for the cloud that matters for
@@ -29,10 +30,11 @@ export function bestWindow(hours: CloudHour[], dark: boolean[]): { from: number;
   return best ? { from: hours[(best as { a: number }).a].t, to: hours[(best as { b: number }).b].t + 36e5 } : null;
 }
 
-const barColor = (p: number) => (p < 30 ? '#6CFF2B' : p < 60 ? '#E6B800' : '#9AA39D');
-const layerFill = (p: number) => `rgba(95, 184, 255, ${(0.08 + (p / 100) * 0.85).toFixed(2)})`;
+const barColor = (p: number, P: { green: string; amber: string; muted: string }) => (p < 30 ? P.green : p < 60 ? P.amber : P.muted);
+const layerFill = (p: number, base: string) => `${base}${(0.08 + (p / 100) * 0.85).toFixed(2)})`;
 
 export function CloudDayChart({ hours, dark, label }: { hours: CloudHour[]; dark: boolean[]; label: (t: number) => string }) {
+  const C = usePalette();
   const { t } = useI18n();
   const n = hours.length || 1;
   const W = 600, top = 10, barH = 150, rowH = 18, gap = 6, axis = 26;
@@ -41,18 +43,18 @@ export function CloudDayChart({ hours, dark, label }: { hours: CloudHour[]; dark
   const rowsY = top + barH + 14;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={s.chart} aria-hidden="true">
-      <rect x="0" y="0" width={W} height={H} fill="#070908" />
-      {hours.map((_, i) => dark[i] && <rect key={`d${i}`} x={i * cw} y={0} width={cw + 0.5} height={top + barH} fill="rgba(108,255,43,.07)" />)}
-      {[25, 50, 75].map(p => <line key={p} x1="0" x2={W} y1={top + barH * (1 - p / 100)} y2={top + barH * (1 - p / 100)} stroke="#1d211e" />)}
-      <line x1="0" x2={W} y1={top + barH} y2={top + barH} stroke="#3A403C" />
+      <rect x="0" y="0" width={W} height={H} fill={C.plot} />
+      {hours.map((_, i) => dark[i] && <rect key={`d${i}`} x={i * cw} y={0} width={cw + 0.5} height={top + barH} fill={C.darkShade} />)}
+      {[25, 50, 75].map(p => <line key={p} x1="0" x2={W} y1={top + barH * (1 - p / 100)} y2={top + barH * (1 - p / 100)} stroke={C.grid} />)}
+      <line x1="0" x2={W} y1={top + barH} y2={top + barH} stroke={C.gridDash} />
       {hours.map((h, i) => {
         const bh = Math.max(2, (h.aurora / 100) * barH);
-        return <rect key={i} x={i * cw + cw * 0.18} y={top + barH - bh} width={cw * 0.64} height={bh} rx={Math.min(4, cw * 0.2)} fill={barColor(h.aurora)} opacity={i === 0 ? 1 : 0.85} />;
+        return <rect key={i} x={i * cw + cw * 0.18} y={top + barH - bh} width={cw * 0.64} height={bh} rx={Math.min(4, cw * 0.2)} fill={barColor(h.aurora, C)} opacity={i === 0 ? 1 : 0.85} />;
       })}
       <text x={W - 4} y={top + 12} textAnchor="end" className={s.tick}>100%</text>
       {(['low', 'mid', 'high'] as const).map((k, r) => (
         <g key={k}>
-          {hours.map((h, i) => <rect key={i} x={i * cw + 0.5} y={rowsY + r * (rowH + gap)} width={cw - 1} height={rowH} rx="3" fill={layerFill(h[k])} />)}
+          {hours.map((h, i) => <rect key={i} x={i * cw + 0.5} y={rowsY + r * (rowH + gap)} width={cw - 1} height={rowH} rx="3" fill={layerFill(h[k], C.cloudLow)} />)}
           <text x="6" y={rowsY + r * (rowH + gap) + 13} className={s.rowLabel}>{t(`vc.cloud.${k}`)}</text>
         </g>
       ))}

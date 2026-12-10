@@ -1,4 +1,5 @@
 /** Line icons for the stat tiles (the icon on top of each tile), each in its own colour. */
+import { usePalette } from '../lib/elegant';
 const ICONS = {
   aurora: { d: 'M3 18c3-7 6-10 9-10s6 3 9 10M7 18c1.6-3.5 3.3-5.5 5-5.5s3.4 2 5 5.5', color: '#6CFF2B' },
   cloud: { d: 'M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18Z', color: '#5fb8ff' },
@@ -17,9 +18,10 @@ const ICONS = {
 export type StatIconName = keyof typeof ICONS;
 
 export function StatIcon({ name, size = 30 }: { name: StatIconName; size?: number }) {
+  const C = usePalette();
   const i = ICONS[name];
   return (
-    <span className="stat-icon" style={{ color: i.color }} aria-hidden="true">
+    <span className="stat-icon" style={{ color: C.icon || i.color }} aria-hidden="true">
       <svg viewBox="0 0 24 24" width={size} height={size}>
         <path d={i.d} fill="none" stroke="currentColor" strokeWidth={'dots' in i ? 3 : 1.9} strokeLinecap="round" strokeLinejoin="round" />
       </svg>
