@@ -62,6 +62,12 @@ function renderOval(field: Float32Array, elegant = false): string {
   return (elegant ? glowCanvas(canvas) : canvas).toDataURL('image/png');
 }
 
+/** Add to a cache, dropping the oldest entries (except kept ones) beyond `max`. */
+function remember<K, V>(cache: Map<K, V>, key: K, value: V, max: number, keep: (k: K) => boolean = () => false) {
+  cache.delete(key); cache.set(key, value);
+  for (const k of cache.keys()) { if (cache.size <= max) break; if (!keep(k)) cache.delete(k); }
+}
+
 const hhmm = (t: number) => new Date(t).toISOString().slice(11, 16);
 
 /** Imagery refreshes hourly; a 15-minute stamp keeps tiles current without refetching on every visit. */
@@ -141,6 +147,8 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
     }
     return p;
   };
+  // Rendered frames and smoothed fields are kept for replays, but only a few: each image is megabytes and each
+  // field 4 MB, and keeping a whole day of them ran phones out of memory during playback.
   const urlCache = useRef(new Map<string, string>());
   const fieldCache = useRef(new Map<number, Float32Array>());
   useEffect(() => {
@@ -158,16 +166,21 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
     if (!prob || !liveOval.current) return;
     const live = liveOval.current;
     return afterPaint(() => {
-      let field = live.field, key = 'live';
-      if (f && frameBytes) {
-        field = fieldCache.current.get(f.forecast) ?? smoothOval(frameBytes);
-        fieldCache.current.set(f.forecast, field);
-        key = String(f.forecast);
-      }
+      let key = f && frameBytes ? String(f.forecast) : 'live';
       key += elegant ? ':e' : ':s';
-      const url = urlCache.current.get(key) ?? renderOval(field, elegant);
-      urlCache.current.set(key, url);
+      let url = urlCache.current.get(key);
+      // The field is only needed to draw a new image, or for the elegant contours and streaks.
+      let field: Float32Array | null = live.field;
+      if (f && frameBytes) {
+        field = fieldCache.current.get(f.forecast) ?? null;
+        if (!field && (!url || elegant)) {
+          field = smoothOval(frameBytes);
+          remember(fieldCache.current, f.forecast, field, 3);
+        }
+      }
+      if (!url) { url = renderOval(field!, elegant); remember(urlCache.current, key, url, 24, k => k.startsWith('live')); }
       prob.eachLayer(l => (l as Leaflet.ImageOverlay).setUrl(url));
+      if (!field) { setForecast(f ? f.forecast : live.forecast); return; }
       if (shownField.current !== field) { shownField.current = field; setFieldVersion(v => v + 1); }
       setForecast(f ? f.forecast : live.forecast);
     });
@@ -356,7 +369,8 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
   useEffect(() => {
     const map = mapRef.current, L = LRef.current, field = shownField.current;
     contours.current?.remove(); contours.current = null;
-    if (!map || !L || !ready || !elegant || !on.aurora || !field) return;
+    // Not rebuilt for every frame while the last day plays; drawn again once it stops.
+    if (!map || !L || !ready || !elegant || !on.aurora || !field || playing) return;
     const renderer = L.canvas({ pane: 'aurora', padding: 0.5 });
     contours.current = L.layerGroup(CONTOUR_LEVELS.map((level, i) => {
       const segs = contourSegments(field, level);
@@ -364,13 +378,15 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
         { renderer, interactive: false, color: '#ffffff', weight: i === 0 ? 0.8 : 1.1, opacity: [0.28, 0.45, 0.65][i], lineCap: 'round' })));
     })).addTo(map);
     return () => { contours.current?.remove(); contours.current = null; };
-  }, [elegant, on.aurora, ready, fieldVersion]);
+  }, [elegant, on.aurora, ready, fieldVersion, playing]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !elegant || !on.aurora || view !== '2d') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Off while the last day plays (the oval changes every moment), and restarted for each field shown,
+    // so no streak outlives the oval it was drawn on.
+    if (playing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     return startStreaks(map, () => shownField.current);
-  }, [elegant, on.aurora, ready, view]);
+  }, [elegant, on.aurora, ready, view, playing, fieldVersion]);
 
   // Night shading and best spots depend on the time: redrawn every five minutes while shown.
   const [tick, setTick] = useState(0);
