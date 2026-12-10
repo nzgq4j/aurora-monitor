@@ -4,7 +4,8 @@ import 'leaflet/dist/leaflet.css';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type * as Leaflet from 'leaflet';
 import type { Topology, GeometryCollection } from 'topojson-specification';
-import { C } from '../data';
+import { C, ENTITLEMENTS, TIERS } from '../data';
+import { useStore } from '../store';
 import { placeName, useLocations, type Place } from '../lib/locations';
 import type { KpPoint } from '../lib/feeds';
 import { MapPanel } from '../components/MapPanel';
@@ -18,6 +19,7 @@ import { Globe } from '../components/Globe';
 import { useOnline } from '../lib/useOnline';
 import { SITE } from '../lib/site';
 import { AURORA_RAMP, AURORA_TICKS, auroraColor } from '../lib/auroraColor';
+import { CONTOUR_LEVELS, ELEGANT_RAMP, ELEGANT_TICKS, contourSegments, elegantColor, glowCanvas, startStreaks } from '../lib/auroraElegant';
 import { sampleOval, smoothOval } from '../lib/ovalSmooth';
 import { LIGHTS_URL, afterPaint, bestScore, loadCloudGrid, nightShade, paintMercator, readLayers, sunAltitudeAt, writeLayers, type CloudGrid, type LayerId, type Layers, DEFAULT_LAYERS } from '../lib/mapLayers';
 import type { OvalGrid } from '../app/api/oval/route';
@@ -31,8 +33,10 @@ const COPIES = [-360, 0, 360];
 const rad = (d: number) => (d * Math.PI) / 180;
 const deg = (r: number) => (r * 180) / Math.PI;
 
-/** Render the smoothed OVATION field into a Web-Mercator canvas so it lines up with Leaflet. */
-function renderOval(field: Float32Array): string {
+/** Render the smoothed OVATION field into a Web-Mercator canvas so it lines up with Leaflet. The elegant
+ *  style (Chaser experiment) uses its own colour scale and a soft glow. */
+function renderOval(field: Float32Array, elegant = false): string {
+  const color = elegant ? elegantColor : auroraColor;
   const W = 1440;
   const yMax = Math.log(Math.tan(Math.PI / 4 + rad(LAT_MAX) / 2));
   const H = Math.round((W * 2 * yMax) / (2 * Math.PI));
@@ -48,14 +52,14 @@ function renderOval(field: Float32Array): string {
       const p = sampleOval(field, lat, -180 + ((px + 0.5) / W) * 360);
       if (p < 1.5) continue;
       // Same colour scale as the globe: the colour at an opacity that grows with probability.
-      const { rgb: [r, g, b], alpha } = auroraColor(p);
+      const { rgb: [r, g, b], alpha } = color(p);
       if (alpha < 0.01) continue;
       const o = (py * W + px) * 4;
       img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = Math.round(255 * alpha);
     }
   }
   ctx.putImageData(img, 0, 0);
-  return canvas.toDataURL('image/png');
+  return (elegant ? glowCanvas(canvas) : canvas).toDataURL('image/png');
 }
 
 const hhmm = (t: number) => new Date(t).toISOString().slice(11, 16);
@@ -66,6 +70,7 @@ const cloudStamp = () => Math.floor(Date.now() / 9e5);
 const HOUSE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 
 const VIEW_KEY = 'pl.map.view';
+const STYLE_KEY = 'pl.map.elegant';
 const NO_PLACES: Place[] = [];
 
 export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[] }) {
@@ -81,6 +86,21 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
   useEffect(() => { setOn(readLayers()); }, []);
   const toggle = (id: LayerId) => setOn(prev => { const next = { ...prev, [id]: !prev[id] }; writeLayers(next); return next; });
   const { t, tn, num } = useI18n();
+  // Elegant aurora (an experiment): Chaser only, 2D map only; the choice is remembered on this device.
+  const { planIndex, go } = useStore();
+  const canElegant = planIndex >= ENTITLEMENTS.elegantMap;
+  const [elegantPref, setElegantPref] = useState(false);
+  useEffect(() => { try { setElegantPref(localStorage.getItem(STYLE_KEY) === '1'); } catch { /* storage unavailable */ } }, []);
+  const elegant = elegantPref && canElegant;
+  const toggleElegant = () => {
+    if (!canElegant) { go('plans'); return; }
+    const next = !elegantPref;
+    setElegantPref(next);
+    try { localStorage.setItem(STYLE_KEY, next ? '1' : '0'); } catch { /* storage unavailable */ }
+  };
+  // The field on show (live or a time-slider frame), for the contours and streaks.
+  const shownField = useRef<Float32Array | null>(null);
+  const [fieldVersion, setFieldVersion] = useState(0);
   // A point tapped on the map (2D or 3D); the panel shows its verdict. Named by coordinates until
   // reverse geocoding answers.
   const [pick, setPick] = useState<Place | null>(null);
@@ -100,7 +120,7 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
   const [forecast, setForecast] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
   // Time slider (#43): saved half-hourly frames from the last day, and which one is shown (frames.length = Live).
-  const liveOval = useRef<{ url: string; forecast: number | null } | null>(null);
+  const liveOval = useRef<{ field: Float32Array; forecast: number | null } | null>(null);
   const [frames, setFrames] = useState<Frame[]>([]);
   const [fi, setFi] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -121,7 +141,8 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
     }
     return p;
   };
-  const urlCache = useRef(new Map<number, string>());
+  const urlCache = useRef(new Map<string, string>());
+  const fieldCache = useRef(new Map<number, Float32Array>());
   useEffect(() => {
     const f = frames[fi];
     if (!f) { setFrameBytes(null); return; }
@@ -137,15 +158,20 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
     if (!prob || !liveOval.current) return;
     const live = liveOval.current;
     return afterPaint(() => {
-      let url = live.url;
+      let field = live.field, key = 'live';
       if (f && frameBytes) {
-        url = urlCache.current.get(f.forecast) ?? renderOval(smoothOval(frameBytes));
-        urlCache.current.set(f.forecast, url);
+        field = fieldCache.current.get(f.forecast) ?? smoothOval(frameBytes);
+        fieldCache.current.set(f.forecast, field);
+        key = String(f.forecast);
       }
+      key += elegant ? ':e' : ':s';
+      const url = urlCache.current.get(key) ?? renderOval(field, elegant);
+      urlCache.current.set(key, url);
       prob.eachLayer(l => (l as Leaflet.ImageOverlay).setUrl(url));
+      if (shownField.current !== field) { shownField.current = field; setFieldVersion(v => v + 1); }
       setForecast(f ? f.forecast : live.forecast);
     });
-  }, [frameBytes, ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [frameBytes, ready, elegant]); // eslint-disable-line react-hooks/exhaustive-deps
   const [notice, setNotice] = useState<MessageKey | ''>('');
   // 2D map or 3D globe; the last choice is remembered on this device.
   const [view, setView] = useState<'2d' | '3d'>('2d');
@@ -298,8 +324,10 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
         const bytes = Uint8Array.from(atob(grid.data), ch => ch.charCodeAt(0));
         oval.current = smoothOval(bytes);
         const url = renderOval(oval.current);
+        urlCache.current.set('live:s', url);
         layers.current.prob = L.layerGroup(COPIES.map(dx => L.imageOverlay(url, [[-LAT_MAX, -180 + dx], [LAT_MAX, 180 + dx]], { pane: 'aurora', interactive: false })));
-        liveOval.current = { url, forecast: grid.forecast };
+        liveOval.current = { field: oval.current, forecast: grid.forecast };
+        shownField.current = oval.current; setFieldVersion(v => v + 1);
         setForecast(grid.forecast);
         setStatus('');
       } catch { setStatus('map.auroraUnavailable'); }
@@ -316,6 +344,33 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
     const show = (layer: Leaflet.Layer | undefined, yes: boolean) => { if (layer) { if (yes) layer.addTo(map); else layer.remove(); } };
     show(prob, on.aurora); show(clouds, on.clouds); show(lights, on.lights);
   }, [on.aurora, on.clouds, on.lights, ready]);
+
+  // Elegant aurora: a luminous blend, probability contours and drifting streaks, on the 2D map only.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const pane = map.getPane('aurora');
+    if (pane) pane.style.mixBlendMode = elegant ? 'screen' : '';
+  }, [elegant, ready]);
+  const contours = useRef<Leaflet.Layer | null>(null);
+  useEffect(() => {
+    const map = mapRef.current, L = LRef.current, field = shownField.current;
+    contours.current?.remove(); contours.current = null;
+    if (!map || !L || !ready || !elegant || !on.aurora || !field) return;
+    const renderer = L.canvas({ pane: 'aurora', padding: 0.5 });
+    contours.current = L.layerGroup(CONTOUR_LEVELS.map((level, i) => {
+      const segs = contourSegments(field, level);
+      return L.layerGroup(COPIES.map(dx => L.polyline(segs.map(([a, b]) => [[a[0], a[1] + dx], [b[0], b[1] + dx]]) as [number, number][][],
+        { renderer, interactive: false, color: '#ffffff', weight: i === 0 ? 0.8 : 1.1, opacity: [0.28, 0.45, 0.65][i], lineCap: 'round' })));
+    })).addTo(map);
+    return () => { contours.current?.remove(); contours.current = null; };
+  }, [elegant, on.aurora, ready, fieldVersion]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || !elegant || !on.aurora || view !== '2d') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    return startStreaks(map, () => shownField.current);
+  }, [elegant, on.aurora, ready, view]);
 
   // Night shading and best spots depend on the time: redrawn every five minutes while shown.
   const [tick, setTick] = useState(0);
@@ -469,6 +524,17 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
       </button>
     </div>
   );
+  // The elegant switch: Chaser only (others see the plan badge and go to plans), for the 2D map.
+  const elegantRow = (size: number) => (
+    <button type="button" className="btn you-row map-layer-row" role={canElegant ? 'switch' : undefined} aria-checked={canElegant ? elegant : undefined}
+      aria-label={canElegant ? undefined : t('dash.requires', { label: t('map.elegant'), plan: t('tier.chaser') })} onClick={toggleElegant}>
+      <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3ZM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+      <span className="you-row-label">{t('map.elegant')}<span className="map-elegant-sub">{t('map.elegant.sub')}</span></span>
+      {canElegant
+        ? <span className={'switch' + (elegant ? ' on' : '')} aria-hidden="true"><span className="switch-knob" /></span>
+        : <span className="map-elegant-tier" style={{ color: TIERS[ENTITLEMENTS.elegantMap].accent }}>{t('tier.chaser').toUpperCase()}</span>}
+    </button>
+  );
   const layerSheets = (
     <>
       {sheet === 'layers' && (
@@ -481,6 +547,7 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
               </button>
             ))}
           </div>
+          <div className="you-group-rows">{elegantRow(22)}</div>
         </BottomSheet>
       )}
       {sheet === 'view' && (
@@ -524,6 +591,8 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
               <span className={'switch' + (pressed(id) ? ' on' : '')} aria-hidden="true"><span className="switch-knob" /></span>
             </button>
           ))}
+          <div className="map-layers-sep" aria-hidden="true" />
+          {elegantRow(20)}
         </div>
       )}
     </div>
@@ -536,12 +605,13 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
       {on.aurora && (
         <div>
           <span className="label">{t('map.legend.prob')}{forecast ? ` · ${hhmm(forecast)} UT` : ''}</span>
-          <div style={{ height: 10, borderRadius: 5, margin: '6px 0 4px', background: AURORA_RAMP }} />
+          <div className={elegant && view === '2d' ? 'map-ramp-elegant' : undefined} style={{ height: 10, borderRadius: 5, margin: '6px 0 4px', background: elegant && view === '2d' ? ELEGANT_RAMP : AURORA_RAMP }} />
           <div style={{ position: 'relative', height: 14, fontSize: 11, color: C.muted }}>
-            {AURORA_TICKS.map(({ p, at }, i) => (
-              <span key={p} style={{ position: 'absolute', left: `${at}%`, transform: i === 0 ? 'none' : i === AURORA_TICKS.length - 1 ? 'translateX(-100%)' : 'translateX(-50%)' }}>{p}%</span>
+            {(elegant && view === '2d' ? ELEGANT_TICKS : AURORA_TICKS).map(({ p, at }, i, all) => (
+              <span key={p} style={{ position: 'absolute', left: `${at}%`, transform: i === 0 ? 'none' : i === all.length - 1 ? 'translateX(-100%)' : 'translateX(-50%)' }}>{p}%</span>
             ))}
           </div>
+          {elegant && view === '2d' && <span style={{ display: 'block', fontSize: 11, color: C.muted, marginTop: 4 }}>{t('map.elegant.legend')}</span>}
         </div>
       )}
       {on.clouds && (
