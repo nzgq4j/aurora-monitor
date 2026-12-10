@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { C, ENTITLEMENTS } from '../data';
+import { ENTITLEMENTS } from '../data';
 import { Locked } from '../components/Locked';
 import { SolarActivity, useSolarData } from '../components/SolarActivity';
 import { InfoButton } from '../components/InfoSheet';
@@ -23,6 +23,7 @@ import { useStorm } from '../components/StormOutlook';
 import { dataCardBlob } from '../lib/shareCard';
 import { sharePost, shareStamp } from '../lib/share';
 import { SITE } from '../lib/site';
+import { usePalette } from '../lib/elegant';
 
 function SolarSection() {
   const { planIndex } = useStore();
@@ -52,12 +53,13 @@ function SolarSection() {
 
 /** Decorative placeholder lines behind the locked solar panel (no real data). */
 function FakeLines() {
+  const C = usePalette();
   // Rounded: Math.sin can differ in the last digits between the server and the browser, which breaks hydration.
   const line = (seed: number) => Array.from({ length: 60 }, (_, i) => `${i ? 'L' : 'M'}${i * 10} ${(60 + Math.sin(i / 3 + seed) * 22 + Math.sin(i * 1.7 + seed) * 8).toFixed(1)}`).join(' ');
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(440px,100%),1fr))', gap: 14, padding: 14 }}>
       {[0, 1, 2, 3].map(k => (
-        <svg key={k} viewBox="0 0 590 120" style={{ width: '100%', height: 140 }}><path d={line(k * 2)} style={{ fill: 'none', stroke: k === 3 ? '#7FD4FF' : C.green, strokeWidth: 2 }} /></svg>
+        <svg key={k} viewBox="0 0 590 120" style={{ width: '100%', height: 140 }}><path d={line(k * 2)} style={{ fill: 'none', stroke: k === 3 ? C.blue : C.green, strokeWidth: 2 }} /></svg>
       ))}
     </div>
   );
@@ -68,6 +70,7 @@ function FakeLines() {
  * sunspot regions, live images and time-lapse. Moved from the Now page so it stays on the aurora.
  */
 export function Sun({ data }: { data: NowData }) {
+  const C = usePalette();
   const spots = useSunspots();
   const i18n = useI18n();
   const { t, tn, num } = i18n;
@@ -78,7 +81,7 @@ export function Sun({ data }: { data: NowData }) {
     { icon: 'field' as const, label: t('info.m.bz'), value: fmt(w?.bz, 1), unit: 'nT', note: w?.bz == null ? t('common.noData') : w.bz <= -10 ? t('home.bz.strongSouth') : w.bz <= -3 ? t('home.bz.south') : w.bz < 3 ? t('home.bz.zero') : t('home.bz.north'), c: w?.bz == null ? C.soft : w.bz <= -3 ? C.green : w.bz >= 3 ? C.red : C.soft },
     { icon: 'wind' as const, label: t('info.m.speed'), value: fmt(w?.speed), unit: 'km/s', note: w?.speed == null ? t('common.noData') : w.speed >= 600 ? t('home.speed.fast') : w.speed >= 450 ? t('home.speed.elevated') : t('home.speed.slow'), c: w?.speed == null ? C.soft : w.speed >= 600 ? C.red : w.speed >= 450 ? C.orange : C.soft },
     { icon: 'bolt' as const, label: t('info.m.hemi'), value: fmt(data.hemi?.north), unit: 'GW', note: data.hemi == null ? t('common.noData') : data.hemi.north >= 50 ? t('home.hemi.high') : data.hemi.north >= 20 ? t('home.hemi.moderate') : t('home.hemi.low'), c: data.hemi == null ? C.soft : data.hemi.north >= 50 ? C.red : data.hemi.north >= 20 ? C.orange : C.soft },
-    { icon: 'density' as const, label: t('info.m.density'), value: fmt(w?.density, 1), unit: 'p/cm³', note: w?.density == null ? t('common.noData') : w.density >= 15 ? t('home.density.dense') : t('home.density.typical'), c: w?.density != null && w.density >= 15 ? '#5fb8ff' : C.soft },
+    { icon: 'density' as const, label: t('info.m.density'), value: fmt(w?.density, 1), unit: 'p/cm³', note: w?.density == null ? t('common.noData') : w.density >= 15 ? t('home.density.dense') : t('home.density.typical'), c: w?.density != null && w.density >= 15 ? C.blue : C.soft },
   ];
 
   // Share pictures and posts for Space weather and the Sun now (see components/ShareButton).

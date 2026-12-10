@@ -1,6 +1,6 @@
 'use client';
 
-import { C, kpBarColor, kpColor } from '../data';
+import { kpBarColor, kpColor } from '../data';
 import { useEffect } from 'react';
 import { kpNeeded, moon } from '../lib/astro';
 import type { AccountData } from '../lib/history';
@@ -9,6 +9,7 @@ import { useI18n } from '../i18n/I18n';
 import { headLead, headText } from '../i18n/core';
 import { InfoButton } from './InfoSheet';
 import { bestInfo, weeksInfo } from '../lib/cardInfo';
+import { usePalette } from '../lib/elegant';
 
 const DAY = 864e5;
 
@@ -17,6 +18,7 @@ const DAY = 864e5;
  * outlook and the season so far, as two compact cards before the Now tab's space weather.
  */
 export function SeasonCards({ data }: { data: AccountData }) {
+  const C = usePalette();
   const { t, num, date } = useI18n();
   const { locations, load } = useLocations();
   useEffect(() => { load(); }, [load]);
@@ -57,7 +59,7 @@ export function SeasonCards({ data }: { data: AccountData }) {
                 <b>{t(`night.label.${level(u.kp)}`)}{u.kp >= need ? ` · ${t('now.best.reach')}` : ''}</b>
                 <small>{date(u.t, { month: 'short', timeZone: 'UTC' })} · {t('dash.best.moon', { pct: lit })}</small>
               </span>
-              <span className="best-kp" style={{ color: kpBarColor(u.kp) === C.darkGreen ? C.green : kpBarColor(u.kp) }}>Kp {u.kp}</span>
+              <span className="best-kp" style={{ color: kpBarColor(u.kp, C) === C.darkGreen ? C.green : kpBarColor(u.kp, C) }}>Kp {u.kp}</span>
             </div>
           );
         }) : <span className="season-note" style={{ padding: '0 16px 16px' }}>{t('dash.best.unavailable')}</span>}

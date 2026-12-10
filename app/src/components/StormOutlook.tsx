@@ -8,6 +8,7 @@ import { classFlux, reachMagLat, solarLevel, stormHeadline, type StormLevel } fr
 import { StatIcon } from './StatIcon';
 import { useLocations } from '../lib/locations';
 import { useI18n } from '../i18n/I18n';
+import { usePalette } from '../lib/elegant';
 
 let cached: Promise<StormData | null> | null = null;
 const load = () => (cached ??= fetch('/api/storm').then(r => (r.ok ? r.json() : null)).catch(() => null));
@@ -20,6 +21,9 @@ export function useStorm() {
 }
 
 /** The same colours as the Kp bars: Kp 4 orange, storm levels red and beyond. */
+/** Storm level colours, for a palette (standard by default). */
+export const levelColors = (P: { darkGreen: string; orange: string; red: string; moderate: string; strong: string }): Record<StormLevel, string> =>
+  ({ quiet: P.darkGreen, active: P.orange, minor: P.red, moderate: P.moderate, strong: P.strong });
 export const LEVEL_COLOR: Record<StormLevel, string> = { quiet: C.darkGreen, active: C.orange, minor: C.red, moderate: '#ff4f9a', strong: '#d65cff' };
 export const ROWS = ['active', 'minor', 'moderate', 'strong'] as const;
 
@@ -44,6 +48,8 @@ export function stormSummary(d: StormData | null | undefined, t: ReturnType<type
  * sunspot activity. NOAA SWPC and NASA DONKI data via /api/storm; levels in lib/storm.
  */
 export function StormOutlook({ peak }: { peak: { kp: number; at: number } | null }) {
+  const C = usePalette();
+  const LEVEL = levelColors(C);
   const data = useStorm();
   const { t, num, date } = useI18n();
   const day = useDay();
@@ -75,7 +81,7 @@ export function StormOutlook({ peak }: { peak: { kp: number; at: number } | null
     <div className="storm">
       {h && (
         <div className="storm-head">
-          <span className="storm-chip" style={{ color: LEVEL_COLOR[h.level], borderColor: LEVEL_COLOR[h.level] }}>{t(`storm.level.${h.level}`)}</span>
+          <span className="storm-chip" style={{ color: LEVEL[h.level], borderColor: LEVEL[h.level] }}>{t(`storm.level.${h.level}`)}</span>
           <span className="storm-head-text">
             <b>{h.level === 'quiet' ? t('storm.quietLine') : t('storm.likelyWhen', { day: day(h.day!), pct: h.prob })}</b>
             {potential && <span>{potential}</span>}
@@ -91,10 +97,10 @@ export function StormOutlook({ peak }: { peak: { kp: number; at: number } | null
             <tbody>
               {ROWS.map(r => (
                 <tr key={r}>
-                  <th scope="row"><i style={{ background: LEVEL_COLOR[r] }} />{t(`storm.level.${r}`)}</th>
+                  <th scope="row"><i style={{ background: LEVEL[r] }} />{t(`storm.level.${r}`)}</th>
                   {data.days.map(d => (
                     <td key={d.day}>
-                      <span className="storm-bar"><i style={{ width: `${d[r]}%`, background: LEVEL_COLOR[r] }} /></span>
+                      <span className="storm-bar"><i style={{ width: `${d[r]}%`, background: LEVEL[r] }} /></span>
                       <span className="mono">{d[r]}%</span>
                     </td>
                   ))}

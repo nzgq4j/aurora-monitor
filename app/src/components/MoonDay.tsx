@@ -6,6 +6,7 @@ import { INTL_TAG } from '../i18n/config';
 import { dayStart } from './SunDay';
 import { MoonDisc } from './MoonDisc';
 import s from './SunDay.module.css';
+import { usePalette } from '../lib/elegant';
 
 /**
  * The Moon through one local day at a place (midnight to midnight in its time zone): its height, when it
@@ -57,6 +58,7 @@ function runs(flags: boolean[]): [number, number][] {
 }
 
 export function MoonDayChart({ d, now }: { d: MoonDayData; now: number }) {
+  const C = usePalette();
   const { locale } = useI18n();
   const W = 600, H = 300, pad = 26, plotH = H - pad;
   const x = (t: number) => ((t - d.start) / (d.end - d.start)) * W;
@@ -69,14 +71,14 @@ export function MoonDayChart({ d, now }: { d: MoonDayData; now: number }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={s.large} aria-hidden="true">
       <defs><clipPath id="md-above"><rect x="0" y="0" width={W} height={y(0)} /></clipPath></defs>
-      <rect x="0" y="0" width={W} height={plotH} fill="#0b0f14" />
-      {runs(d.dark).map(([a, b]) => <rect key={a} x={Math.max(0, a * step - step / 2)} y="0" width={(b - a + 1) * step} height={plotH} fill="rgba(108,255,43,.07)" />)}
-      {[6, 12, 18].map(h => <line key={h} x1={(h / 24) * W} x2={(h / 24) * W} y1="0" y2={plotH} stroke="#3A403C" strokeDasharray="3 4" />)}
-      <line x1="0" x2={W} y1={y(0)} y2={y(0)} stroke="#8a90a6" strokeWidth="2" />
-      <path d={path} fill="none" stroke="#5d636e" strokeWidth="3" />
-      <path d={path} fill="none" stroke="#F2F0E6" strokeWidth="3.5" clipPath="url(#md-above)" />
-      {nowIn && <circle cx={x(now)} cy={y(nowAlt)} r="9" fill={nowAlt > 0 ? '#F2F0E6' : '#2c2c2e'} stroke="#fff" strokeWidth="2" />}
-      <rect x="0" y={plotH} width={W} height={pad} fill="#070908" />
+      <rect x="0" y="0" width={W} height={plotH} fill={C.plotAlt} />
+      {runs(d.dark).map(([a, b]) => <rect key={a} x={Math.max(0, a * step - step / 2)} y="0" width={(b - a + 1) * step} height={plotH} fill={C.darkShade} />)}
+      {[6, 12, 18].map(h => <line key={h} x1={(h / 24) * W} x2={(h / 24) * W} y1="0" y2={plotH} stroke={C.gridDash} strokeDasharray="3 4" />)}
+      <line x1="0" x2={W} y1={y(0)} y2={y(0)} stroke={C.horizon} strokeWidth="2" />
+      <path d={path} fill="none" stroke={C.inkDim} strokeWidth="3" />
+      <path d={path} fill="none" stroke={C.ink} strokeWidth="3.5" clipPath="url(#md-above)" />
+      {nowIn && <circle cx={x(now)} cy={y(nowAlt)} r="9" fill={nowAlt > 0 ? C.ink : '#2c2c2e'} stroke="#fff" strokeWidth="2" />}
+      <rect x="0" y={plotH} width={W} height={pad} fill={C.plot} />
       {[0, 6, 12, 18].map(h => <text key={h} x={(h / 24) * W + 6} y={H - 7} className={s.axis}>{label(h)}</text>)}
     </svg>
   );

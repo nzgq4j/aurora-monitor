@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { C } from '../data';
 import { DARK_ALT, moon, sunAltitude } from '../lib/astro';
 import { useLocations } from '../lib/locations';
 import { useConditions } from '../lib/useConditions';
@@ -19,6 +18,7 @@ import { CloudDayChart, bestWindow, darkHours } from './CloudDay';
 import { MoonDayChart, MoonWeek, moonDay, nextPhases } from './MoonDay';
 import { DetailSheet, type Kind } from './DetailSheets';
 import s from './ViewingConditions.module.css';
+import { usePalette } from '../lib/elegant';
 
 /**
  * "Viewing conditions" on Now: tiles for the current place (the one the Tonight card and Your sky show) on
@@ -69,6 +69,7 @@ function Tile({ icon, label, wide, extra, onOpen, openLabel, children }: { icon:
 }
 
 export function ViewingConditions({ kp }: { kp: number | null }) {
+  const C = usePalette();
   const i18n = useI18n();
   const { t, num, tn } = i18n;
   const { locations, load, viewPlace, setViewPlace, shownPlace } = useLocations();
@@ -344,7 +345,7 @@ export function ViewingConditions({ kp }: { kp: number | null }) {
                 {sat !== null && <div><dt>{t('vc.cloudSheet.satellite')}</dt><dd>{sat}%</dd></div>}
               </dl>
               <ul className={s.boxLegend}>
-                {([['#6CFF2B', 'lgClear'], ['#E6B800', 'lgPartly'], ['#9AA39D', 'lgCloudy'], ['dark', 'legendDark'], ['rgba(95,184,255,.85)', 'lgLow'], ['rgba(95,184,255,.85)', 'lgMid'], ['rgba(95,184,255,.45)', 'lgHigh']] as const).map(([c, k]) => (
+                {([[C.green, 'lgClear'], [C.amber, 'lgPartly'], [C.muted, 'lgCloudy'], ['dark', 'legendDark'], [`${C.cloudLow}.85)`, 'lgLow'], [`${C.cloudLow}.85)`, 'lgMid'], [`${C.cloudLow}.45)`, 'lgHigh']] as const).map(([c, k]) => (
                   <li key={k}><i className={c === 'dark' ? s.lgDarkBox : undefined} style={c === 'dark' ? undefined : { background: c }} />{t(`vc.cloudSheet.${k}`)}</li>
                 ))}
               </ul>

@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ENTITLEMENTS } from '../data';
+import { CE, ENTITLEMENTS, PALETTE, type Palette } from '../data';
 import { useStore } from '../store';
 import { useAuth } from './auth';
 
@@ -70,4 +70,10 @@ export function useElegant(): Ctx {
   const v = useContext(ElegantCtx);
   if (!v) throw new Error('useElegant must be used inside ElegantModeProvider');
   return v;
+}
+
+/** The chart and card colours for the current mode (standard, or Elegant Mode's quieter set). */
+export function usePalette(): Palette {
+  const v = useContext(ElegantCtx);
+  return v?.on ? CE : PALETTE;
 }

@@ -8,6 +8,7 @@ import type { Conditions } from '../app/api/conditions/route';
 import { BottomSheet } from './BottomSheet';
 import s from './ViewingConditions.module.css';
 import c from './CloudDay.module.css';
+import { usePalette } from '../lib/elegant';
 
 /**
  * Detail sheets for the Viewing conditions tiles other than darkness, cloud and the Moon: aurora chance,
@@ -23,16 +24,17 @@ interface Series { values: (number | null)[]; color: string; kind: 'line' | 'bar
 export function HourChart({ times, series, dark, min, max, unit, label, zero }: {
   times: number[]; series: Series[]; dark: boolean[]; min: number; max: number; unit: string; label: (t: number) => string; zero?: number;
 }) {
+  const C = usePalette();
   const { t } = useI18n();
   const n = times.length || 1, W = 600, top = 24, ph = 200, axis = 28, H = top + ph + axis, cw = W / n;
   const y = (v: number) => top + ph * (1 - (Math.max(min, Math.min(max, v)) - min) / (max - min || 1));
   const ticks = [min, (min + max) / 2, max].map(v => Math.round(v));
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className={c.chart} aria-hidden="true">
-      <rect x="0" y="0" width={W} height={H} fill="#070908" />
-      {dark.map((d, i) => d && <rect key={`d${i}`} x={i * cw} y={top} width={cw + 0.6} height={ph} fill="rgba(108,255,43,.07)" />)}
-      {ticks.map(v => <g key={v}><line x1="0" x2={W} y1={y(v)} y2={y(v)} stroke="#1d211e" /><text x={W - 4} y={y(v) - 4} textAnchor="end" className={c.tick}>{v}{unit}</text></g>)}
-      {zero !== undefined && zero > min && zero < max && <line x1="0" x2={W} y1={y(zero)} y2={y(zero)} stroke="#3A403C" strokeDasharray="4 4" />}
+      <rect x="0" y="0" width={W} height={H} fill={C.plot} />
+      {dark.map((d, i) => d && <rect key={`d${i}`} x={i * cw} y={top} width={cw + 0.6} height={ph} fill={C.darkShade} />)}
+      {ticks.map(v => <g key={v}><line x1="0" x2={W} y1={y(v)} y2={y(v)} stroke={C.grid} /><text x={W - 4} y={y(v) - 4} textAnchor="end" className={c.tick}>{v}{unit}</text></g>)}
+      {zero !== undefined && zero > min && zero < max && <line x1="0" x2={W} y1={y(zero)} y2={y(zero)} stroke={C.gridDash} strokeDasharray="4 4" />}
       {series.map((se, k) => se.kind === 'bar'
         ? <g key={k}>{se.values.map((v, i) => v !== null && v > min && <rect key={i} x={i * cw + cw * 0.2} y={y(v)} width={cw * 0.6} height={y(min) - y(v)} rx="3" fill={se.color} />)}</g>
         : <path key={k} d={se.values.map((v, i) => (v === null ? '' : `${i && se.values[i - 1] !== null ? 'L' : 'M'}${(i * cw + cw / 2).toFixed(1)} ${y(v).toFixed(1)}`)).join('')}
@@ -59,6 +61,7 @@ export function DetailSheet({ kind, onClose, hours, dark, cond, kp, clock, hourL
   kind: Kind; onClose: () => void; hours: Hour24[]; dark: boolean[]; cond: Conditions | null; kp: number | null;
   clock: (t: number) => string; hourLabel: (t: number) => string; look: 'north' | 'south';
 }) {
+  const C = usePalette();
   const { t, num } = useI18n();
   const times = hours.map(h => h.t);
   const at = (h: Hour24 | undefined) => (h ? clock(h.t) : '—');
@@ -106,8 +109,8 @@ export function DetailSheet({ kind, onClose, hours, dark, cond, kp, clock, hourL
     body = <>
       {head(`${num(Math.round(now.temp))}°C`, `${num(F(now.temp))}°F · ${t('vc.feels', { c: num(Math.round(now.feels)), f: num(F(now.feels)) })}`)}
       <HourChart times={times} dark={dark} label={hourLabel} min={min} max={max} unit="°" zero={0}
-        series={[{ values: hours.map(h => h.feels), color: '#5fb8ff', kind: 'line', dash: true }, { values: hours.map(h => h.temp), color: '#F2F0E6', kind: 'line' }]} />
-      <Legend items={[['#F2F0E6', t('vc.temp')], ['#5fb8ff', t('vc.d.temp.feels'), true]]} />
+        series={[{ values: hours.map(h => h.feels), color: C.blue, kind: 'line', dash: true }, { values: hours.map(h => h.temp), color: C.ink, kind: 'line' }]} />
+      <Legend items={[[C.ink, t('vc.temp')], [C.blue, t('vc.d.temp.feels'), true]]} />
       <Rows rows={[
         [t('vc.d.temp.low'), lo ? `${num(Math.round(lo.temp))}°C · ${at(lo)}` : '—'],
         [t('vc.d.temp.high'), hi ? `${num(Math.round(hi.temp))}°C · ${at(hi)}` : '—'],
@@ -122,8 +125,8 @@ export function DetailSheet({ kind, onClose, hours, dark, cond, kp, clock, hourL
     body = <>
       {head(<>{num(Math.round(now.wind))}<small style={{ fontSize: 20 }}> km/h</small></>, `${num(mph(now.wind))} mph · ${t('vc.wind.from', { dir: t(`sky.dir.${dirs[Math.round(now.dir / 45) % 8]}`) })} · ${t('vc.gusts', { kmh: num(Math.round(now.gust)), mph: num(mph(now.gust)) })}`)}
       <HourChart times={times} dark={dark} label={hourLabel} min={0} max={max} unit=""
-        series={[{ values: hours.map(h => h.wind), color: '#FF9A3C', kind: 'bar' }, { values: hours.map(h => h.gust), color: '#F2F0E6', kind: 'line', width: 2.5 }]} />
-      <Legend items={[['#FF9A3C', t('vc.d.wind.speed')], ['#F2F0E6', t('vc.d.wind.gusts')]]} />
+        series={[{ values: hours.map(h => h.wind), color: C.orange, kind: 'bar' }, { values: hours.map(h => h.gust), color: C.ink, kind: 'line', width: 2.5 }]} />
+      <Legend items={[[C.orange, t('vc.d.wind.speed')], [C.ink, t('vc.d.wind.gusts')]]} />
       <Rows rows={[
         [t('vc.d.wind.strongest'), strongest ? `${num(Math.round(strongest.gust))} km/h · ${at(strongest)}` : '—'],
         [t('vc.d.wind.calmest'), calm ? `${num(Math.round(calm.wind))} km/h · ${at(calm)}` : '—'],
@@ -136,8 +139,8 @@ export function DetailSheet({ kind, onClose, hours, dark, cond, kp, clock, hourL
     body = <>
       {head(`${wettest?.precipProb ?? 0}%`, t('vc.d.precip.sub'))}
       <HourChart times={times} dark={dark} label={hourLabel} min={0} max={100} unit="%"
-        series={[{ values: hours.map(h => h.precipProb), color: '#5fb8ff', kind: 'bar' }]} />
-      <Legend items={[['#5fb8ff', t('vc.d.precip.chance')]]} />
+        series={[{ values: hours.map(h => h.precipProb), color: C.blue, kind: 'bar' }]} />
+      <Legend items={[[C.blue, t('vc.d.precip.chance')]]} />
       <Rows rows={[
         [t('vc.d.precip.total'), `${num(total, 1)} mm`],
         [t('vc.d.precip.snow'), snow >= 0.1 ? `${num(snow, 1)} cm` : '—'],
@@ -152,8 +155,8 @@ export function DetailSheet({ kind, onClose, hours, dark, cond, kp, clock, hourL
     body = <>
       {head(now.visibility === null ? '—' : `${num(Math.round(km(now)))} km`, now.visibility === null ? '' : `${num(Math.round(km(now) * 0.621371))} mi`)}
       <HourChart times={times} dark={dark} label={hourLabel} min={0} max={30} unit=" km"
-        series={[{ values: hours.map(h => (h.visibility === null ? null : km(h))), color: '#C9D0CB', kind: 'line' }]} />
-      <Legend items={[['#C9D0CB', t('vc.visibility')]]} />
+        series={[{ values: hours.map(h => (h.visibility === null ? null : km(h))), color: C.soft, kind: 'line' }]} />
+      <Legend items={[[C.soft, t('vc.visibility')]]} />
       <Rows rows={[
         [t('vc.d.vis.worst'), worst ? `${num(km(worst), 1)} km · ${at(worst)}` : '—'],
         [t('vc.d.vis.best'), best ? `${num(Math.round(km(best)))} km · ${at(best)}` : '—'],
@@ -168,8 +171,8 @@ export function DetailSheet({ kind, onClose, hours, dark, cond, kp, clock, hourL
     body = <>
       {head(t(spread < 2 ? 'vc.dew.high' : spread < 4 ? 'vc.dew.some' : 'vc.dew.low'), t('vc.d.dew.sub', { d: num(spread, 1) }))}
       <HourChart times={times} dark={dark} label={hourLabel} min={min} max={max} unit="°" zero={0}
-        series={[{ values: hours.map(h => h.temp), color: '#F2F0E6', kind: 'line' }, { values: hours.map(h => h.dew), color: '#5fb8ff', kind: 'line', dash: true }]} />
-      <Legend items={[['#F2F0E6', t('vc.temp')], ['#5fb8ff', t('vc.d.dew.point'), true]]} />
+        series={[{ values: hours.map(h => h.temp), color: C.ink, kind: 'line' }, { values: hours.map(h => h.dew), color: C.blue, kind: 'line', dash: true }]} />
+      <Legend items={[[C.ink, t('vc.temp')], [C.blue, t('vc.d.dew.point'), true]]} />
       <Rows rows={[
         [t('vc.d.dew.humidity'), `${now.humidity}%`],
         [t('vc.d.dew.riskiest'), riskiest ? `${at(riskiest)} · ${num(riskiest.temp - riskiest.dew, 1)}°` : '—'],
