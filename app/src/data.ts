@@ -31,7 +31,7 @@ export const COMPARE = ['locations', 'channels', 'speed', 'range', 'detail', 'so
 
 /** Index into TIERS of the first plan that includes each gated feature. */
 /** Sky view itself is free (phones); Chaser can turn off the location and "Made with" caption on its photos (#93). */
-export const ENTITLEMENTS = { kp3h: 1, outlook27: 1, solarGraphs: 1, photoMarkOff: 1 } as const;
+export const ENTITLEMENTS = { kp3h: 1, outlook27: 1, solarGraphs: 1, photoMarkOff: 1, elegantMap: 1 } as const;
 
 export const C = {
   green: '#6CFF2B',

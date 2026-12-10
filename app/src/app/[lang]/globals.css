@@ -1303,3 +1303,10 @@ html.launching body { overflow: hidden; }
 .learn-svg { display: block; width: 100%; height: auto; }
 .learn-img { display: block; width: 100%; height: auto; }
 .learn-fig figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* Elegant aurora (Chaser experiment, 2D map): streaks over the map, the switch row and the legend glow. */
+.map-streaks { position: absolute; inset: 0; z-index: 450; pointer-events: none; }
+.map-elegant-sub { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.map-elegant-tier { flex: none; font: 700 11px var(--f-mono); letter-spacing: .06em; }
+.map-layers-sep { height: 1px; margin: 4px 0; background: var(--line-2); }
+.map-ramp-elegant { box-shadow: 0 0 14px rgba(86, 244, 128, .28), 0 0 4px rgba(96, 66, 226, .4); }
