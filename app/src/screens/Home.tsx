@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { C, ENTITLEMENTS, kpBarColor } from '../data';
 import { KpBarChart, POLAR_MIN_LAT, PolarOval, type KpBar } from '../components/Charts';
+import { LivePolarPanel } from '../components/PolarPanel';
+import { Telemetry } from '../components/Telemetry';
+import { useElegant } from '../lib/elegant';
 import { Locked } from '../components/Locked';
 import { InfoButton } from '../components/InfoSheet';
 import { outlookInfo, ovalInfo, stormInfo } from '../lib/cardInfo';
@@ -160,6 +163,7 @@ function StormSection({ data }: { data: NowData }) {
 export function Home({ data, season }: { data: NowData; season?: AccountData }) {
   const { planIndex, go } = useStore();
   const { shownPlace } = useLocations();
+  const elegant = useElegant().on;
   const i18n = useI18n();
   const { t, num } = i18n;
   const kp = data.kp?.kp ?? null;
@@ -258,19 +262,26 @@ export function Home({ data, season }: { data: NowData; season?: AccountData }) 
               <InfoButton title={t('info.oval.title')} content={ovalInfo(t)} />
             </span>
           </div>
+          {elegant ? <LivePolarPanel marker={shownPlace} max={520} /> : (
+            <>
           <PolarOval points={data.oval?.points ?? []} edge={data.oval?.edge ?? []} marker={shownPlace} />
           <span style={{ fontSize: 12, color: 'var(--muted)' }}>
             <span style={{ display: 'inline-block', width: 16, borderTop: `1.5px dashed ${C.red}`, verticalAlign: 'middle', marginRight: 6 }} />
             {t('home.ovalEdge')}
           </span>
+            </>
+          )}
           <button type="button" className="btn" onClick={() => go('map')} style={{ alignSelf: 'flex-start', fontSize: 14, fontWeight: 700, color: 'var(--green)' }}>{t('home.openMap')}</button>
-          {shownPlace && shownPlace.lat < POLAR_MIN_LAT && (
+          {!elegant && shownPlace && shownPlace.lat < POLAR_MIN_LAT && (
             <span style={{ fontSize: 12, color: 'var(--muted)' }}>
               {shownPlace.lat < 0 ? t('home.southern', { place: shownPlace.name }) : t('home.southOfMap', { place: shownPlace.name, lat: Math.round(POLAR_MIN_LAT) })}
             </span>
           )}
         </div>
       </section>
+
+      {/* Elegant Mode: the space-weather numbers behind the oval, with their last day. */}
+      {elegant && <Telemetry kp={kp} kpSeries={data.series} forecast={data.oval?.forecast ?? null} />}
 
       {/* The answer for your location (see components/Tonight). */}
       <Tonight kp={kp} series={data.series} />

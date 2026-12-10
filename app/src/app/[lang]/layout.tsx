@@ -13,6 +13,7 @@ import { kpNow } from '../../lib/feeds';
 import { AuthProvider } from '../../lib/auth';
 import { LAUNCH_BOOT, LaunchScreen } from '../../components/LaunchScreen';
 import { NIGHT_BOOT, NightFilter, NightModeProvider } from '../../components/NightMode';
+import { ELEGANT_BOOT, ElegantModeProvider } from '../../lib/elegant';
 import { LocationsProvider } from '../../lib/locations';
 import { StoreProvider } from '../../store';
 import { SITE } from '../../lib/site';
@@ -72,6 +73,7 @@ export default async function RootLayout({ children, params }: Props & { childre
       <head>
         {/* Red night mode, applied before the first paint when it's switched on (components/NightMode). */}
         <script dangerouslySetInnerHTML={{ __html: NIGHT_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: ELEGANT_BOOT }} />
         {/* The app's loading screen, switched on before the first paint (components/LaunchScreen). */}
         <script dangerouslySetInnerHTML={{ __html: LAUNCH_BOOT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,6 +94,7 @@ export default async function RootLayout({ children, params }: Props & { childre
             <StoreProvider>
               <LocationsProvider>
                 <NightModeProvider>
+                <ElegantModeProvider>
                 <div className="app">
                   <Header kpLabel={kpLabel} />
                   <Toast />
@@ -111,6 +114,7 @@ export default async function RootLayout({ children, params }: Props & { childre
                 <InstallPrompt />
                 <BadgeWatcher />
                 <FitHeadings />
+                </ElegantModeProvider>
                 </NightModeProvider>
               </LocationsProvider>
             </StoreProvider>
