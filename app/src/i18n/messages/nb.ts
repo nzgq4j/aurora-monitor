@@ -955,7 +955,7 @@ export const nb: Messages = {
   'map.layers': "Kartlag",
   'map.elegant': "Elegant modus",
   'map.elegant.sub': "Eksperimentelt · 2D-kart",
-  'map.elegant.legend': "Linjene markerer 10, 30 og 50 %. De bevegelige strekene er pynt og viser hvor ovalen er.",
+  'map.elegant.legend': "Linjene markerer 10, 30 og 50 %.",
   'map.flat': "Flatt kart",
   'map.layersNone': "Ingen",
   'map.clouds': "Skyer",

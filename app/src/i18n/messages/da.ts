@@ -955,7 +955,7 @@ export const da: Messages = {
   'map.layers': "Kortlag",
   'map.elegant': "Elegant tilstand",
   'map.elegant.sub': "Eksperimentelt · 2D-kort",
-  'map.elegant.legend': "Linjerne markerer 10, 30 og 50 %. De bevægelige streger er pynt og viser, hvor ovalen er.",
+  'map.elegant.legend': "Linjerne markerer 10, 30 og 50 %.",
   'map.flat': "Fladt kort",
   'map.layersNone': "Ingen",
   'map.clouds': "Skyer",

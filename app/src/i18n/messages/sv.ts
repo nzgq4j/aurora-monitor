@@ -955,7 +955,7 @@ export const sv: Messages = {
   'map.layers': "Kartlager",
   'map.elegant': "Elegant läge",
   'map.elegant.sub': "Experimentellt · 2D-karta",
-  'map.elegant.legend': "Linjerna markerar 10, 30 och 50 %. De rörliga strecken är dekoration och visar var ovalen ligger.",
+  'map.elegant.legend': "Linjerna markerar 10, 30 och 50 %.",
   'map.flat': "Platt karta",
   'map.layersNone': "Inga",
   'map.clouds': "Moln",

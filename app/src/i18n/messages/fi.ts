@@ -955,7 +955,7 @@ export const fi: Messages = {
   'map.layers': "Karttatasot",
   'map.elegant': "Tyylikäs tila",
   'map.elegant.sub': "Kokeellinen · 2D-kartta",
-  'map.elegant.legend': "Viivat merkitsevät 10, 30 ja 50 %. Liikkuvat juovat ovat koristetta ja näyttävät, missä soikio on.",
+  'map.elegant.legend': "Viivat merkitsevät 10, 30 ja 50 %.",
   'map.flat': "Tasokartta",
   'map.layersNone': "Ei mitään",
   'map.clouds': "Pilvet",

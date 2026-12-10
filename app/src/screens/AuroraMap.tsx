@@ -19,7 +19,7 @@ import { Globe } from '../components/Globe';
 import { useOnline } from '../lib/useOnline';
 import { SITE } from '../lib/site';
 import { AURORA_RAMP, AURORA_TICKS, auroraColor } from '../lib/auroraColor';
-import { CONTOUR_LEVELS, ELEGANT_RAMP, ELEGANT_TICKS, contourSegments, elegantColor, glowCanvas, startStreaks } from '../lib/auroraElegant';
+import { CONTOUR_LEVELS, ELEGANT_RAMP, ELEGANT_TICKS, contourSegments, elegantColor, glowCanvas } from '../lib/auroraElegant';
 import { sampleOval, smoothOval } from '../lib/ovalSmooth';
 import { LIGHTS_URL, afterPaint, bestScore, loadCloudGrid, nightShade, paintMercator, readLayers, sunAltitudeAt, writeLayers, type CloudGrid, type LayerId, type Layers, DEFAULT_LAYERS } from '../lib/mapLayers';
 import type { OvalGrid } from '../app/api/oval/route';
@@ -104,7 +104,7 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
     setElegantPref(next);
     try { localStorage.setItem(STYLE_KEY, next ? '1' : '0'); } catch { /* storage unavailable */ }
   };
-  // The field on show (live or a time-slider frame), for the contours and streaks.
+  // The field on show (live or a time-slider frame), for the contours.
   const shownField = useRef<Float32Array | null>(null);
   const [fieldVersion, setFieldVersion] = useState(0);
   // A point tapped on the map (2D or 3D); the panel shows its verdict. Named by coordinates until
@@ -169,7 +169,7 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
       let key = f && frameBytes ? String(f.forecast) : 'live';
       key += elegant ? ':e' : ':s';
       let url = urlCache.current.get(key);
-      // The field is only needed to draw a new image, or for the elegant contours and streaks.
+      // The field is only needed to draw a new image, or for the elegant contours.
       let field: Float32Array | null = live.field;
       if (f && frameBytes) {
         field = fieldCache.current.get(f.forecast) ?? null;
@@ -358,7 +358,7 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
     show(prob, on.aurora); show(clouds, on.clouds); show(lights, on.lights);
   }, [on.aurora, on.clouds, on.lights, ready]);
 
-  // Elegant aurora: a luminous blend, probability contours and drifting streaks, on the 2D map only.
+  // Elegant aurora: a luminous blend and probability contours, on the 2D map only.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
@@ -379,14 +379,6 @@ export function AuroraMap({ kp, series }: { kp: number | null; series: KpPoint[]
     })).addTo(map);
     return () => { contours.current?.remove(); contours.current = null; };
   }, [elegant, on.aurora, ready, fieldVersion, playing]);
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !ready || !elegant || !on.aurora || view !== '2d') return;
-    // Off while the last day plays (the oval changes every moment), and restarted for each field shown,
-    // so no streak outlives the oval it was drawn on.
-    if (playing || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    return startStreaks(map, () => shownField.current);
-  }, [elegant, on.aurora, ready, view, playing, fieldVersion]);
 
   // Night shading and best spots depend on the time: redrawn every five minutes while shown.
   const [tick, setTick] = useState(0);
