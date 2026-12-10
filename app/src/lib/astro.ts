@@ -42,7 +42,8 @@ export function darkness(t: number, lat: number, lon: number) {
 }
 
 /** Approximate north geomagnetic dipole pole (IGRF, 2025 epoch). */
-const POLE = { lat: 80.8, lon: -72.6 };
+export const GEOMAG_POLE = { lat: 80.8, lon: -72.6 };
+const POLE = GEOMAG_POLE;
 
 /** Geomagnetic (dipole) latitude in degrees. */
 export function magLat(lat: number, lon: number): number {

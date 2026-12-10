@@ -1,19 +1,20 @@
-// "Elegant" aurora (an experiment, Chaser only, 2D map only): the same OVATION field drawn as a soft, glowing
-// colour field in the manner of weather-map tools — a smooth violet → blue → teal → green → yellow → white
-// scale and thin probability contours. The standard style
+// Elegant Mode's aurora (an experiment, Chaser only): the OVATION field drawn on an emerald scale — deep
+// emerald, jade, auroral green, glacial mint, pale luminescent highlights — with fine probability contours,
+// or as the model's own 1° grid points. Restrained: a faint glow at most, no rainbow. The standard style
 // (lib/auroraColor) is unchanged and stays the reference everywhere else.
+import { subsolarPoint } from './astro';
 import { OVAL_H, OVAL_SCALE, OVAL_W } from './ovalSmooth';
 
 /** Colour stops: probability (%), sRGB colour, opacity. */
 const STOPS: [number, [number, number, number], number][] = [
-  [2, [60, 34, 150], 0],
-  [6, [104, 70, 230], 0.12],
-  [12, [72, 112, 240], 0.3],
-  [20, [40, 196, 214], 0.5],
-  [30, [86, 244, 140], 0.68],
-  [45, [214, 248, 112], 0.82],
-  [65, [255, 232, 168], 0.9],
-  [90, [255, 250, 242], 0.95],
+  [2, [6, 48, 36], 0],
+  [6, [10, 82, 58], 0.22],
+  [12, [16, 124, 88], 0.42],
+  [20, [30, 172, 120], 0.58],
+  [30, [72, 214, 152], 0.7],
+  [45, [142, 238, 198], 0.8],
+  [65, [196, 246, 224], 0.84],
+  [90, [232, 252, 244], 0.9],
 ];
 
 /** Colour (0–255 RGB) and opacity (0–1) for a probability on the elegant scale. */
@@ -34,20 +35,18 @@ export function elegantColor(p: number): { rgb: [number, number, number]; alpha:
 /** The scale as a CSS gradient for the legend (2 % → 90 %), and where its labels sit. */
 export const ELEGANT_RAMP = `linear-gradient(90deg, ${STOPS.map(([p, c, a]) => `rgba(${c.join(',')},${Math.max(a, 0.15).toFixed(2)}) ${(((p - 2) / 88) * 100).toFixed(1)}%`).join(', ')})`;
 export const ELEGANT_TICKS = [5, 20, 50, 90].map(p => ({ p, at: ((p - 2) / 88) * 100 }));
-/** The probabilities the contour lines are drawn at. */
+/** The probabilities the contour lines are drawn at: a few fine ones over the field, more on their own. */
 export const CONTOUR_LEVELS = [10, 30, 50];
+export const CONTOUR_LEVELS_FULL = [5, 10, 20, 30, 50, 70];
 
-/**
- * Glow: the colour field is drawn twice, once blurred and added on top (light adds up, like the aurora
- * itself) and once sharp, so bright cores bloom softly into the dark map around them.
- */
+/** A faint halo: the field drawn once softly blurred under the sharp one, so edges read as light, not paint. */
 export function glowCanvas(sharp: HTMLCanvasElement): HTMLCanvasElement {
   const out = document.createElement('canvas');
   out.width = sharp.width; out.height = sharp.height;
   const ctx = out.getContext('2d')!;
   if ('filter' in ctx) {
-    ctx.filter = 'blur(7px)';
-    ctx.globalAlpha = 0.9;
+    ctx.filter = 'blur(3px)';
+    ctx.globalAlpha = 0.45;
     ctx.drawImage(sharp, 0, 0);
     ctx.filter = 'none';
     ctx.globalAlpha = 1;
@@ -94,3 +93,28 @@ const CASES: number[][] = [
   [], [3, 0], [0, 1], [3, 1], [1, 2], [3, 0, 1, 2], [0, 2], [3, 2],
   [2, 3], [2, 0], [0, 1, 2, 3], [2, 1], [1, 3], [1, 0], [0, 3], [],
 ];
+
+/**
+ * The day–night terminator (Sun on the horizon) at time t, as [lat, lon] points from 180° W to 180° E: where
+ * the subsolar point is at (φs, λs), the terminator's latitude at longitude λ is atan(−cos(λ − λs) / tan φs).
+ */
+export function terminator(t: number, step = 1): [number, number][] {
+  const s = subsolarPoint(t);
+  const tanDec = Math.tan((Math.max(0.05, Math.abs(s.lat)) * Math.sign(s.lat || 1) * Math.PI) / 180);
+  const out: [number, number][] = [];
+  for (let lon = -180; lon <= 180; lon += step) {
+    const lat = (Math.atan(-Math.cos(((lon - s.lon) * Math.PI) / 180) / tanDec) * 180) / Math.PI;
+    out.push([lat, lon]);
+  }
+  return out;
+}
+
+/** The model's own grid cells at or above `min` %, as [lat, lon, p] (OVATION's 1° resolution, raw values). */
+export function gridPoints(grid: Uint8Array, min = 3): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  for (let r = 0; r < 181; r++) for (let c = 0; c < 360; c++) {
+    const p = grid[r * 360 + c];
+    if (p >= min) out.push([r - 90, c > 180 ? c - 360 : c, p]);
+  }
+  return out;
+}

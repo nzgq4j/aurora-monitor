@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { initials, useAuth } from '../lib/auth';
-import { TIERS } from '../data';
+import { ENTITLEMENTS, TIERS } from '../data';
 import { useStore } from '../store';
 import { playBilling } from '../lib/playBilling';
 import { useLocations } from '../lib/locations';
@@ -14,6 +14,7 @@ import { useI18n } from '../i18n/I18n';
 import { applyLocale } from '../i18n/I18n';
 import { LOCALES, LOCALE_NAMES } from '../i18n/config';
 import { useNightMode, type NightSetting } from '../components/NightMode';
+import { useElegant } from '../lib/elegant';
 import { FeedbackForm } from '../components/Feedback';
 import { replayIntro } from '../components/Onboarding';
 import { BottomSheet } from '../components/BottomSheet';
@@ -43,6 +44,7 @@ const readView = (): View => {
 
 const P = {
   chevron: 'M9 6l6 6-6 6',
+  sparkle: 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3ZM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z',
   back: 'M15 5l-7 7 7 7',
   pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
   photo: 'M4 6h16v13H4zM8.5 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM20 16l-5-5-8 8',
@@ -98,6 +100,7 @@ export function You() {
   const router = useRouter();
   const { t, locale } = useI18n();
   const night = useNightMode();
+  const elegant = useElegant();
   const { locations, load } = useLocations();
   const [view, setView] = useState<View>('');
   // In the Android app: its version and build number (versionName and versionCode), shown with the site's build.
@@ -224,6 +227,16 @@ export function You() {
       <Group label={t('you.group.settings')}>
         <Row icon={P.globe} label={t('lang.h2')} value={LOCALE_NAMES[locale]} onClick={() => setSheet('language')} />
         <Row icon={P.moon} label={t('night.title')} value={t(`night.${night.setting}`)} onClick={() => setSheet('night')} />
+        {/* Elegant Mode (experiment): a switch for Chaser; others see the plan it needs and go to plans. */}
+        <button type="button" className="btn you-row" role={elegant.available ? 'switch' : undefined} aria-checked={elegant.available ? elegant.on : undefined}
+          aria-label={elegant.available ? undefined : t('dash.requires', { label: t('map.elegant'), plan: t('tier.chaser') })}
+          onClick={() => (elegant.available ? elegant.set(!elegant.setting) : go('plans'))}>
+          <Icon d={P.sparkle} />
+          <span className="you-row-label">{t('map.elegant')}<span className="map-elegant-sub">{t('elegant.sub')}</span></span>
+          {elegant.available
+            ? <span className={'switch' + (elegant.on ? ' on' : '')} aria-hidden="true"><span className="switch-knob" /></span>
+            : <span className="map-elegant-tier" style={{ color: TIERS[ENTITLEMENTS.elegantMap].accent }}>{t('tier.chaser').toUpperCase()}</span>}
+        </button>
       </Group>
 
       {signedIn && (
