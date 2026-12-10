@@ -953,7 +953,7 @@ export const nl: Messages = {
   'map.arcticCircle': 'Noordpoolcirkel',
   'map.placeHome': '{place} · Thuis',
   'map.layers': 'Kaartlagen',
-  'map.elegant': "Elegant poollicht",
+  'map.elegant': "Elegante modus",
   'map.elegant.sub': "Experimenteel · 2D-kaart",
   'map.elegant.legend': "Lijnen markeren 10, 30 en 50%. De bewegende strepen zijn decoratief en tonen waar de ovaal ligt.",
   'map.flat': 'Platte kaart',

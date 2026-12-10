@@ -953,7 +953,7 @@ export const sv: Messages = {
   'map.arcticCircle': "Polcirkeln",
   'map.placeHome': "{place} · Hem",
   'map.layers': "Kartlager",
-  'map.elegant': "Elegant norrsken",
+  'map.elegant': "Elegant läge",
   'map.elegant.sub': "Experimentellt · 2D-karta",
   'map.elegant.legend': "Linjerna markerar 10, 30 och 50 %. De rörliga strecken är dekoration och visar var ovalen ligger.",
   'map.flat': "Platt karta",
