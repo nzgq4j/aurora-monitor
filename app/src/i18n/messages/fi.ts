@@ -565,6 +565,7 @@ export const fi: Messages = {
   'home.sum.bzSlightSouth': "Bz on hieman eteläinen.",
   'home.sum.bzNorth': "Bz on pohjoinen, mikä vaimentaa aktiivisuutta.",
   'home.sum.hemi': "Pohjoisen pallonpuoliskon teho on {gw} GW.",
+  'home.sum.nowcast': "Kp laahaa perässä: aurinkotuuli kytkeytyy juuri nyt voimakkaasti, joten revontulet ovat aktiivisempia kuin Kp antaa ymmärtää.",
   'home.sum.unavailable': "NOAA SWPC:n reaaliaikainen data ei ole tilapäisesti saatavilla.",
   'home.stat.bz': "IMF BZ",
   'home.stat.speed': "NOPEUS",

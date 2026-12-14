@@ -565,6 +565,7 @@ export const fr: Messages = {
   'home.sum.bzSlightSouth': 'Le Bz est légèrement orienté vers le sud.',
   'home.sum.bzNorth': 'Le Bz est orienté vers le nord, ce qui freine l’activité.',
   'home.sum.hemi': 'La puissance hémisphérique nord est de {gw} GW.',
+  'home.sum.nowcast': "Le Kp est en retard : le vent solaire se couple fortement en ce moment, l’aurore est donc plus active que ne l’indique le Kp.",
   'home.sum.unavailable': 'Les données en direct de NOAA SWPC sont temporairement indisponibles.',
   'home.stat.bz': 'BZ IMF',
   'home.stat.speed': 'VITESSE',

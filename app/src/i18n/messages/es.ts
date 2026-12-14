@@ -565,6 +565,7 @@ export const es: Messages = {
   'home.sum.bzSlightSouth': 'El Bz apunta ligeramente al sur.',
   'home.sum.bzNorth': 'El Bz apunta al norte, lo que frena la actividad.',
   'home.sum.hemi': 'La potencia hemisférica norte es de {gw} GW.',
+  'home.sum.nowcast': "El Kp va con retraso: ahora mismo el viento solar se acopla con fuerza, así que la aurora está más activa de lo que indica el Kp.",
   'home.sum.unavailable': 'Los datos en directo de NOAA SWPC no están disponibles temporalmente.',
   'home.stat.bz': 'BZ IMF',
   'home.stat.speed': 'VELOCIDAD',

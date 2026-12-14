@@ -565,6 +565,7 @@ export const en = {
   'home.sum.bzSlightSouth': 'Bz is slightly southward.',
   'home.sum.bzNorth': 'Bz is northward, which suppresses activity.',
   'home.sum.hemi': 'Northern hemispheric power is {gw} GW.',
+  'home.sum.nowcast': "Kp lags behind: the solar wind is coupling strongly right now, so the aurora is more active than Kp suggests.",
   'home.sum.unavailable': 'Live data from NOAA SWPC is temporarily unavailable.',
   'home.stat.bz': 'IMF BZ',
   'home.stat.speed': 'SPEED',

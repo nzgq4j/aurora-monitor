@@ -565,6 +565,7 @@ export const nl: Messages = {
   'home.sum.bzSlightSouth': 'Bz staat licht naar het zuiden.',
   'home.sum.bzNorth': 'Bz staat naar het noorden, wat de activiteit afremt.',
   'home.sum.hemi': 'Het hemisferisch vermogen in het noorden is {gw} GW.',
+  'home.sum.nowcast': "Kp loopt achter: de zonnewind koppelt nu sterk, dus het poollicht is actiever dan de Kp doet vermoeden.",
   'home.sum.unavailable': 'Live data van NOAA SWPC is tijdelijk niet beschikbaar.',
   'home.stat.bz': 'IMF BZ',
   'home.stat.speed': 'SNELHEID',
