@@ -565,6 +565,7 @@ export const de: Messages = {
   'home.sum.bzSlightSouth': 'Bz zeigt leicht nach Süden.',
   'home.sum.bzNorth': 'Bz zeigt nach Norden, was die Aktivität dämpft.',
   'home.sum.hemi': 'Die hemisphärische Leistung im Norden beträgt {gw} GW.',
+  'home.sum.nowcast': "Kp hinkt hinterher: Der Sonnenwind koppelt gerade stark ein, das Polarlicht ist also aktiver, als Kp vermuten lässt.",
   'home.sum.unavailable': 'Live-Daten von NOAA SWPC sind vorübergehend nicht verfügbar.',
   'home.stat.bz': 'IMF BZ',
   'home.stat.speed': 'TEMPO',

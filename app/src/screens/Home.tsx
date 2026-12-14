@@ -6,6 +6,7 @@ import { KpBarChart, POLAR_MIN_LAT, PolarOval, type KpBar } from '../components/
 import { LivePolarPanel } from '../components/PolarPanel';
 import { Telemetry } from '../components/Telemetry';
 import { useElegant, usePalette } from '../lib/elegant';
+import { activityLevel } from '../lib/activityLevel';
 import { Locked } from '../components/Locked';
 import { InfoButton } from '../components/InfoSheet';
 import { outlookInfo, ovalInfo, stormInfo } from '../lib/cardInfo';
@@ -34,12 +35,12 @@ import { headLead, headText } from '../i18n/core';
 
 const hhmm = (t: number) => new Date(t).toISOString().slice(11, 16);
 
-function headline(kp: number | null, { t }: I18n): [string, string] {
-  if (kp === null) return ['Kp', t('home.h.unavailable')];
-  const g = G_SCALE(kp);
-  if (g > 0) return [t('home.h.storm', { g }), t('home.h.inProgress')];
-  if (kp >= 4) return [t('home.h.active'), t('home.h.watch')];
-  if (kp >= 3) return [t('home.h.unsettled'), t('home.h.farNorth')];
+function headline(data: NowData, { t }: I18n): [string, string] {
+  const { level, g } = activityLevel(data.kp?.kp ?? null, data.wind, data.hemi);
+  if (level === 'unavailable') return ['Kp', t('home.h.unavailable')];
+  if (level === 'storm') return [t('home.h.storm', { g }), t('home.h.inProgress')];
+  if (level === 'active') return [t('home.h.active'), t('home.h.watch')];
+  if (level === 'unsettled') return [t('home.h.unsettled'), t('home.h.farNorth')];
   return [t('home.h.quiet'), t('home.h.low')];
 }
 
@@ -48,6 +49,8 @@ function summary(d: NowData, { t, num }: I18n, clock: (t: number) => string): st
   if (d.kp) {
     const g = G_SCALE(d.kp.kp);
     parts.push(t(g ? 'home.sum.kpStorm' : 'home.sum.kp', { kp: num(d.kp.kp, 2), g, time: clock(d.kp.t) }));
+    // Say why the headline is above what Kp alone would give.
+    if (activityLevel(d.kp.kp, d.wind, d.hemi).lifted) parts.push(t('home.sum.nowcast'));
   }
   const w = d.wind;
   if (w && (w.speed !== null || w.bz !== null)) {
@@ -169,7 +172,7 @@ export function Home({ data, season }: { data: NowData; season?: AccountData }) 
   const i18n = useI18n();
   const { t, num } = i18n;
   const kp = data.kp?.kp ?? null;
-  const [l1, l2] = headline(kp, i18n);
+  const [l1, l2] = headline(data, i18n);
   const level = kp === null ? 0 : Math.round(kp);
   const updated = Math.max(data.kp?.t ?? 0, data.wind?.t ?? 0, data.hemi?.t ?? 0);
   const scale = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ n: n === 5 ? 'G1' : n === 9 ? 'G5' : String(n), bg: n >= 5 ? C.red : n === 4 ? C.amber : C.darkGreen, on: n <= level }));

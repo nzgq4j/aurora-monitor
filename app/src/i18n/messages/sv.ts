@@ -565,6 +565,7 @@ export const sv: Messages = {
   'home.sum.bzSlightSouth': "Bz pekar svagt söderut.",
   'home.sum.bzNorth': "Bz pekar norrut, vilket dämpar aktiviteten.",
   'home.sum.hemi': "Hemisfärisk effekt i norr är {gw} GW.",
+  'home.sum.nowcast': "Kp ligger efter: solvinden kopplar starkt just nu, så norrskenet är mer aktivt än Kp antyder.",
   'home.sum.unavailable': "Realtidsdata från NOAA SWPC är tillfälligt otillgänglig.",
   'home.stat.bz': "IMF BZ",
   'home.stat.speed': "HASTIGHET",

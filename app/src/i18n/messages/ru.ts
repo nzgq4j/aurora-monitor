@@ -579,6 +579,7 @@ export const ru: Messages = {
   'home.sum.bzSlightSouth': "Bz слегка направлен на юг.",
   'home.sum.bzNorth': "Bz направлен на север, это подавляет активность.",
   'home.sum.hemi': "Мощность северного полушария: {gw} GW.",
+  'home.sum.nowcast': "Kp запаздывает: солнечный ветер сейчас сильно взаимодействует с магнитосферой, поэтому сияние активнее, чем показывает Kp.",
   'home.sum.unavailable': "Данные NOAA SWPC в реальном времени временно недоступны.",
   'home.stat.bz': "BZ ММП",
   'home.stat.speed': "СКОРОСТЬ",
